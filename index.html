@@ -967,6 +967,14 @@ details.fac .explain { margin-top: 4px; }
   box-shadow: 0 4px 16px rgba(0,0,0,.5); opacity: 0; transition: opacity .2s;
 }
 .toast.show { opacity: 1; }
+.dp-offline-ask {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 64px; width: min(94vw, 420px);
+  background: #1d252c; color: var(--text); border: 1px solid #e0863a; border-radius: 12px;
+  padding: 12px 14px; z-index: 3100; box-shadow: 0 8px 28px rgba(0,0,0,.65); font-size: 13px; line-height: 1.4;
+}
+.dp-offline-ask b { color: #f0a560; }
+.dp-offline-ask .oa-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.dp-offline-ask .oa-sub { color: var(--muted, #9aa7b2); font-size: 12px; margin-top: 6px; }
 
 /* ---------- map bits ---------- */
 .leaflet-container { background: #0c0f12; font: inherit; }
@@ -1560,6 +1568,15 @@ window.DPTerrain = (function () {
       }
       ctx.drawImage(t.img, (t.x - x0) * TILE, (t.y - y0) * TILE);
     });
+
+    if (missing > 0) {
+      // never save terrain with holes: a missing tile decodes as -32768 m and wrecks slope/scoring
+      throw new Error(
+        missing === tiles.length
+          ? "Couldn't download elevation — no signal? Try again with a connection."
+          : `${missing} of ${tiles.length} elevation tiles failed to load. Try again.`
+      );
+    }
 
     let px;
     try {
@@ -5419,6 +5436,8 @@ function addShapeToMap(shape) {
   // trail labels stay off the map to keep it clean — tap the line to see its name and delete it
   if (shape.label && shape.kind !== "trail") layer.bindTooltip(esc(shape.label), { permanent: true, direction: "center", className: "shape-label" });
   layer.on("click", (ev) => {
+    // while placing / moving / measuring / tapping corners, let the tap fall through to the map
+    if (placing || movingPin || measure || (cornerEd && cornerEd.tapMode)) return;
     L.DomEvent.stop(ev);
     shapePopup(shape, layer, ev.latlng);
   });
@@ -5753,12 +5772,12 @@ function lngLatToTile(lng, lat, z) {
   const y = Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n);
   return { x, y };
 }
-function planOfflineDownload() {
-  const bounds = paddedBounds();
+function planOfflineDownload(boundsArg, zoomsArg) {
+  const bounds = boundsArg || paddedBounds();
   const nw = bounds.getNorthWest(), se = bounds.getSouthEast();
   const name = state.settings.layer || "Satellite";
   const list = [];
-  OFFLINE_ZOOMS.forEach((z) => {
+  (zoomsArg || OFFLINE_ZOOMS).forEach((z) => {
     const p1 = lngLatToTile(nw.lng, nw.lat, z), p2 = lngLatToTile(se.lng, se.lat, z);
     const x0 = Math.min(p1.x, p2.x), x1 = Math.max(p1.x, p2.x);
     const y0 = Math.min(p1.y, p2.y), y1 = Math.max(p1.y, p2.y);
@@ -5768,15 +5787,16 @@ function planOfflineDownload() {
 }
 
 let offlineBusy = false;
-async function downloadOfflineArea() {
+async function downloadOfflineArea(opts) {
+  opts = opts || {};
   if (offlineBusy) return;
-  const { name, list } = planOfflineDownload();
+  const { name, list } = planOfflineDownload(opts.bounds, opts.zooms);
   if (list.length > 2500) {
     toast("Zoom in a bit first — that area is too big to grab in one go");
     return;
   }
   const mb = Math.max(1, Math.round((list.length * 9) / 1024));
-  if (!confirm(`Download ~${list.length} map tiles (roughly ${mb} MB) for offline use in this area?`)) return;
+  if (!opts.confirmed && !confirm(`Download ~${list.length} map tiles (roughly ${mb} MB) for offline use in this area?`)) return;
   offlineBusy = true;
   renderOfflinePanel();
   const layer = layerObjs[name];
@@ -5795,12 +5815,121 @@ async function downloadOfflineArea() {
       done++;
       const s = $("#offlineStatus");
       if (s) s.textContent = `Downloading… ${done} / ${list.length}`;
+      const ob = $("#offlineAskProg");
+      if (ob) ob.textContent = `Downloading… ${done} / ${list.length}`;
     }
   }
   await Promise.all(Array.from({ length: 6 }, worker));
   offlineBusy = false;
   toast(failed ? `Saved — ${failed} tile${failed === 1 ? "" : "s"} didn't come through` : "Offline maps saved for this area");
   renderOfflinePanel();
+  return { done, failed };
+}
+
+/* ---- offline-map prompt: check what's saved for your property and ask to download ---- */
+const OFFLINE_ASK_KEY = "deerPlanner.offlineAsk";
+let offlineAskShown = false, offlineWarnedThisSession = false;
+function offlineAskKey() { return activeBoundaryId || "view"; }
+function offlineSnoozed(key) {
+  try { const o = JSON.parse(localStorage.getItem(OFFLINE_ASK_KEY) || "{}"); return (o[key] || 0) > Date.now(); } catch (e) { return false; }
+}
+function offlineSnooze(key, ms) {
+  try {
+    const o = JSON.parse(localStorage.getItem(OFFLINE_ASK_KEY) || "{}");
+    o[key] = Date.now() + ms;
+    localStorage.setItem(OFFLINE_ASK_KEY, JSON.stringify(o));
+  } catch (e) {}
+}
+/* the area to save: your property line if there is one, else what's on screen */
+function offlineTargetBounds() {
+  const b = activeBoundaryId ? boundaryById(activeBoundaryId) : null;
+  if (b && b.latlngs && b.latlngs.length > 2) return L.latLngBounds(b.latlngs).pad(0.15);
+  return paddedBounds();
+}
+/* biggest zoom range that still fits in one download; null = area too big */
+function offlinePlanFor(bounds) {
+  const options = [OFFLINE_ZOOMS, [13, 14, 15, 16], [13, 14, 15]];
+  for (const zooms of options) {
+    const plan = planOfflineDownload(bounds, zooms);
+    if (plan.list.length <= 2500) return { zooms, count: plan.list.length };
+  }
+  return null;
+}
+/* share of sampled tiles (zoom 14 and 16 across the area) already saved on this phone, 0..1 */
+async function offlineCoverage(bounds) {
+  const name = state.settings.layer || "Satellite";
+  const nw = bounds.getNorthWest(), se = bounds.getSouthEast();
+  let have = 0, total = 0;
+  for (const z of [14, 16]) {
+    const p1 = lngLatToTile(nw.lng, nw.lat, z), p2 = lngLatToTile(se.lng, se.lat, z);
+    const x0 = Math.min(p1.x, p2.x), x1 = Math.max(p1.x, p2.x);
+    const y0 = Math.min(p1.y, p2.y), y1 = Math.max(p1.y, p2.y);
+    const tiles = [];
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) tiles.push([x, y]);
+    const step = Math.max(1, Math.ceil(tiles.length / 30));
+    for (let i = 0; i < tiles.length; i += step) {
+      total++;
+      if (await getTileBlob(tileKey(name, z, tiles[i][0], tiles[i][1]))) have++;
+    }
+  }
+  return total ? have / total : 1;
+}
+function hideOfflineAsk() {
+  const el = $(".dp-offline-ask");
+  if (el) el.remove();
+  offlineAskShown = false;
+}
+function showOfflineAsk(bounds, plan) {
+  hideOfflineAsk();
+  offlineAskShown = true;
+  const key = offlineAskKey();
+  const label = activeBoundaryId ? activeAreaLabel() : "this area";
+  const mb = Math.max(1, Math.round((plan.count * 9) / 1024));
+  const el = document.createElement("div");
+  el.className = "dp-offline-ask";
+  el.innerHTML =
+    `<div><b>Save the map for ${esc(label)}?</b> It isn't stored on this phone yet, so it won't show in the woods without signal. ` +
+    `Download it now while you have a connection (about ${mb} MB).</div>` +
+    `<div class="oa-row">` +
+    `<button class="btn btn-sm" data-a="go">Download (${plan.count} tiles)</button>` +
+    `<button class="btn btn-sm btn-ghost" data-a="later">Not now</button>` +
+    `<button class="btn btn-sm btn-ghost" data-a="never">Don't ask again</button></div>` +
+    `<div class="oa-sub" id="offlineAskProg">Your GPS dot works without signal. It's only the map picture that needs saving.</div>`;
+  document.body.appendChild(el);
+  el.querySelector('[data-a="later"]').onclick = () => { offlineSnooze(key, 12 * 3600 * 1000); hideOfflineAsk(); };
+  el.querySelector('[data-a="never"]').onclick = () => { offlineSnooze(key, 365 * 24 * 3600 * 1000); hideOfflineAsk(); };
+  el.querySelector('[data-a="go"]').onclick = async () => {
+    el.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    const r = await downloadOfflineArea({ bounds, zooms: plan.zooms, confirmed: true });
+    hideOfflineAsk();
+    if (r && r.failed) offlineSnooze(key, 3600 * 1000); // some tiles missed — ask again in an hour
+  };
+}
+async function checkOfflineCoverage() {
+  try {
+    if (!map || offlineBusy || offlineAskShown || typeof indexedDB === "undefined") return;
+    const key = offlineAskKey();
+    if (offlineSnoozed(key)) return;
+    const bounds = offlineTargetBounds();
+    const cov = await offlineCoverage(bounds);
+    if (cov >= 0.9) return;
+    if (navigator.onLine === false) {
+      if (!offlineWarnedThisSession) {
+        offlineWarnedThisSession = true;
+        toast("No signal and this area's map isn't saved. Open the app with signal to download it.");
+      }
+      return;
+    }
+    const plan = offlinePlanFor(bounds);
+    if (!plan) {
+      if (!offlineWarnedThisSession) {
+        offlineWarnedThisSession = true;
+        toast("Your property is big. Zoom in on where you hunt, then use Offline maps to save it.");
+      }
+      return;
+    }
+    showOfflineAsk(bounds, plan);
+  } catch (e) { /* never let this break the app */ }
 }
 
 function renderOfflinePanel() {
@@ -5810,6 +5939,7 @@ function renderOfflinePanel() {
     <div class="hint" id="offlineStatus">${offlineBusy ? "Working…" : "Checking what's saved…"}</div>
     <div class="btn-row">
       <button class="btn btn-sm" id="btnDownloadOffline"${offlineBusy ? " disabled" : ""}>Download this view for offline</button>
+      ${activeBoundaryId ? `<button class="btn btn-sm" id="btnDownloadProperty"${offlineBusy ? " disabled" : ""}>Download whole property</button>` : ""}
       <button class="btn btn-sm btn-ghost" id="btnClearOffline">Clear offline maps</button>
     </div>
     <div class="hint">Grabs the <b>${esc(state.settings.layer || "Satellite")}</b> tiles for the area you're looking at, zoomed out to zoomed in. Do this on wifi before you head out — it also happens quietly on its own for any spot you've simply looked at while online.</div>`;
@@ -5819,7 +5949,15 @@ function renderOfflinePanel() {
       if (s && !offlineBusy) s.textContent = n ? `${n} tiles saved for offline` : "No tiles saved yet";
     });
   const db = $("#btnDownloadOffline");
-  if (db) db.onclick = downloadOfflineArea;
+  if (db) db.onclick = () => downloadOfflineArea();
+  const dp = $("#btnDownloadProperty");
+  if (dp)
+    dp.onclick = () => {
+      const bounds = offlineTargetBounds();
+      const plan = offlinePlanFor(bounds);
+      if (!plan) { toast("Property is too big to grab at once. Zoom in on where you hunt and use the other button."); return; }
+      downloadOfflineArea({ bounds, zooms: plan.zooms });
+    };
   const cb = $("#btnClearOffline");
   if (cb)
     cb.onclick = async () => {
@@ -7385,6 +7523,7 @@ function startSit(standId, win) {
   startSitPicker = false;
   obsForm = false;
   saveState();
+  setTimeout(checkOfflineCoverage, 1200);
   openSection("sitlog");
   renderSitLog();
   renderStands();
@@ -7905,6 +8044,16 @@ function init() {
 
   fetchWeather(false);
   setInterval(() => fetchWeather(false), 30 * 60 * 1000);
+
+  // offline readiness: ask to save the map if it isn't on the phone yet
+  setTimeout(checkOfflineCoverage, 3500);
+  window.addEventListener("online", () => setTimeout(checkOfflineCoverage, 1500));
+  // keep the browser from clearing saved maps and photos when storage runs low
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  // let the app itself open with no signal (needs sw.js next to index.html, served over https)
+  try {
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+  } catch (e) {}
 
   // if the app's just been sitting open (backgrounded overnight, say) and a new
   // day's arrived since, jump the Hunt date forward instead of leaving it stale
