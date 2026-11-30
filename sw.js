@@ -25,15 +25,21 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return; // only this site's own files
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
-      const cached = (await cache.match(req)) || (req.mode === "navigate" ? await cache.match("./index.html") : null);
+      const cached = await cache.match(req);
       const fresh = fetch(req)
         .then((res) => {
           if (res && res.ok) cache.put(req, res.clone());
           return res;
         })
         .catch(() => null);
-      if (cached) { e.waitUntil(fresh); return cached; }
-      return (await fresh) || new Response("Offline", { status: 503, statusText: "Offline" });
+      if (cached) { e.waitUntil(fresh); return cached; }       // saved copy now, refresh in background
+      const res = await fresh;                                   // not saved yet: go to the network
+      if (res) return res;
+      if (req.mode === "navigate") {                             // no signal and a page we haven't saved
+        const home = (await cache.match("./index.html")) || (await cache.match("./"));
+        if (home) return home;
+      }
+      return new Response("Offline", { status: 503, statusText: "Offline" });
     })
   );
 });
