@@ -960,6 +960,145 @@ details.fac .explain { margin-top: 4px; }
 .rc-body p { margin: 4px 0; }
 .rc-body b { color: var(--text); }
 
+.wz { position: fixed; inset: 0; z-index: 2900; background: #12161A; color: #F2F2EE; display: flex; flex-direction: column; font-family: Inter, system-ui, -apple-system, sans-serif; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.wz * { box-sizing: border-box; }
+.wz-top { padding: 22px 20px 0; flex: none; }
+.wz-segs { display: flex; gap: 6px; } .wz-segs i { flex: 1; height: 8px; border-radius: 4px; background: #2C363E; } .wz-segs i.on { background: #FF7A1A; }
+.wz-kick { font-size: 15px; font-weight: 700; color: #FF9A4D; letter-spacing: .05em; margin-top: 12px; }
+.wz-h { font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-weight: 800; font-size: 38px; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; margin: 6px 0 0; }
+.wz-p { font-size: 18px; line-height: 1.45; color: #DDE2E6; margin: 10px 0 0; }
+.wz-body { padding: 16px 20px 8px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.wz-lab { font-size: 16px; font-weight: 700; color: #B8C0C6; }
+.wz-in { width: 100%; height: 60px; background: #1E252B; border: 2px solid #38434B; border-radius: 10px; padding: 0 16px; font-size: 20px; color: #F2F2EE; font-family: inherit; }
+.wz-in:focus { outline: none; border-color: #FF7A1A; }
+.wz-ta { height: 110px; padding: 12px 16px; font-size: 17px; }
+.wz-row { display: flex; gap: 10px; } .wz-row .wz-in { flex: 1; }
+.wz-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 64px; background: #FF7A1A; color: #12161A; border: 0; border-radius: 10px; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-weight: 800; font-size: 25px; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; padding: 8px 14px; }
+.wz-btn:disabled { opacity: .55; }
+.wz-btn2 { background: #1E252B; color: #F2F2EE; border: 2px solid #38434B; }
+.wz-sm { width: auto; min-height: 60px; font-size: 19px; padding: 0 16px; }
+.wz-why { background: #1E252B; border-left: 6px solid #FF7A1A; border-radius: 10px; padding: 14px 16px; font-size: 16px; line-height: 1.45; color: #DDE2E6; }
+.wz-why b { color: #FF9A4D; }
+.wz-msg { font-size: 17px; line-height: 1.4; color: #DDE2E6; min-height: 4px; }
+.wz-ok { background: #1E2A22; border: 2px solid #FF7A1A; color: #FFD2B0; border-radius: 10px; padding: 12px 14px; font-size: 18px; font-weight: 700; }
+.wz-res { display: block; width: 100%; text-align: left; min-height: 56px; background: #1E252B; border: 2px solid #38434B; border-radius: 10px; color: #F2F2EE; font-size: 17px; padding: 10px 14px; margin-bottom: 8px; font-family: inherit; }
+.wz-foot { padding: 8px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: none; }
+.wz-row2 { display: flex; gap: 10px; }
+.wz-link { flex: 1; min-height: 56px; background: transparent; border: 0; color: #B8C0C6; font-size: 18px; font-weight: 700; border-radius: 10px; font-family: inherit; }
+.wz-bordered { border: 2px solid #38434B; color: #F2F2EE; }
+.wz-q { font-size: 19px; font-weight: 700; margin-top: 4px; } .wz-sub { font-size: 15px; color: #B8C0C6; line-height: 1.4; }
+.wz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wz-dir { height: 60px; border-radius: 10px; background: #1E252B; border: 2px solid #38434B; color: #F2F2EE; font-size: 22px; font-weight: 700; font-family: inherit; }
+.wz-dir.on { background: #FF7A1A; border-color: #FF7A1A; color: #12161A; }
+.wz-dot { display: flex; align-items: center; justify-content: center; color: #38434B; font-size: 22px; }
+.wz-card { background: #1E252B; border: 2px solid #38434B; border-radius: 10px; padding: 18px; }
+.wz-cl { font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #B8C0C6; }
+.wz-big { font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-weight: 800; font-size: 38px; margin-top: 4px; }
+.wz-cs, .wz-list { font-size: 18px; color: #DDE2E6; margin-top: 4px; line-height: 1.5; }
+.wz-chk { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; background: #1E252B; border: 0; border-radius: 10px; padding: 10px 16px; color: #F2F2EE; text-align: left; font-family: inherit; }
+.wz-ci { width: 36px; height: 36px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; flex: none; }
+.wz-ci.ok { background: #FF7A1A; color: #12161A; } .wz-ci.no { background: #2A2118; border: 2px solid #FF9A4D; color: #FF9A4D; }
+.wz-ct b { display: block; font-size: 18px; } .wz-ct small { font-size: 15px; color: #B8C0C6; }
+.wz-bar { position: fixed; left: 10px; right: 10px; top: 10px; z-index: 2900; background: rgba(18,22,26,.96); border: 2px solid #FF7A1A; border-radius: 12px; padding: 12px; color: #F2F2EE; font-family: Inter, system-ui, sans-serif; }
+.wz-bt { font-size: 18px; font-weight: 700; } .wz-bs { font-size: 15px; color: #FF9A4D; margin-top: 2px; }
+.wz-bb { display: flex; gap: 8px; margin-top: 10px; }
+.wz-bb1 { flex: 1; min-height: 52px; background: #1E252B; border: 2px solid #38434B; color: #F2F2EE; border-radius: 10px; font-size: 17px; font-weight: 700; font-family: inherit; }
+.wz-bb1.wz-go { background: #FF7A1A; border-color: #FF7A1A; color: #12161A; }
+
+.toast { pointer-events: none; }
+body.wz-open .toast { bottom: auto; top: 150px; max-width: 92vw; font-size: 16px; padding: 12px 16px; }
+
+/* ===== Blaze Night look: re-colour through the app's own variables, then make everything bigger ===== */
+:root {
+  --bg: #12161A; --panel: #171D22; --panel-2: #1E252B; --line: #2C363E;
+  --text: #F2F2EE; --text-dim: #B8C0C6; --accent: #FF7A1A; --accent-dim: #6B3511;
+  --good: #5CC47D; --mid: #E8B04A; --bad: #EF6B5E; --link: #FF9A4D;
+}
+.panel { width: 380px; max-width: 94vw; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+#app.panel-hidden .panel { margin-left: calc(-1 * min(380px, 94vw)); }
+.panel-head { padding-bottom: 6px; border-bottom: 0; }
+.panel-head h1 { font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: .03em; }
+.panel-sub { font-size: 14px; margin-top: 6px; }
+.panel-sub select, #areaJump { height: 56px; font-size: 22px; font-weight: 700; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .03em; border: 2px solid #38434B; border-radius: 10px; padding: 0 12px; }
+.dp-hunting-lab { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--text-dim); margin-bottom: 4px; }
+.dp-setup-btn { width: 100%; min-height: 56px; font-size: 19px; }
+.panel-search { padding: 4px 16px 8px; }
+.panel-search input, input[type=text], input[type=date], input[type=time], input[type=search], select, textarea { min-height: 48px; font-size: 17px; border-radius: 10px; border-width: 2px; padding: 8px 12px; }
+textarea { min-height: 80px; }
+.sec-head { font-size: 16px; padding: 18px 16px; letter-spacing: .05em; min-height: 56px; }
+.sec-body { padding: 6px 16px 18px; }
+.subsec > .sec-head { font-size: 15px; padding: 14px 4px; min-height: 52px; }
+label.fld { font-size: 15px; margin: 14px 0 6px; }
+.btn { min-height: 52px; font-size: 18px; border-radius: 10px; padding: 12px 16px; color: #12161A; }
+.btn-ghost { background: #1E252B; color: var(--text); border: 2px solid #38434B; }
+.btn-sm { min-height: 48px; font-size: 16px; padding: 10px 14px; }
+.btn-row { gap: 10px; margin-top: 14px; }
+.btn-danger { color: #fff; }
+.hint, .panel-search-hint { font-size: 15px; line-height: 1.45; }
+.seg { border-width: 2px; border-radius: 10px; }
+.seg button { min-height: 52px; font-size: 17px; padding: 8px 6px; }
+.chip { min-height: 44px; font-size: 16px; padding: 8px 12px; display: inline-flex; align-items: center; }
+.chip-btn { min-height: 44px; font-size: 16px; }
+.panel-foot { padding: 12px 16px; flex-wrap: wrap; }
+.panel-foot .btn { min-height: 48px; font-size: 16px; }
+.panel-toggle { width: 52px; height: 52px; font-size: 24px; border-radius: 12px; border: 2px solid #38434B; }
+/* map buttons: bigger, with words under the icons */
+.leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 52px; height: 52px; line-height: 52px; font-size: 24px; }
+body .dp-locate, body .dp-ctl { width: 60px; height: 60px; min-height: 60px; flex-direction: column; gap: 2px; border-radius: 12px; font-size: 22px; line-height: 1; padding: 4px 0; display: flex; align-items: center; justify-content: center; }
+body .dp-ctl svg { width: 24px; height: 24px; }
+body .dp-locate[data-lab]::after, body .dp-ctl[data-lab]::after { content: attr(data-lab); font-size: 11px; font-weight: 700; color: #1b1b1b; line-height: 1; }
+body .dp-add { font-size: 28px; }
+body .dp-add-menu { right: 66px; } body .dp-add-menu button { width: 170px; min-height: 52px; font-size: 16px; }
+.leaflet-control-layers-toggle { width: 60px !important; height: 60px !important; background-size: 30px !important; }
+.leaflet-control-layers-toggle::after { content: "Layers"; position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 700; color: #1b1b1b; }
+.leaflet-control-layers-toggle { position: relative; }
+/* ===== bottom bar ===== */
+.dp-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; display: flex; height: calc(76px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); background: #0C0F12; border-top: 1px solid #2C363E; }
+.dp-tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; border: 0; color: #B8C0C6; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; min-height: 56px; }
+.dp-tabs button.on { color: #FF9A4D; font-weight: 700; }
+.dp-tabs svg { width: 26px; height: 26px; }
+@media (min-width: 641px) { .dp-tabs { right: auto; width: 380px; } }
+.leaflet-bottom { margin-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.dp-offline-ask { bottom: 92px; }
+.toast { bottom: 92px; }
+/* what each tab shows */
+.panel-body > .sec { display: none; }
+body[data-tab="today"] .panel-body > .sec[data-sec="brief"], body[data-tab="today"] .panel-body > .sec[data-sec="hunt"], body[data-tab="today"] .panel-body > .sec[data-sec="weather"],
+body[data-tab="stands"] .panel-body > .sec[data-sec="stands"],
+body[data-tab="log"] .panel-body > .sec[data-sec="sitlog"], body[data-tab="log"] .panel-body > .sec[data-sec="harvest"], body[data-tab="log"] .panel-body > .sec[data-sec="recovery"],
+body[data-tab="more"] .panel-body > .sec[data-sec="setup"], body[data-tab="more"] .panel-body > .sec[data-sec="scouting"] { display: block; }
+body:not([data-tab="today"]) .panel-search, body:not([data-tab="today"]) #dpTodayTop { display: none; }
+body:not([data-tab="more"]) .panel-foot, body:not([data-tab="more"]) #dpMoreTop { display: none; }
+body[data-tab="today"] .panel-head .dp-hunting-lab { display: block; }
+/* Today top: finish-setup card + the big Start a sit button */
+#dpTodayTop { padding: 4px 16px 6px; display: flex; flex-direction: column; gap: 12px; }
+.dp-finish { background: #2A2118; border: 2px solid #FF9A4D; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.dp-finish .t { flex: 1; } .dp-finish b { display: block; font-size: 18px; } .dp-finish small { font-size: 15px; color: #DDE2E6; }
+.dp-finish .btn { min-height: 48px; padding: 8px 14px; } .dp-x { width: 44px; height: 44px; background: none; border: 0; color: #B8C0C6; font-size: 28px; }
+.dp-bigsit { min-height: 68px; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .06em; text-transform: uppercase; width: 100%; }
+#dpMoreTop { padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; }
+.dp-switchrow { display: flex; align-items: center; gap: 12px; min-height: 64px; background: #1E252B; border-radius: 10px; padding: 8px 16px; }
+.dp-switchrow b { flex: 1; font-size: 19px; }
+.dp-sw { width: 64px; height: 36px; border-radius: 18px; background: #38434B; position: relative; border: 0; flex: none; }
+.dp-sw::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 14px; background: #B8C0C6; transition: left .15s; }
+.dp-sw.on { background: #FF7A1A; } .dp-sw.on::after { left: 32px; background: #12161A; }
+/* help text off: hide the how-to lines, keep every status message */
+body.help-off .hint.how, body.help-off .panel-body > .sec[data-sec="setup"] { display: none !important; }
+.dp-help-btn { width: 52px; height: 52px; border-radius: 12px; border: 2px solid #38434B; background: #222B32; color: #FF9A4D; font-size: 26px; font-weight: 800; cursor: pointer; flex: none; }
+body:not(.help-off) .dp-help-btn { background: #FF7A1A; color: #12161A; border-color: #FF7A1A; }
+.panel-head { position: relative; }
+
+.dp-offline-ask { padding: 10px 12px; font-size: 14px; width: min(96vw, 440px); }
+.dp-offline-ask .oa-row { margin-top: 8px; gap: 8px; flex-wrap: nowrap; }
+.dp-offline-ask .btn-sm { min-height: 44px; padding: 8px 10px; font-size: 15px; flex: 1; }
+.dp-offline-ask .oa-sub { font-size: 13px; margin-top: 6px; }
+
+.dp-mapwarn{background:#3a1410;border:2px solid #ff4d3a;border-radius:14px;padding:14px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
+.dp-mapwarn b{font-size:18px;color:#ff8a78}
+.dp-mapwarn span{font-size:15px;color:var(--ink,#eee)}
+.dp-mapwarn .btn{min-height:52px;font-size:18px;font-weight:700;background:#FF7A1A;color:#111;border:0}
+.dp-savemsg{font-size:14px;color:#ffc9a0}
+
 .toast {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
   background: #262f38; color: var(--text); border: 1px solid var(--line);
@@ -2990,6 +3129,7 @@ const fmtF = (t) => (t == null ? "–" : Math.round(t) + "°");
 const hpaToInHg = (h) => h * 0.0295299830714;
 
 function toast(msg) {
+  if (typeof wzOpen !== 'undefined' && wzOpen && /^Weather/i.test(String(msg))) return; // keep the walkthrough clear of weather notices
   let t = $(".toast");
   if (!t) {
     t = document.createElement("div");
@@ -3265,6 +3405,7 @@ function saveState() {
   } catch (e) {
     toast("Could not save — storage full or blocked");
   }
+  try { dpAfterSave(); } catch (e) {}
 }
 
 /* ------------------------------------------------------------- weather --- */
@@ -5031,7 +5172,7 @@ function harvestPopup(h, marker) {
     <label class="fld">From stand</label>
     <select id="hvStand">${stOpts}</select>
     <div class="hint" id="hvDistLine">${esc(harvestDistLine(h))}</div>
-    <div class="hint">Drag the pin on the map — this distance updates as you move it.</div>
+    <div class="hint how">Drag the pin on the map — this distance updates as you move it.</div>
     <label class="fld">Note</label>
     <textarea id="hvNote" placeholder="shot distance, conditions, tracking…">${esc(h.note || "")}</textarea>
     <div style="display:flex;gap:6px;margin-top:6px">
@@ -5281,7 +5422,7 @@ function renderRecoveryPanel() {
 
   if (!t) {
     box.innerHTML =
-      `<div class="hint">After a shot: mark where the deer was standing, pick the hit, and the app tells you how long to wait — then track with a GPS breadcrumb and blood marks.</div>` +
+      `<div class="hint how">After a shot: mark where the deer was standing, pick the hit, and the app tells you how long to wait — then track with a GPS breadcrumb and blood marks.</div>` +
       (placingRec ? placeRecoveryControls()
         : `<div class="btn-row"><button class="btn btn-sm" id="recStartShot">Mark a shot</button></div>`) +
       pastHTML;
@@ -5307,7 +5448,7 @@ function renderRecoveryPanel() {
         <div class="rec-wait">${ready
           ? `You've waited ${elapsedStr} — okay to take up the trail slowly.`
           : `Waited ${elapsedStr} of ${waitStr}. Sit tight; back out quietly if you're still near the deer.`}</div>
-      </div>` : `<div class="hint">Pick the hit for a wait time.</div>`}
+      </div>` : `<div class="hint how">Pick the hit for a wait time.</div>`}
     <label class="fld">Tracking</label>
     <div id="recTrail" class="hint">${t.bloods.length} blood · ${trailYards(t.crumbs)} yd walked</div>
     <div class="btn-row">
@@ -5391,6 +5532,7 @@ function startDraw(kind) {
 }
 
 function onDrawCreated(e) {
+  if (map._dp_wizard) { const f = map._dp_wizard; map._dp_wizard = null; f(e); return; }
   const kind = (map._dp_activeDraw && map._dp_activeDraw._dp_kind) || "trail";
   const latlngs = flattenLatLngs(e.layer.getLatLngs());
   const label = prompt(kind === "boundary" ? "Name this property line:" : "Label for this trail:", kind === "boundary" ? "Property line" : "Trail");
@@ -5582,6 +5724,7 @@ function renderMapTools() {
 
     box.innerHTML = `
       <div class="btn-row">
+        <button class="btn btn-sm" id="btnWizardNew">+ Add another property</button>
         <button class="btn btn-ghost btn-sm" id="btnDrawBoundary">Draw property line</button>
         <button class="btn btn-ghost btn-sm" id="btnDrawTrail">Draw trail</button>
       </div>
@@ -5591,7 +5734,7 @@ function renderMapTools() {
       </div>
       ${
         (state.shapes || []).some((s) => s.kind === "trail")
-          ? `<div class="hint">Tap the trail icon on the map (top right) to show or hide all trails — nothing gets deleted.</div>`
+          ? `<div class="hint how">Tap the trail icon on the map (top right) to show or hide all trails — nothing gets deleted.</div>`
           : ""
       }
       ${
@@ -5600,8 +5743,9 @@ function renderMapTools() {
              <div class="btn-row"><button class="btn btn-sm btn-danger" id="btnClearShapes">Delete all lines</button></div>`
           : `<div class="hint">No property lines or trails yet.</div>`
       }
-      <div class="hint">You can also tap a line on the map to rename, delete, or edit it.</div>`;
+      <div class="hint how">You can also tap a line on the map to rename, delete, or edit it.</div>`;
     $("#btnDrawBoundary").onclick = () => startDraw("boundary");
+    $("#btnWizardNew").onclick = () => wzStart("new");
     $("#btnDrawTrail").onclick = () => startDraw("trail");
     $("#btnCornerBoundary").onclick = () => startCornerEditor("boundary");
     $("#btnCornerTrail").onclick = () => startCornerEditor("trail");
@@ -5652,7 +5796,7 @@ function renderMapTools() {
     .join("");
 
   box.innerHTML = `
-    <div class="hint">${cornerEd.kind === "boundary" ? "Property line" : "Trail"} corners — type or paste <code>lat, lng</code>, drag the numbered handles on the map, or tap the map to add.</div>
+    <div class="hint how">${cornerEd.kind === "boundary" ? "Property line" : "Trail"} corners — type or paste <code>lat, lng</code>, drag the numbered handles on the map, or tap the map to add.</div>
     <div class="vtx-list">${rows || '<div class="hint">No corners yet.</div>'}</div>
     <div class="btn-row">
       <button class="btn btn-sm btn-ghost" id="mvAddCenter">+ Corner at map center</button>
@@ -5888,12 +6032,11 @@ function showOfflineAsk(bounds, plan) {
   const el = document.createElement("div");
   el.className = "dp-offline-ask";
   el.innerHTML =
-    `<div><b>Save the map for ${esc(label)}?</b> It isn't stored on this phone yet, so it won't show in the woods without signal. ` +
-    `Download it now while you have a connection (about ${mb} MB).</div>` +
+    `<div><b>Save the map for ${esc(label)}?</b> It's not on this phone yet, so it won't show without signal (about ${mb} MB).</div>` +
     `<div class="oa-row">` +
-    `<button class="btn btn-sm" data-a="go">Download (${plan.count} tiles)</button>` +
+    `<button class="btn btn-sm" data-a="go">Download</button>` +
     `<button class="btn btn-sm btn-ghost" data-a="later">Not now</button>` +
-    `<button class="btn btn-sm btn-ghost" data-a="never">Don't ask again</button></div>` +
+    `<button class="btn btn-sm btn-ghost" data-a="never">Never</button></div>` +
     `<div class="oa-sub" id="offlineAskProg">Your GPS dot works without signal. It's only the map picture that needs saving.</div>`;
   document.body.appendChild(el);
   el.querySelector('[data-a="later"]').onclick = () => { offlineSnooze(key, 12 * 3600 * 1000); hideOfflineAsk(); };
@@ -5907,7 +6050,7 @@ function showOfflineAsk(bounds, plan) {
 }
 async function checkOfflineCoverage() {
   try {
-    if (!map || offlineBusy || offlineAskShown || typeof indexedDB === "undefined") return;
+    if (!map || offlineBusy || offlineAskShown || wzOpen || typeof indexedDB === "undefined") return;
     const key = offlineAskKey();
     if (offlineSnoozed(key)) return;
     const bounds = offlineTargetBounds();
@@ -5942,7 +6085,7 @@ function renderOfflinePanel() {
       ${activeBoundaryId ? `<button class="btn btn-sm" id="btnDownloadProperty"${offlineBusy ? " disabled" : ""}>Download whole property</button>` : ""}
       <button class="btn btn-sm btn-ghost" id="btnClearOffline">Clear offline maps</button>
     </div>
-    <div class="hint">Grabs the <b>${esc(state.settings.layer || "Satellite")}</b> tiles for the area you're looking at, zoomed out to zoomed in. Do this on wifi before you head out — it also happens quietly on its own for any spot you've simply looked at while online.</div>`;
+    <div class="hint how">Grabs the <b>${esc(state.settings.layer || "Satellite")}</b> tiles for the area you're looking at, zoomed out to zoomed in. Do this on wifi before you head out — it also happens quietly on its own for any spot you've simply looked at while online.</div>`;
   if (!offlineBusy)
     countTiles().then((n) => {
       const s = $("#offlineStatus");
@@ -6208,14 +6351,19 @@ function renderAreaJump() {
   if (!el) return;
   const bs = boundaryShapes();
   if (!bs.length) {
-    el.textContent = "No property lines drawn — Map panel to add one";
+    el.innerHTML = `<span class="dp-hunting-lab">HUNTING</span><button type="button" class="btn dp-setup-btn" id="dpSetupProp">Set up my property</button>`;
+    $("#dpSetupProp").onclick = () => wzStart("new", 2);
     return;
   }
   const opts =
     bs.map((b) => `<option value="${b.id}" ${b.id === activeBoundaryId ? "selected" : ""}>${esc(b.label || "Property line")}</option>`).join("") +
-    (activeBoundaryId ? "" : `<option value="" selected>All areas</option>`);
-  el.innerHTML = `<select id="areaJump">${opts}</select>`;
-  $("#areaJump").onchange = (e) => jumpToArea(e.target.value);
+    (activeBoundaryId ? "" : `<option value="" selected>All areas</option>`) +
+    `<option value="__new">+ Add another property</option>`;
+  el.innerHTML = `<span class="dp-hunting-lab">HUNTING</span><select id="areaJump" aria-label="Switch property">${opts}</select>`;
+  $("#areaJump").onchange = (e) => {
+    if (e.target.value === "__new") { renderAreaJump(); wzStart("new"); return; }
+    jumpToArea(e.target.value);
+  };
 }
 
 function jumpToArea(id) {
@@ -6273,7 +6421,8 @@ function renderSetupSteps() {
   box.innerHTML =
     `<ol class="steps">` +
     SETUP_STEPS.map((st) => `<li><b>${esc(st[0])}</b><span>${st[1]}</span></li>`).join("") +
-    `</ol><div class="btn-row"><button class="btn btn-sm btn-ghost" id="btnHideSetup">Hide these steps</button></div>`;
+    `</ol><div class="btn-row"><button class="btn btn-sm" id="btnWizardStart">Start guided setup</button><button class="btn btn-sm btn-ghost" id="btnHideSetup">Hide these steps</button></div>`;
+  $("#btnWizardStart").onclick = () => wzStart("new");
   $("#btnHideSetup").onclick = () => {
     state.settings.hideSetup = true;
     saveState();
@@ -6331,7 +6480,7 @@ function renderPanel() {
       "map",
       "Property lines",
       `<div id="mapTools"></div>
-       <div class="hint">Draw a line around each place you hunt — everything inside it is grouped, and the ranking only shows that ground.</div>`,
+       <div class="hint how">Draw a line around each place you hunt — everything inside it is grouped, and the ranking only shows that ground.</div>`,
       false,
       true
     ) +
@@ -6590,7 +6739,7 @@ function renderScoutPanel() {
   const insideOn = state.settings.scoutInsideProperty !== false;
 
   box.innerHTML =
-    `<div class="hint" style="margin-bottom:4px">How steadily each stand scores across all 8 winds.</div>` +
+    `<div class="hint how" style="margin-bottom:4px">How steadily each stand scores across all 8 winds.</div>` +
     relHTML +
     `<div class="btn-row" style="margin-top:12px">
       <button class="btn btn-sm" id="btnRunScout">${scoutCandidates.length ? "Re-scan terrain" : "Scout the terrain"}</button>
@@ -6599,9 +6748,9 @@ function renderScoutPanel() {
     ${
       hasBoundary
         ? `<label class="fld"><input type="checkbox" id="scoutInside" ${insideOn ? "checked" : ""}/> Only inside the drawn property line</label>`
-        : `<div class="hint">Draw a property line (Map panel) to keep the scout inside your ground.</div>`
+        : `<div class="hint how">Draw a property line (Map panel) to keep the scout inside your ground.</div>`
     }
-    <div class="hint">Finds ridge, draw and saddle spots that concentrate deer.${
+    <div class="hint how">Finds ridge, draw and saddle spots that concentrate deer.${
       scoutCandidates._scopedToProperty ? " Scoped to your property line." : ""
     }</div>` +
     candHTML;
@@ -6951,7 +7100,7 @@ function renderTerrainPanel() {
         s.terrainOpacity != null ? s.terrainOpacity : 65
       }" style="width:100%" />
       <div id="terrainLegend" class="hint"></div>
-      <div class="hint">Tap the map to read elevation, slope, aspect and thermal at a point.</div>`
+      <div class="hint how">Tap the map to read elevation, slope, aspect and thermal at a point.</div>`
         : ""
     }`;
 
@@ -7901,10 +8050,12 @@ function openSection(id) {
 }
 function hidePanel() {
   $("#app").classList.add("panel-hidden");
+  try { dpSyncTabs("map"); } catch (e) {}
   setTimeout(() => map && map.invalidateSize(), 220);
 }
 function showPanel() {
   $("#app").classList.remove("panel-hidden");
+  try { dpSyncTabs(document.body.dataset.tab || "today"); } catch (e) {}
   setTimeout(() => map && map.invalidateSize(), 220);
 }
 
@@ -7981,6 +8132,554 @@ const errOut = (m) => {
   console.error(m);
 };
 
+/* ===================== guided setup walkthrough =====================
+   Shows itself only when nothing is set up yet (no property line, no real
+   stands, no sits). Re-opens from "Add another property" or "Start guided
+   setup". It uses the app's own functions, so everything it makes is normal data. */
+const WZ_KEY = "deerPlanner.setup";
+const WZ_TOTAL = 5;
+const WZ_EXAMPLE = /^Example – edit or delete/;
+let wzOpen = false, wzStep = 1, wzMode = "first", wzData = {}, wzDrawH = null, wzBar = null, wzPlaceFn = null;
+
+function wzFlag() { try { return JSON.parse(localStorage.getItem(WZ_KEY) || "{}"); } catch (e) { return {}; } }
+function wzSetFlag(o) { try { localStorage.setItem(WZ_KEY, JSON.stringify(Object.assign(wzFlag(), o))); } catch (e) {} }
+function wzNeedsSetup() {
+  const f = wzFlag();
+  if (f.done || f.skipped) return false;
+  const realStands = state.stands.filter((s) => !WZ_EXAMPLE.test(s.name || "")).length;
+  return !boundaryShapes().length && !realStands && !(state.sits || []).length && !(state.harvests || []).length;
+}
+function wzBounds() {
+  const s = wzData.boundaryId && state.shapes.find((x) => x.id === wzData.boundaryId);
+  if (s && s.latlngs && s.latlngs.length > 2) return L.latLngBounds(s.latlngs).pad(0.15);
+  return map.getBounds().pad(0.15);
+}
+function wzStart(mode, step) {
+  wzMode = mode || "first";
+  wzData = {};
+  wzStep = step || 1;
+  wzOpen = true;
+  document.body.classList.add('wz-open');
+  hideOfflineAsk();
+  if (window.matchMedia("(max-width:640px)").matches) hidePanel();
+  wzRender();
+}
+function wzClose(showApp) {
+  const el = $(".wz");
+  if (el) el.remove();
+  wzBarClose();
+  wzOpen = false;
+  document.body.classList.remove('wz-open');
+  if (showApp) showPanel();
+  if (typeof dpRenderTodayTop === "function") { dpRefreshMapSaved(); dpRenderTodayTop(); }
+}
+function wzRoot() {
+  let el = $(".wz");
+  if (!el) { el = document.createElement("div"); el.className = "wz"; document.body.appendChild(el); }
+  el.style.display = "";
+  return el;
+}
+function wzHead(n, title, sub) {
+  let segs = "";
+  for (let i = 1; i <= WZ_TOTAL; i++) segs += `<i class="${i <= n ? "on" : ""}"></i>`;
+  return `<div class="wz-top"><div class="wz-segs">${segs}</div>
+    <div class="wz-kick">${wzMode === "new" ? "NEW PROPERTY · " : ""}STEP ${n} OF ${WZ_TOTAL}</div>
+    <h1 class="wz-h">${title}</h1><p class="wz-p">${sub}</p></div>`;
+}
+const wzWhy = (t) => `<div class="wz-why"><b>Why this matters.</b> ${t}</div>`;
+function wzFoot(opts) {
+  return `<div class="wz-foot"><button class="wz-btn" data-wz="next" type="button">${opts.next || "Next"}</button>
+    <div class="wz-row2">${opts.back === false ? "" : `<button class="wz-link wz-bordered" data-wz="back" type="button">Back</button>`}
+    ${opts.later ? `<button class="wz-link" data-wz="later" type="button">${opts.later}</button>` : ""}</div></div>`;
+}
+function wzNav(root, onNext) {
+  const b = root.querySelector('[data-wz="back"]'), n = root.querySelector('[data-wz="next"]'), l = root.querySelector('[data-wz="later"]');
+  if (b) b.onclick = () => { wzStep = Math.max(1, wzStep - 1); wzRender(); };
+  if (n) n.onclick = onNext || (() => { wzStep++; wzRender(); });
+  if (l) l.onclick = () => { wzStep++; wzRender(); };
+}
+function wzRender() {
+  wzBarClose();
+  const root = wzRoot();
+  wzData.msg = wzData.msg || "";
+  ({ 1: wzS1, 2: wzS2, 3: wzS3, 4: wzS4, 5: wzS5, 6: wzDone }[wzStep])(root);
+}
+
+/* ---- the little bar shown over the map while the hunter taps ---- */
+function wzBarOpen(html) {
+  wzBarClose();
+  const root = $(".wz");
+  if (root) root.style.display = "none";
+  wzBar = document.createElement("div");
+  wzBar.className = "wz-bar";
+  wzBar.innerHTML = html;
+  document.body.appendChild(wzBar);
+  return wzBar;
+}
+function wzBarClose() {
+  if (wzBar) { wzBar.remove(); wzBar = null; }
+  if (wzPlaceFn && map) { map.off("click", wzPlaceFn); wzPlaceFn = null; }
+  document.body.style.cursor = "";
+}
+
+/* ---- step 1: find the ground ---- */
+function wzS1(root) {
+  root.innerHTML =
+    wzHead(1, "Find your ground", "Where do you hunt? Type a town, an address or a ZIP code. Or tap the button if you're standing on it now.") +
+    `<div class="wz-body">
+      <label class="wz-lab" for="wzQ">Town, address or ZIP</label>
+      <form id="wzForm" class="wz-row"><input id="wzQ" class="wz-in" type="text" autocomplete="off" placeholder="Type here…" value="${esc(wzData.q || "")}"><button class="wz-btn wz-btn2 wz-sm" type="submit">Search</button></form>
+      <div id="wzRes"></div>
+      <button class="wz-btn wz-btn2" id="wzGps" type="button">Use where I'm standing</button>
+      <div id="wzMsg" class="wz-msg">${wzData.placed ? "✓ Map moved to " + esc(wzData.placed) : ""}</div>
+      ${wzWhy("The map jumps to your land so the next steps start in the right place.")}
+    </div>` +
+    wzFoot({ back: false, later: wzMode === "first" ? "I'll set it up myself" : "Cancel" });
+  wzNav(root);
+  const later = root.querySelector('[data-wz="later"]');
+  later.onclick = () => {
+    if (wzMode === "first") wzSetFlag({ skipped: true });
+    wzClose(true);
+  };
+  const msg = (t) => { $("#wzMsg").innerHTML = t; };
+  $("#wzForm").onsubmit = (e) => {
+    e.preventDefault();
+    const q = $("#wzQ").value.trim();
+    if (!q) return;
+    wzData.q = q;
+    $("#wzRes").innerHTML = `<div class="wz-msg">Searching…</div>`;
+    fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&q=" + encodeURIComponent(q), { headers: { Accept: "application/json" } })
+      .then((r) => r.json())
+      .then((rows) => {
+        if (!rows || !rows.length) { $("#wzRes").innerHTML = `<div class="wz-msg">Nothing found. Try the town and state.</div>`; return; }
+        $("#wzRes").innerHTML = rows.map((x, i) => `<button type="button" class="wz-res" data-i="${i}">${esc(x.display_name)}</button>`).join("");
+        $$(".wz-res", root).forEach((b) => {
+          b.onclick = () => {
+            const x = rows[+b.dataset.i], bb = x.boundingbox;
+            if (bb) map.fitBounds([[+bb[0], +bb[2]], [+bb[1], +bb[3]]], { maxZoom: 16, padding: [30, 30], animate: false });
+            else map.setView([+x.lat, +x.lon], 15, { animate: false });
+            wzData.placed = x.display_name.split(",").slice(0, 2).join(",");
+            $("#wzRes").innerHTML = "";
+            msg("✓ Map moved to " + esc(wzData.placed));
+          };
+        });
+      })
+      .catch(() => { $("#wzRes").innerHTML = `<div class="wz-msg">Search needs a connection. You can tap Next and move the map yourself.</div>`; });
+  };
+  $("#wzGps").onclick = () => {
+    if (!navigator.geolocation) { msg("This phone won't share its location. Try typing the town."); return; }
+    msg("Finding you…");
+    navigator.geolocation.getCurrentPosition(
+      (p) => { map.setView([p.coords.latitude, p.coords.longitude], 16, { animate: false }); wzData.placed = "where you're standing"; msg("✓ Map moved to where you're standing"); },
+      () => msg("Couldn't get your location. Check that location is allowed, or type the town."),
+      { enableHighAccuracy: true, timeout: 12000 }
+    );
+  };
+}
+
+/* ---- step 2: mark the property ---- */
+function wzSaveBoundary(latlngs) {
+  const shape = { id: uid(), kind: "boundary", latlngs, label: wzData.name || "My property" };
+  state.shapes.push(shape);
+  saveState();
+  wzData.boundaryId = shape.id;
+  wzData.corners = latlngs.length;
+  map.fitBounds(L.latLngBounds(latlngs).pad(0.2), { animate: false });
+  recomputeActiveBoundary();
+  shapesChanged();
+}
+function wzS2(root) {
+  const done = !!wzData.boundaryId;
+  root.innerHTML =
+    wzHead(2, "Mark your property", "First zoom the map in until your land fills the screen. Then tap each corner, in order around the edge, and tap Finish.") +
+    `<div class="wz-body">
+      <label class="wz-lab" for="wzName">Name for this property</label>
+      <input id="wzName" class="wz-in" type="text" value="${esc(wzData.name || "My property")}">
+      ${done ? `<div class="wz-ok">✓ Property line saved (${wzData.corners} corners)</div>` : ""}
+      <button class="wz-btn" id="wzTap" type="button">${done ? "Draw it again" : "Tap the corners on the map"}</button>
+      <button class="wz-btn wz-btn2" id="wzPasteBtn" type="button">Paste corner coordinates</button>
+      <div id="wzPasteBox" style="display:none"><textarea id="wzPaste" class="wz-in wz-ta" placeholder="One corner per line, like:\n38.9255, -88.9521"></textarea><button class="wz-btn wz-btn2" id="wzPasteSave" type="button">Save these corners</button></div>
+      <div id="wzMsg" class="wz-msg"></div>
+      ${wzWhy("Everything inside the line is grouped as one property, so stands and scouting stay on your ground.")}
+    </div>` +
+    wzFoot({ next: done ? "Next" : "Next", later: done ? "" : "I'll skip the line" });
+  wzNav(root);
+  $("#wzName").onchange = () => { wzData.name = $("#wzName").value.trim() || "My property"; };
+  $("#wzTap").onclick = () => wzDrawProperty();
+  $("#wzPasteBtn").onclick = () => { $("#wzPasteBox").style.display = ""; };
+  $("#wzPasteSave").onclick = () => {
+    wzData.name = $("#wzName").value.trim() || "My property";
+    const pts = $("#wzPaste").value.split(/\n/).map((l) => parseCoords(l)).filter(Boolean);
+    if (pts.length < 3) { $("#wzMsg").textContent = "I need at least 3 corners, one per line."; return; }
+    wzSaveBoundary(pts);
+    wzRender();
+  };
+}
+function wzDrawProperty() {
+  wzData.name = ($("#wzName") && $("#wzName").value.trim()) || "My property";
+  try { if (map._dp_activeDraw) map._dp_activeDraw.disable(); } catch (e) {}
+  const h = new L.Draw.Polygon(map, { shapeOptions: SHAPE_STYLE.boundary, showArea: false });
+  h._dp_kind = "boundary";
+  map._dp_activeDraw = h;
+  wzDrawH = h;
+  const bar = wzBarOpen(
+    `<div class="wz-bt">Tap each corner of your land, in order.</div><div class="wz-bs" id="wzCnt">0 corners so far</div><div class="wz-bs" id="wzZoom"></div>
+     <div class="wz-bb"><button type="button" class="wz-bb1" data-b="undo">Undo</button><button type="button" class="wz-bb1 wz-go" data-b="fin">Finish</button><button type="button" class="wz-bb1" data-b="x">Cancel</button></div>`
+  );
+  const count = () => { const n = h._markers ? h._markers.length : 0; const c = $("#wzCnt"); if (c) c.textContent = n + (n === 1 ? " corner" : " corners") + " so far"; };
+  const zoomHint = () => { const z = $("#wzZoom"); if (z) z.textContent = map.getZoom() < 15 ? "Pinch to zoom in closer first so the corners are accurate." : ""; };
+  zoomHint();
+  map.on("draw:drawvertex", count);
+  map.on("zoomend", zoomHint);
+  const off = () => { map.off("draw:drawvertex", count); map.off("zoomend", zoomHint); };
+  map._dp_wizard = (e) => {
+    off();
+    wzSaveBoundary(flattenLatLngs(e.layer.getLatLngs()));
+    wzRender();
+  };
+  bar.querySelector('[data-b="undo"]').onclick = () => { h.deleteLastVertex(); count(); };
+  bar.querySelector('[data-b="fin"]').onclick = () => {
+    if (!h._markers || h._markers.length < 3) { toast("Tap at least 3 corners first"); return; }
+    h.completeShape();
+  };
+  bar.querySelector('[data-b="x"]').onclick = () => { off(); map._dp_wizard = null; try { h.disable(); } catch (e) {} wzRender(); };
+  h.enable();
+}
+
+/* ---- step 3: add a stand ---- */
+const WZ_DIRS = [["NW", "N", "NE"], ["W", null, "E"], ["SW", "S", "SE"]];
+function wzS3(root) {
+  const added = wzData.stands || 0;
+  if (added && !wzData.adding) {
+    root.innerHTML =
+      wzHead(3, "Stand saved", `${added === 1 ? "Your first stand is on the map." : added + " stands are on the map."} Add another now, or keep going. You can add more any time.`) +
+      `<div class="wz-body"><div class="wz-ok">✓ ${esc(wzData.lastStand || "Stand")} added</div>
+        <button class="wz-btn wz-btn2" id="wzMore" type="button">Add another stand</button></div>` + wzFoot({ next: "Next" });
+    wzNav(root);
+    $("#wzMore").onclick = () => { wzData.adding = true; wzData.dirs = []; wzData.stName = ""; wzRender(); };
+    return;
+  }
+  const dirs = wzData.dirs || [];
+  const cells = WZ_DIRS.map((r) => r.map((d) => d ? `<button type="button" class="wz-dir ${dirs.includes(d) ? "on" : ""}" data-d="${d}">${d}</button>` : `<div class="wz-dot">●</div>`).join("")).join("");
+  root.innerHTML =
+    wzHead(3, "Add your first stand", "Tap the map where it is. Give it a name you'll remember.") +
+    `<div class="wz-body">
+      <label class="wz-lab" for="wzStName">Stand name</label>
+      <input id="wzStName" class="wz-in" type="text" value="${esc(wzData.stName || "")}" placeholder="Stand ${(wzData.stands || 0) + 1}">
+      <div class="wz-q">Which way do deer usually come from?</div>
+      <div class="wz-sub">Tap every direction that fits. You can change this later.</div>
+      <div class="wz-grid">${cells}</div>
+      <div class="wz-sub">The app uses this to tell you which winds are good for the stand, so the wind doesn't carry your scent to the deer.</div>
+      <button class="wz-btn" id="wzPlace" type="button">Place it on the map</button>
+    </div>` +
+    wzFoot({ next: "Next", later: "Add stands later" });
+  wzNav(root);
+  const keep = () => { wzData.stName = $("#wzStName").value.trim(); };
+  $$(".wz-dir", root).forEach((b) => {
+    b.onclick = () => {
+      keep();
+      const d = b.dataset.d;
+      wzData.dirs = wzData.dirs || [];
+      const i = wzData.dirs.indexOf(d);
+      if (i >= 0) wzData.dirs.splice(i, 1); else wzData.dirs.push(d);
+      b.classList.toggle("on");
+    };
+  });
+  $("#wzPlace").onclick = () => { keep(); wzPlaceStand(); };
+}
+function wzAddStand(lat, lng) {
+  state.stands = state.stands.filter((s) => !WZ_EXAMPLE.test(s.name || ""));
+  const n = state.stands.length + 1;
+  const st = { id: uid(), name: wzData.stName || "Stand " + n, type: "fixed", lat, lng, goodWinds: [], deerDirs: (wzData.dirs || []).slice(), notes: "" };
+  state.stands.push(st);
+  saveState();
+  renderStandMarkers();
+  renderStands();
+  wzData.stands = (wzData.stands || 0) + 1;
+  wzData.lastStand = st.name;
+  wzData.adding = false;
+  wzData.stName = "";
+  wzData.dirs = [];
+}
+function wzPlaceStand() {
+  if (typeof placing !== "undefined" && placing) cancelPlace();
+  const bar = wzBarOpen(`<div class="wz-bt">Tap the map where the stand is.</div><div class="wz-bb"><button type="button" class="wz-bb1" data-b="me">Use my location</button><button type="button" class="wz-bb1" data-b="x">Cancel</button></div>`);
+  document.body.style.cursor = "crosshair";
+  const finish = (lat, lng) => { wzBarClose(); wzAddStand(lat, lng); wzRender(); };
+  wzPlaceFn = (e) => { if (e.originalEvent && e.originalEvent.target && e.originalEvent.target.closest && e.originalEvent.target.closest(".wz-bar")) return; finish(e.latlng.lat, e.latlng.lng); };
+  map.on("click", wzPlaceFn);
+  bar.querySelector('[data-b="x"]').onclick = () => { wzBarClose(); wzRender(); };
+  bar.querySelector('[data-b="me"]').onclick = () => {
+    if (!navigator.geolocation) { toast("This phone won't share its location"); return; }
+    navigator.geolocation.getCurrentPosition((p) => finish(p.coords.latitude, p.coords.longitude), () => toast("Couldn't get your location. Tap the map instead."), { enableHighAccuracy: true, timeout: 12000 });
+  };
+}
+
+/* ---- step 4: save the map ---- */
+function wzS4(root) {
+  const b = wzBounds(), plan = offlinePlanFor(b);
+  root.innerHTML =
+    wzHead(4, "Save the map for the woods", "This step matters most. If you lose signal in the woods, this saved map is how you still find your way. Do it now while you have a connection.") +
+    `<div class="wz-body"><div class="wz-card" id="wzMapCard"><div class="wz-cl">YOUR PROPERTY</div><div class="wz-big">${plan ? plan.count + " tiles" : "Large area"}</div><div class="wz-cs" id="wzMapSub">${plan ? "About " + Math.max(1, Math.round(plan.count * 9 / 1024)) + " MB · under a minute on wifi" : "Too big to save in one go."}</div></div>
+      <div id="wzMsg" class="wz-msg"></div>
+      ${wzWhy("Your GPS dot works with no signal. Only the map picture needs saving, and this saves it.")}</div>` +
+    wzFoot({ next: plan ? "Download the map" : "Next", later: "" });
+  wzNav(root, null);
+  const next = root.querySelector('[data-wz="next"]');
+  const skipOn = () => { next.textContent = "Next"; next.onclick = () => { wzStep++; wzRender(); }; };
+  if (!plan) { $("#wzMsg").textContent = "Your property is big. Zoom in on where you hunt, then use Offline maps from the main menu."; return; }
+  offlineCoverage(b).then((cov) => {
+    if (!wzOpen || wzStep !== 4) return;
+    if (cov >= 0.9) {
+      $("#wzMapSub").textContent = "Already saved on this phone";
+      $("#wzMsg").innerHTML = `<div class="wz-ok">✓ Nothing to do here</div>`;
+      wzData.mapDone = true;
+      skipOn();
+    }
+  });
+  next.onclick = async () => {
+    if (navigator.onLine === false) { $("#wzMsg").textContent = "No signal right now. Do this step when you have a connection."; return; }
+    next.disabled = true;
+    $("#wzMsg").innerHTML = `<div class="wz-msg" id="offlineAskProg">Downloading…</div>`;
+    const r = await downloadOfflineArea({ bounds: b, zooms: plan.zooms, confirmed: true });
+    next.disabled = false;
+    if (r && !r.failed) { wzData.mapDone = true; $("#wzMsg").innerHTML = `<div class="wz-ok">✓ Map saved</div>`; skipOn(); }
+    else $("#wzMsg").innerHTML = `<div class="wz-msg">${r ? r.failed + " pieces didn't come through. Tap to try again." : "That didn't work. Check your connection and try again."}</div>`;
+  };
+}
+
+/* load terrain for the property; big areas fall back to coarser detail (the loader caps tiles) */
+async function wzLoadTerrain() {
+  if (terrainBusy) return false;
+  terrainBusy = true;
+  renderTerrainPanel();
+  let err = null;
+  try {
+    for (const z of [state.settings.terrainZoom || 14, 13, 12, 11]) {
+      err = null;
+      try {
+        await DPTerrain.load(wzBounds(), { zoom: z, name: wzData.name || undefined, onProgress: (m) => { const e = $("#wzMsg"); if (e) e.innerHTML = `<div class="wz-msg">${esc(m)}</div>`; } });
+        break;
+      } catch (e) { err = e; if (!/too large/i.test((e && e.message) || "")) break; }
+    }
+    if (err) throw err;
+    state.settings.terrainShow = true;
+    saveState();
+    refreshTerrainOverlay();
+    renderStands();
+    renderScoutPanel();
+    return true;
+  } catch (e) {
+    wzData.landErr = e && e.message ? e.message : "Terrain load failed";
+    return false;
+  } finally {
+    terrainBusy = false;
+    refreshTerrainAreas();
+  }
+}
+
+/* ---- step 5: land data ---- */
+function wzS5(root) {
+  root.innerHTML =
+    wzHead(5, "Load the land data", "This lets the app see hills, draws and saddles, and which way slopes face, so it can find where deer travel.") +
+    `<div class="wz-body"><div class="wz-card"><div class="wz-cl">WILL LOAD</div><div class="wz-list">Hills and slopes<br>Draws and saddles<br>Slope direction (sun and wind)</div></div>
+      <div id="wzMsg" class="wz-msg">${wzData.landDone ? '<div class="wz-ok">✓ Land data loaded</div>' : ""}</div>
+      ${wzWhy("Needs a connection. Once it's loaded it stays on your phone.")}</div>` +
+    wzFoot({ next: wzData.landDone ? "Next" : "Load the land data", later: wzData.landDone ? "" : "Do this later" });
+  wzNav(root, null);
+  const next = root.querySelector('[data-wz="next"]');
+  if (wzData.landDone) { next.onclick = () => { wzStep++; wzRender(); }; return; }
+  next.onclick = async () => {
+    if (navigator.onLine === false) { $("#wzMsg").textContent = "No signal right now. Do this step when you have a connection."; return; }
+    next.disabled = true;
+    $("#wzMsg").innerHTML = `<div class="wz-msg">Loading… this can take a minute.</div>`;
+    wzData.landErr = "";
+    const ok = await wzLoadTerrain();
+    next.disabled = false;
+    if (ok) { wzData.landDone = true; wzRender(); }
+    else $("#wzMsg").innerHTML = `<div class="wz-msg">${esc(wzData.landErr || "Didn't load.")} Tap to try again.</div>`;
+  };
+}
+
+/* ---- all set ---- */
+function wzDone(root) {
+  const real = state.stands.filter((s) => !WZ_EXAMPLE.test(s.name || "")).length;
+  const rows = [
+    ["Your ground", wzData.placed || "Map is on your land", true, 1],
+    ["Property line", wzData.boundaryId ? wzData.corners + " corners" : "Not drawn yet", !!wzData.boundaryId, 2],
+    ["Stands", real ? real + " added" : "None yet", real > 0, 3],
+    ["Map saved", "Checking…", !!wzData.mapDone, 4],
+    ["Land data", wzData.landDone ? "Loaded" : "Not loaded yet", !!wzData.landDone, 5],
+  ];
+  const row = (r, i) => `<button type="button" class="wz-chk" data-go="${r[3]}"><span class="wz-ci ${r[2] ? "ok" : "no"}">${r[2] ? "✓" : "!"}</span><span class="wz-ct"><b>${r[0]}</b><small id="wzr${i}">${r[1]}</small></span></button>`;
+  root.innerHTML =
+    `<div class="wz-top"><div class="wz-kick">SETUP</div><h1 class="wz-h">You're set up</h1><p class="wz-p">Here's what's ready. Tap anything marked ! to finish it.</p></div>
+     <div class="wz-body">${rows.map(row).join("")}</div>
+     <div class="wz-foot"><button class="wz-btn" data-wz="next" type="button">See today's read</button></div>`;
+  $$(".wz-chk", root).forEach((b) => { b.onclick = () => { wzStep = +b.dataset.go; wzRender(); }; });
+  root.querySelector('[data-wz="next"]').onclick = () => {
+    if (wzMode === "first") { wzSetFlag({ done: true }); if (typeof dpSetHelp === "function") dpSetHelp(false); }
+    wzClose(true);
+    if (typeof dpSetTab === "function") dpSetTab("today");
+  };
+  offlineCoverage(wzBounds()).then((cov) => {
+    if (!wzOpen || wzStep !== 6) return;
+    const ok = cov >= 0.9;
+    wzData.mapDone = ok;
+    const sm = $("#wzr3");
+    if (sm) { sm.textContent = ok ? "Saved on this phone" : "Not yet · needs signal"; const ic = sm.closest(".wz-chk").querySelector(".wz-ci"); ic.className = "wz-ci " + (ok ? "ok" : "no"); ic.textContent = ok ? "✓" : "!"; }
+  });
+}
+
+/* ===================== bottom bar, Today screen, property switcher, help switch ===================== */
+const DP_TABS = [
+  ["today", "Today", '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'],
+  ["stands", "Stands", '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'],
+  ["log", "Log", '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'],
+  ["map", "Map", '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>'],
+  ["more", "More", '<path d="M4 7h16M4 12h16M4 17h16"/>'],
+];
+const DP_SEC_TAB = { brief: "today", hunt: "today", weather: "today", stands: "stands", sitlog: "log", harvest: "log", recovery: "log", setup: "more", scouting: "more", map: "more", terrain: "more", offline: "more", scout: "more", signs: "more", research: "more" };
+let dpLastTab = "today", dpMapSaved = null;
+const dpHelpKey = "deerPlanner.help";
+function dpHelpOn() {
+  try { const v = localStorage.getItem(dpHelpKey); if (v) return v === "on"; } catch (e) {}
+  return wzNeedsSetup(); // brand-new phone: show the how-to lines; anyone with data: hidden
+}
+function dpSetHelp(on) {
+  try { localStorage.setItem(dpHelpKey, on ? "on" : "off"); } catch (e) {}
+  document.body.classList.toggle("help-off", !on);
+  const b = $("#dpHelpBtn"); if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+  const s = $("#dpHelpSw"); if (s) s.classList.toggle("on", on);
+}
+function dpSetTab(t) {
+  if (t === "map") { dpSyncTabs("map"); hidePanel(); return; }
+  dpLastTab = t;
+  document.body.dataset.tab = t;
+  showPanel();
+  dpSyncTabs(t);
+  const pb = $("#panelBody"); if (pb) pb.scrollTop = 0;
+  if (t === "today") { dpRefreshMapSaved(); dpRenderTodayTop(); }
+  if (t === "more") dpRenderMoreTop();
+}
+function dpSyncTabs(t) {
+  $$(".dp-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+}
+function dpBuildBar() {
+  if ($("#dpTabs")) return;
+  const nav = document.createElement("nav");
+  nav.id = "dpTabs"; nav.className = "dp-tabs"; nav.setAttribute("aria-label", "Main");
+  nav.innerHTML = DP_TABS.map((t) => `<button type="button" data-tab="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[2]}</svg><span>${t[1]}</span></button>`).join("");
+  document.body.appendChild(nav);
+  $$("button", nav).forEach((b) => (b.onclick = () => dpSetTab(b.dataset.tab)));
+  // two little blocks inside the panel: top of Today, top of More
+  const body = $("#panelBody");
+  const top = document.createElement("div"); top.id = "dpTodayTop"; body.parentNode.insertBefore(top, body);
+  const more = document.createElement("div"); more.id = "dpMoreTop"; body.parentNode.insertBefore(more, body);
+  // help "?" button in the header
+  const head = $(".panel-head");
+  const hb = document.createElement("button");
+  hb.id = "dpHelpBtn"; hb.className = "dp-help-btn"; hb.type = "button"; hb.setAttribute("aria-label", "Show or hide help text"); hb.textContent = "?";
+  hb.style.cssText = "position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top,0px))";
+  hb.onclick = () => { const on = document.body.classList.contains("help-off"); dpSetHelp(on); toast(on ? "Help text is on" : "Help text is hidden"); dpRenderMoreTop(); };
+  head.appendChild(hb);
+}
+/* label the round map buttons so nobody has to guess what an icon does */
+const DP_MAP_LABELS = { "dp-locate": "Me", "dp-add": "Add", "dp-photopin": "Photo", "dp-ruler": "Ruler", "dp-walk": "Walk", "dp-trails": "Trails" };
+function dpLabelMapButtons() {
+  for (const c in DP_MAP_LABELS) $$("." + c).forEach((b) => b.setAttribute("data-lab", DP_MAP_LABELS[c]));
+}
+/* ---- Today: finish-setup card + the big Start a sit button ---- */
+function dpMissing() {
+  const out = [];
+  if (!boundaryShapes().length) out.push({ k: "Mark your property", step: 2 });
+  if (!state.stands.filter((s) => !WZ_EXAMPLE.test(s.name || "")).length) out.push({ k: "Add a stand", step: 3 });
+  if (dpMapSaved === false) out.push({ k: "Save the map for the woods", step: 4 });
+  if (typeof terrainAreas !== "undefined" && terrainAreas && !terrainAreas.length) out.push({ k: "Load the land data", step: 5 });
+  return out;
+}
+function dpDismissed() { const f = wzFlag(); return f.finishDismissed && Date.now() - f.finishDismissed < 3 * 86400000; }
+async function dpRefreshMapSaved() {
+  try {
+    if (typeof indexedDB === "undefined" || !map) return;
+    const b = offlineTargetBounds();
+    const cov = await offlineCoverage(b);
+    const was = dpMapSaved;
+    dpMapSaved = cov >= 0.9;
+    if (was !== dpMapSaved) dpRenderTodayTop();
+  } catch (e) {}
+}
+function dpStartSit() {
+  if (state.activeSit) { dpSetTab("log"); openSection("sitlog"); return; }
+  if (!pStands().length) { toast("Add a stand first. A sit is logged against a stand."); dpSetTab("stands"); return; }
+  startSitPicker = true; pressForm = false;
+  renderSitLog();
+  dpSetTab("log");
+  openSection("sitlog");
+}
+function dpRenderTodayTop() {
+  const el = $("#dpTodayTop"); if (!el) return;
+  const miss = dpMissing();
+  let html = "";
+  if (miss.length && !dpDismissed() && !wzOpen) {
+    html += `<div class="dp-finish"><div class="t"><b>Finish setup</b><small>${miss.length === 1 ? "1 thing left: " : miss.length + " things left. Next: "}${esc(miss[0].k)}</small></div><button type="button" class="btn" id="dpFinishGo">Do it</button><button type="button" class="dp-x" id="dpFinishX" aria-label="Dismiss">&times;</button></div>`;
+  }
+  if (dpMapSaved === false && !wzOpen && boundaryShapes().length) {
+    html += `<div class="dp-mapwarn"><b>⚠ Your map is not saved on this phone</b><span>Without it you can lose the map when signal drops. Save it now while you have a connection.</span><button type="button" class="btn" id="dpSaveMap">Save map now</button><div id="dpSaveMsg" class="dp-savemsg"></div></div>`;
+  }
+  const label = state.activeSit ? "Sit in progress" : "Start a sit";
+  html += `<button type="button" class="btn dp-bigsit" id="dpBigSit">${label}</button>`;
+  el.innerHTML = html;
+  const sm = $("#dpSaveMap");
+  if (sm) sm.onclick = async () => {
+    const msg = $("#dpSaveMsg");
+    if (navigator.onLine === false) { msg.textContent = "No signal right now. Do this when you have a connection."; return; }
+    const b = offlineTargetBounds(), plan = offlinePlanFor(b);
+    if (!plan) { msg.textContent = "That area is too big. Zoom in on where you hunt, then use Offline maps under More."; return; }
+    sm.disabled = true; msg.textContent = "Saving the map… keep this open.";
+    const r = await downloadOfflineArea({ bounds: b, zooms: plan.zooms, confirmed: true });
+    sm.disabled = false;
+    if (r && !r.failed) { dpMapSaved = true; toast("Map saved. It will work with no signal."); dpRenderTodayTop(); }
+    else msg.textContent = "Some pieces didn't come through. Tap to try again.";
+  };
+  const go = $("#dpFinishGo"); if (go) go.onclick = () => wzStart("new", miss[0].step);
+  const x = $("#dpFinishX"); if (x) x.onclick = () => { wzSetFlag({ finishDismissed: Date.now() }); dpRenderTodayTop(); };
+  $("#dpBigSit").onclick = dpStartSit;
+}
+/* ---- More: help switch + setup shortcuts ---- */
+function dpRenderMoreTop() {
+  const el = $("#dpMoreTop"); if (!el) return;
+  const on = !document.body.classList.contains("help-off");
+  el.innerHTML = `<div class="dp-switchrow"><b>Show help text</b><button type="button" class="dp-sw ${on ? "on" : ""}" id="dpHelpSw" role="switch" aria-checked="${on}" aria-label="Show help text"></button></div>
+    <button type="button" class="btn btn-ghost" id="dpMoreNew">+ Add another property</button>
+    <button type="button" class="btn btn-ghost" id="dpMoreSetup">Run the setup steps again</button>`;
+  $("#dpHelpSw").onclick = () => { dpSetHelp(document.body.classList.contains("help-off")); dpRenderMoreTop(); };
+  $("#dpMoreNew").onclick = () => wzStart("new");
+  $("#dpMoreSetup").onclick = () => wzStart("new");
+}
+/* actions elsewhere in the app open a section: switch to the tab that holds it */
+const dpOrigOpenSection = openSection;
+openSection = function (id) {
+  const t = DP_SEC_TAB[id];
+  if (t) { document.body.dataset.tab = t; dpLastTab = t; dpSyncTabs($("#app").classList.contains("panel-hidden") ? "map" : t); }
+  dpOrigOpenSection(id);
+};
+let dpSaveTimer = null;
+function dpAfterSave() {
+  clearTimeout(dpSaveTimer);
+  dpSaveTimer = setTimeout(() => { try { if (document.body.dataset.tab === "today") dpRenderTodayTop(); } catch (e) {} }, 150);
+}
+function dpInit() {
+  dpBuildBar();
+  document.body.dataset.tab = "today";
+  dpSetHelp(dpHelpOn());
+  dpSyncTabs("today");
+  dpLabelMapButtons();
+  setTimeout(dpLabelMapButtons, 800);
+  dpRefreshMapSaved();
+  setTimeout(dpRenderTodayTop, 1200);
+}
+
 function init() {
   // Each stage isolated: a failure in one shouldn't blank the whole app.
   try {
@@ -8006,7 +8705,7 @@ function init() {
   const hideBtn = document.createElement("button");
   hideBtn.className = "btn btn-ghost btn-sm";
   hideBtn.textContent = "Hide";
-  hideBtn.style.cssText = "position:absolute;top:12px;right:12px";
+  hideBtn.style.cssText = "position:absolute;top:12px;right:12px;display:none";
   hideBtn.onclick = hidePanel;
   $(".panel-head").style.position = "relative";
   $(".panel-head").appendChild(hideBtn);
@@ -8046,6 +8745,8 @@ function init() {
   setInterval(() => fetchWeather(false), 30 * 60 * 1000);
 
   // offline readiness: ask to save the map if it isn't on the phone yet
+  try { dpInit(); } catch (e) { console.warn("navigation failed", e); }
+  setTimeout(() => { try { if (wzNeedsSetup()) wzStart("first"); } catch (e) { console.warn("setup walkthrough failed", e); } }, 700);
   setTimeout(checkOfflineCoverage, 3500);
   window.addEventListener("online", () => setTimeout(checkOfflineCoverage, 1500));
   // keep the browser from clearing saved maps and photos when storage runs low
