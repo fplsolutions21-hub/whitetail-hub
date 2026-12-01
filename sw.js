@@ -2,7 +2,7 @@
    Serves the saved copy right away and refreshes it in the background, so a new
    version shows up the next time you open the app. Map tiles, weather and photos
    are handled by the app itself, not here. */
-const CACHE = "deer-planner-shell-v1";
+const CACHE = "deer-planner-shell-v2";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -26,6 +26,13 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req);
+      if (req.mode === "navigate") {                             // the app page itself: newest copy when there is signal
+        try {
+          const res = await Promise.race([fetch(req, { cache: "no-cache" }), new Promise((_, no) => setTimeout(() => no(), 4000))]);
+          if (res && res.ok) { cache.put(req, res.clone()); return res; }
+        } catch (err) {}
+        if (cached) return cached;                               // no signal: saved copy
+      }
       const fresh = fetch(req)
         .then((res) => {
           if (res && res.ok) cache.put(req, res.clone());
