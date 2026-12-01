@@ -1099,6 +1099,25 @@ body:not(.help-off) .dp-help-btn { background: #FF7A1A; color: #12161A; border-c
 .dp-mapwarn .btn{min-height:52px;font-size:18px;font-weight:700;background:#FF7A1A;color:#111;border:0}
 .dp-savemsg{font-size:14px;color:#ffc9a0}
 
+.leaflet-control-zoom { display: none !important; }
+.dp-tool-item { display: none !important; }
+body.dp-tools-open .dp-tool-item { display: block !important; }
+body .dp-toolsbtn { width: 60px; height: 60px; min-height: 60px; flex-direction: column; gap: 2px; border-radius: 12px; font-size: 22px; line-height: 1; padding: 4px; display: flex; align-items: center; justify-content: center; }
+body .dp-toolsbtn::after { content: attr(data-lab); font-size: 11px; font-weight: 700; color: #1b1b1b; line-height: 1; }
+body .dp-toolsbtn.on { background: #FF7A1A; }
+.leaflet-top.leaflet-right { max-height: calc(100vh - 100px); overflow-y: auto; }
+
+.panel-search { display: none !important; }
+.panel-sub select, #areaJump { height: 40px; font-size: 17px; border-radius: 8px; padding: 0 10px; }
+.dp-hunting-lab { font-size: 11px; margin-bottom: 2px; }
+.panel-head h1 { font-size: 24px; }
+.dp-setup-btn { min-height: 44px; font-size: 16px; }
+.dp-bigsit { min-height: 48px; font-size: 18px; letter-spacing: .04em; border-radius: 10px; }
+#dpTodayTop { padding: 0 0 8px; gap: 10px; }
+body .panel-sub select, body #areaJump { min-height: 40px; height: 40px; }
+body .dp-bigsit { min-height: 48px; height: 48px; padding: 0 12px; }
+#dpTodayTop { padding: 4px 16px 8px; }
+
 .toast {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
   background: #262f38; color: var(--text); border: 1px solid var(--line);
@@ -4033,7 +4052,6 @@ const signDef = (t) => SIGN_TYPES.find((s) => s.key === t) || SIGN_TYPES[5];
 function initMap() {
   const { center, zoom } = state.view || { center: DEFAULT_PROPERTY.center, zoom: DEFAULT_PROPERTY.zoom };
   map = L.map("map", { center, zoom, zoomControl: false, fadeAnimation: false });
-  L.control.zoom({ position: "topright" }).addTo(map);
   L.control.scale({ imperial: true, metric: false, position: "bottomright" }).addTo(map);
 
   Object.entries(BASE_LAYERS).forEach(([name, def]) => {
@@ -8553,6 +8571,7 @@ function dpSetHelp(on) {
   const s = $("#dpHelpSw"); if (s) s.classList.toggle("on", on);
 }
 function dpSetTab(t) {
+  if (t !== "map" && typeof dpToolsToggle === "function") dpToolsToggle(false);
   if (t === "map") { dpSyncTabs("map"); hidePanel(); return; }
   dpLastTab = t;
   document.body.dataset.tab = t;
@@ -8574,15 +8593,8 @@ function dpBuildBar() {
   $$("button", nav).forEach((b) => (b.onclick = () => dpSetTab(b.dataset.tab)));
   // two little blocks inside the panel: top of Today, top of More
   const body = $("#panelBody");
-  const top = document.createElement("div"); top.id = "dpTodayTop"; body.parentNode.insertBefore(top, body);
+  const top = document.createElement("div"); top.id = "dpTodayTop"; body.insertBefore(top, body.firstChild);
   const more = document.createElement("div"); more.id = "dpMoreTop"; body.parentNode.insertBefore(more, body);
-  // help "?" button in the header
-  const head = $(".panel-head");
-  const hb = document.createElement("button");
-  hb.id = "dpHelpBtn"; hb.className = "dp-help-btn"; hb.type = "button"; hb.setAttribute("aria-label", "Show or hide help text"); hb.textContent = "?";
-  hb.style.cssText = "position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top,0px))";
-  hb.onclick = () => { const on = document.body.classList.contains("help-off"); dpSetHelp(on); toast(on ? "Help text is on" : "Help text is hidden"); dpRenderMoreTop(); };
-  head.appendChild(hb);
 }
 /* label the round map buttons so nobody has to guess what an icon does */
 const DP_MAP_LABELS = { "dp-locate": "Me", "dp-add": "Add", "dp-photopin": "Photo", "dp-ruler": "Ruler", "dp-walk": "Walk", "dp-trails": "Trails" };
@@ -8669,11 +8681,33 @@ function dpAfterSave() {
   clearTimeout(dpSaveTimer);
   dpSaveTimer = setTimeout(() => { try { if (document.body.dataset.tab === "today") dpRenderTodayTop(); } catch (e) {} }, 150);
 }
+/* ---- Tools tray: everything on the map's right side except Me folds into one button ---- */
+function dpBuildTools() {
+  const box = document.querySelector(".leaflet-top.leaflet-right");
+  if (!box || box.querySelector("#dpToolsBtn")) return;
+  const ctrls = [...box.children].filter((c) => c.classList && c.classList.contains("leaflet-control"));
+  let meCtl = null;
+  ctrls.forEach((c) => { if (c.matches(".dp-locate") || c.querySelector(".dp-locate")) meCtl = c; else c.classList.add("dp-tool-item"); });
+  const wrap = document.createElement("div");
+  wrap.className = "leaflet-control dp-tools-wrap";
+  wrap.innerHTML = '<button type="button" id="dpToolsBtn" class="dp-ctl dp-toolsbtn" data-lab="Tools" aria-label="Tools">🧰</button>';
+  if (meCtl && meCtl.nextSibling) box.insertBefore(wrap, meCtl.nextSibling); else box.appendChild(wrap);
+  const lay = box.querySelector(".leaflet-control-layers"); if (lay) box.insertBefore(lay, wrap.nextSibling);
+  L.DomEvent.disableClickPropagation(wrap);
+  $("#dpToolsBtn").onclick = () => dpToolsToggle();
+}
+function dpToolsToggle(on) {
+  const open = on === undefined ? !document.body.classList.contains("dp-tools-open") : on;
+  document.body.classList.toggle("dp-tools-open", open);
+  const b = $("#dpToolsBtn"); if (b) { b.classList.toggle("on", open); b.setAttribute("data-lab", open ? "Close" : "Tools"); }
+}
 function dpInit() {
   dpBuildBar();
   document.body.dataset.tab = "today";
   dpSetHelp(dpHelpOn());
   dpSyncTabs("today");
+  dpBuildTools();
+  setTimeout(dpBuildTools, 800);
   dpLabelMapButtons();
   setTimeout(dpLabelMapButtons, 800);
   dpRefreshMapSaved();
