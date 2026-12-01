@@ -1158,6 +1158,10 @@ body.dp-v-decide .toast, body.dp-v-stand .toast { bottom: 168px; }
 .dp-why { margin: 0 0 8px; padding-left: 20px; font-size: 15px; line-height: 1.4; } .dp-why li { margin-bottom: 4px; }
 #dpReviewTop { padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; }
 
+.dp-backup { background: #1E252B; border: 2px solid #38434B; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.dp-backup b { font-size: 18px; } .dp-backup span { font-size: 14px; color: #B8C0C6; }
+.dp-brow { display: flex; gap: 8px; } .dp-brow .btn { flex: 1; }
+
 .toast {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
   background: #262f38; color: var(--text); border: 1px solid var(--line);
@@ -8847,11 +8851,15 @@ function dpRenderMoreTop() {
   const el = $("#dpMoreTop"); if (!el) return;
   const on = !document.body.classList.contains("help-off");
   el.innerHTML = `<div class="dp-switchrow"><b>Show help text</b><button type="button" class="dp-sw ${on ? "on" : ""}" id="dpHelpSw" role="switch" aria-checked="${on}" aria-label="Show help text"></button></div>
+    <div class="dp-backup"><b>Your data</b><span>Export saves a copy of your stands, lines and sits. Import puts a saved copy back.</span><div class="dp-brow"><button type="button" class="btn btn-sm" id="dpBkExport">Export</button><button type="button" class="btn btn-sm" id="dpBkImport">Import</button><button type="button" class="btn btn-sm btn-ghost" id="dpBkShare">AirDrop</button></div></div>
     <button type="button" class="btn" id="dpMoreTools">Map tools</button>
     <button type="button" class="btn btn-ghost" id="dpMoreStands">My stands</button>
     <button type="button" class="btn btn-ghost" id="dpMoreNew">+ Add another property</button>
     <button type="button" class="btn btn-ghost" id="dpMoreSetup">Run the setup steps again</button>`;
   $("#dpHelpSw").onclick = () => { dpSetHelp(document.body.classList.contains("help-off")); dpRenderMoreTop(); };
+  $("#dpBkExport").onclick = () => $("#btnExport").click();
+  $("#dpBkImport").onclick = () => $("#btnImport").click();
+  $("#dpBkShare").onclick = () => $("#btnShare").click();
   $("#dpMoreTools").onclick = () => dpGo("tools");
   $("#dpMoreStands").onclick = () => dpGo("stands");
   $("#dpMoreNew").onclick = () => wzStart("new");
