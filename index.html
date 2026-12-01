@@ -1065,10 +1065,11 @@ body .dp-add-menu { right: 66px; } body .dp-add-menu button { width: 170px; min-
 .panel-body > .sec { display: none; }
 body[data-tab="today"] .panel-body > .sec[data-sec="brief"], body[data-tab="today"] .panel-body > .sec[data-sec="hunt"], body[data-tab="today"] .panel-body > .sec[data-sec="weather"],
 body[data-tab="stands"] .panel-body > .sec[data-sec="stands"],
-body[data-tab="log"] .panel-body > .sec[data-sec="sitlog"], body[data-tab="log"] .panel-body > .sec[data-sec="harvest"], body[data-tab="log"] .panel-body > .sec[data-sec="recovery"],
+body[data-tab="review"] .panel-body > .sec[data-sec="sitlog"], body[data-tab="review"] .panel-body > .sec[data-sec="harvest"], body[data-tab="review"] .panel-body > .sec[data-sec="recovery"],
 body[data-tab="more"] .panel-body > .sec[data-sec="setup"], body[data-tab="more"] .panel-body > .sec[data-sec="scouting"] { display: block; }
 body:not([data-tab="today"]) .panel-search, body:not([data-tab="today"]) #dpTodayTop { display: none; }
 body:not([data-tab="more"]) .panel-foot, body:not([data-tab="more"]) #dpMoreTop { display: none; }
+body:not([data-tab="review"]) #dpReviewTop { display: none; }
 body[data-tab="today"] .panel-head .dp-hunting-lab { display: block; }
 /* Today top: finish-setup card + the big Start a sit button */
 #dpTodayTop { padding: 4px 16px 6px; display: flex; flex-direction: column; gap: 12px; }
@@ -1100,8 +1101,6 @@ body:not(.help-off) .dp-help-btn { background: #FF7A1A; color: #12161A; border-c
 .dp-savemsg{font-size:14px;color:#ffc9a0}
 
 .leaflet-control-zoom { display: none !important; }
-.dp-tool-item { display: none !important; }
-body.dp-tools-open .dp-tool-item { display: block !important; }
 body .dp-toolsbtn { width: 60px; height: 60px; min-height: 60px; flex-direction: column; gap: 2px; border-radius: 12px; font-size: 22px; line-height: 1; padding: 4px; display: flex; align-items: center; justify-content: center; }
 body .dp-toolsbtn::after { content: attr(data-lab); font-size: 11px; font-weight: 700; color: #1b1b1b; line-height: 1; }
 body .dp-toolsbtn.on { background: #FF7A1A; }
@@ -1117,6 +1116,47 @@ body .dp-toolsbtn.on { background: #FF7A1A; }
 body .panel-sub select, body #areaJump { min-height: 40px; height: 40px; }
 body .dp-bigsit { min-height: 48px; height: 48px; padding: 0 12px; }
 #dpTodayTop { padding: 4px 16px 8px; }
+
+
+/* map tools: hidden everywhere except More > Map tools */
+body:not(.dp-maptools) .dp-tool-item, body:not(.dp-maptools) .leaflet-top.leaflet-right .leaflet-control-layers { display: none !important; }
+body.dp-maptools .leaflet-top.leaflet-right .leaflet-control-layers { display: block !important; }
+body.dp-maptools .dp-ctl, body.dp-maptools .dp-locate { width: 54px; height: 54px; min-height: 54px; }
+body.dp-maptools .leaflet-control-layers-toggle { width: 54px !important; height: 54px !important; }
+
+/* cards that sit on the map */
+.dp-ov { display: none; position: fixed; z-index: 1100; }
+body.dp-nov .dp-ov, body.dp-nov .dp-sheet { display: none !important; }
+.dp-top { top: 12px; left: 72px; right: 84px; }
+.dp-bot { left: 12px; right: 12px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+.dp-pill { top: 12px; left: 72px; right: 84px; background: rgba(18,22,26,.95); border: 2px solid #FF7A1A; border-radius: 12px; padding: 8px 10px; align-items: center; gap: 8px; justify-content: space-between; font-weight: 700; }
+body.dp-v-decide #dpDecideTop { display: block; } body.dp-v-decide #dpDecideBot { display: flex; }
+body.dp-v-stand #dpStandTop { display: block; } body.dp-v-stand #dpStandBot { display: flex; }
+body.dp-maptools #dpToolsPill { display: flex; }
+.dp-card { background: rgba(18,22,26,.95); border: 2px solid #38434B; border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 1px; cursor: pointer; }
+.dp-card b { font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-size: 18px; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dp-card span { font-size: 14px; color: #F2F2EE; }
+.dp-card small { font-size: 12px; color: #B8C0C6; }
+.dp-card.sit { border-color: #FF7A1A; cursor: default; }
+.dp-strip { margin-top: 6px; background: #2A2118; border: 2px solid #FF9A4D; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.dp-strip.bad { background: #3a1410; border-color: #ff4d3a; color: #ff9a8a; }
+.dp-bot .btn { min-height: 60px; font-size: 18px; font-weight: 800; }
+.dp-bot .btn-ghost { flex: 0 0 34%; }
+.dp-startbig, .dp-seen { flex: 1; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 22px !important; }
+body.dp-v-stand .dp-bot .btn-ghost { flex: 0 0 24%; }
+body.dp-v-decide .dp-offline-ask, body.dp-v-stand .dp-offline-ask { bottom: 168px; }
+body.dp-v-decide .toast, body.dp-v-stand .toast { bottom: 168px; }
+/* pop-up list */
+.dp-sheet { display: none; position: fixed; left: 8px; right: 8px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 3200; max-height: 58vh; overflow-y: auto; background: #12161A; border: 2px solid #FF7A1A; border-radius: 14px; padding: 10px; }
+.dp-sheet.open { display: block; }
+.dp-sh-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .dp-sh-h b { flex: 1; font-size: 20px; }
+.dp-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 8px; margin-bottom: 6px; border: 2px solid #2C363E; border-radius: 10px; background: #1E252B; color: #F2F2EE; font: inherit; text-align: left; }
+.dp-row .n { flex: 1; font-size: 17px; font-weight: 700; display: flex; flex-direction: column; } .dp-row .n small { font-size: 13px; font-weight: 400; color: #B8C0C6; }
+.dp-row .go { color: #FF9A4D; font-weight: 800; }
+.dp-row .btn-sm { min-height: 44px; padding: 6px 12px; }
+.dp-spin { position: static !important; flex: none; }
+.dp-why { margin: 0 0 8px; padding-left: 20px; font-size: 15px; line-height: 1.4; } .dp-why li { margin-bottom: 4px; }
+#dpReviewTop { padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; }
 
 .toast {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
@@ -3445,7 +3485,7 @@ function wxUrl(lat, lng) {
     precipitation_unit: "inch",
     timezone: "auto",
     past_days: "2",
-    forecast_days: "3",
+    forecast_days: "7",
   });
   return "https://api.open-meteo.com/v1/forecast?" + p.toString();
 }
@@ -8549,16 +8589,16 @@ function wzDone(root) {
   });
 }
 
-/* ===================== bottom bar, Today screen, property switcher, help switch ===================== */
+/* ===================== screens: Decide / In the stand / Review / More ===================== */
 const DP_TABS = [
-  ["today", "Today", '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'],
-  ["stands", "Stands", '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'],
-  ["log", "Log", '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'],
-  ["map", "Map", '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>'],
+  ["decide", "Decide", '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'],
+  ["stand", "In the stand", '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'],
+  ["review", "Review", '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'],
   ["more", "More", '<path d="M4 7h16M4 12h16M4 17h16"/>'],
 ];
-const DP_SEC_TAB = { brief: "today", hunt: "today", weather: "today", stands: "stands", sitlog: "log", harvest: "log", recovery: "log", setup: "more", scouting: "more", map: "more", terrain: "more", offline: "more", scout: "more", signs: "more", research: "more" };
-let dpLastTab = "today", dpMapSaved = null;
+/* which panel tab holds each section (panel tabs: today = forecast, stands, review, more) */
+const DP_SEC_TAB = { brief: "today", hunt: "today", weather: "today", stands: "stands", sitlog: "review", harvest: "review", recovery: "review", setup: "more", scouting: "more", map: "more", terrain: "more", offline: "more", scout: "more", signs: "more", research: "more" };
+let dpView = "decide", dpMapSaved = null, dpMoving = false;
 const dpHelpKey = "deerPlanner.help";
 function dpHelpOn() {
   try { const v = localStorage.getItem(dpHelpKey); if (v) return v === "on"; } catch (e) {}
@@ -8570,19 +8610,39 @@ function dpSetHelp(on) {
   const b = $("#dpHelpBtn"); if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
   const s = $("#dpHelpSw"); if (s) s.classList.toggle("on", on);
 }
-function dpSetTab(t) {
-  if (t !== "map" && typeof dpToolsToggle === "function") dpToolsToggle(false);
-  if (t === "map") { dpSyncTabs("map"); hidePanel(); return; }
-  dpLastTab = t;
-  document.body.dataset.tab = t;
-  showPanel();
-  dpSyncTabs(t);
-  const pb = $("#panelBody"); if (pb) pb.scrollTop = 0;
-  if (t === "today") { dpRefreshMapSaved(); dpRenderTodayTop(); }
-  if (t === "more") dpRenderMoreTop();
+const DP_PANEL_TAB = { forecast: "today", stands: "stands", review: "review", more: "more" };
+/* the one door between screens */
+function dpGo(v) {
+  if (v === "map") v = state.activeSit ? "stand" : "decide";
+  if (v === "today") v = "forecast";
+  if (v === "log") v = "review";
+  if (v === "stand" && !state.activeSit) { dpPickStand(); return; }
+  dpView = v;
+  dpSheetClose();
+  if (DP_PANEL_TAB[v]) {
+    document.body.dataset.tab = DP_PANEL_TAB[v];
+    showPanel();
+    const pb = $("#panelBody"); if (pb) pb.scrollTop = 0;
+    if (v === "forecast") { dpRefreshMapSaved(); dpRenderTodayTop(); }
+    if (v === "more") dpRenderMoreTop();
+    if (v === "review") dpRenderReviewTop();
+  } else {
+    hidePanel();
+  }
+  dpSyncTabs();
+  dpRenderOverlays();
 }
+function dpSetTab(t) { dpGo(t); } // old name, still used here and there
 function dpSyncTabs(t) {
-  $$(".dp-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+  if (t === "map" && !/^(decide|stand|tools)$/.test(dpView)) dpView = state.activeSit ? "stand" : "decide";
+  const onMap = /^(decide|stand|tools)$/.test(dpView);
+  const b = document.body;
+  b.classList.toggle("dp-onmap", onMap);
+  b.classList.toggle("dp-v-decide", dpView === "decide");
+  b.classList.toggle("dp-v-stand", dpView === "stand");
+  b.classList.toggle("dp-maptools", dpView === "tools");
+  const hi = dpView === "forecast" || dpView === "tools" ? "decide" : dpView === "stands" ? "more" : dpView;
+  $$(".dp-tabs button").forEach((x) => x.classList.toggle("on", x.dataset.tab === hi));
 }
 function dpBuildBar() {
   if ($("#dpTabs")) return;
@@ -8590,18 +8650,29 @@ function dpBuildBar() {
   nav.id = "dpTabs"; nav.className = "dp-tabs"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = DP_TABS.map((t) => `<button type="button" data-tab="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[2]}</svg><span>${t[1]}</span></button>`).join("");
   document.body.appendChild(nav);
-  $$("button", nav).forEach((b) => (b.onclick = () => dpSetTab(b.dataset.tab)));
-  // two little blocks inside the panel: top of Today, top of More
+  $$("button", nav).forEach((b) => (b.onclick = () => dpGo(b.dataset.tab)));
+  // little blocks inside the panel: top of Forecast, top of Review, top of More
   const body = $("#panelBody");
   const top = document.createElement("div"); top.id = "dpTodayTop"; body.insertBefore(top, body.firstChild);
+  const rev = document.createElement("div"); rev.id = "dpReviewTop"; body.parentNode.insertBefore(rev, body);
   const more = document.createElement("div"); more.id = "dpMoreTop"; body.parentNode.insertBefore(more, body);
+  // the cards that sit on the map
+  const mk = (id, cls) => { const d = document.createElement("div"); d.id = id; d.className = "dp-ov " + cls; document.body.appendChild(d); return d; };
+  mk("dpDecideTop", "dp-top"); mk("dpDecideBot", "dp-bot"); mk("dpStandTop", "dp-top"); mk("dpStandBot", "dp-bot");
+  mk("dpToolsPill", "dp-pill");
+  const sh = document.createElement("div"); sh.id = "dpSheet"; sh.className = "dp-sheet"; document.body.appendChild(sh);
 }
 /* label the round map buttons so nobody has to guess what an icon does */
 const DP_MAP_LABELS = { "dp-locate": "Me", "dp-add": "Add", "dp-photopin": "Photo", "dp-ruler": "Ruler", "dp-walk": "Walk", "dp-trails": "Trails" };
 function dpLabelMapButtons() {
   for (const c in DP_MAP_LABELS) $$("." + c).forEach((b) => b.setAttribute("data-lab", DP_MAP_LABELS[c]));
 }
-/* ---- Today: finish-setup card + the big Start a sit button ---- */
+/* everything except Me is a map tool: hidden until More > Map tools */
+function dpTagTools() {
+  document.querySelectorAll(".leaflet-top.leaflet-right > .leaflet-control").forEach((c) => { if (!c.matches(".dp-locate") && !c.querySelector(".dp-locate")) c.classList.add("dp-tool-item"); });
+}
+
+/* ---- Forecast screen: finish-setup card + map warning ---- */
 function dpMissing() {
   const out = [];
   if (!boundaryShapes().length) out.push({ k: "Mark your property", step: 2 });
@@ -8618,16 +8689,8 @@ async function dpRefreshMapSaved() {
     const cov = await offlineCoverage(b);
     const was = dpMapSaved;
     dpMapSaved = cov >= 0.9;
-    if (was !== dpMapSaved) dpRenderTodayTop();
+    if (was !== dpMapSaved) { dpRenderTodayTop(); dpRenderOverlays(); }
   } catch (e) {}
-}
-function dpStartSit() {
-  if (state.activeSit) { dpSetTab("log"); openSection("sitlog"); return; }
-  if (!pStands().length) { toast("Add a stand first. A sit is logged against a stand."); dpSetTab("stands"); return; }
-  startSitPicker = true; pressForm = false;
-  renderSitLog();
-  dpSetTab("log");
-  openSection("sitlog");
 }
 function dpRenderTodayTop() {
   const el = $("#dpTodayTop"); if (!el) return;
@@ -8639,8 +8702,7 @@ function dpRenderTodayTop() {
   if (dpMapSaved === false && !wzOpen && boundaryShapes().length) {
     html += `<div class="dp-mapwarn"><b>⚠ Your map is not saved on this phone</b><span>Without it you can lose the map when signal drops. Save it now while you have a connection.</span><button type="button" class="btn" id="dpSaveMap">Save map now</button><div id="dpSaveMsg" class="dp-savemsg"></div></div>`;
   }
-  const label = state.activeSit ? "Sit in progress" : "Start a sit";
-  html += `<button type="button" class="btn dp-bigsit" id="dpBigSit">${label}</button>`;
+  html += `<button type="button" class="btn dp-bigsit" id="dpBigSit">${state.activeSit ? "Back to the sit" : "Start a sit"}</button>`;
   el.innerHTML = html;
   const sm = $("#dpSaveMap");
   if (sm) sm.onclick = async () => {
@@ -8651,67 +8713,192 @@ function dpRenderTodayTop() {
     sm.disabled = true; msg.textContent = "Saving the map… keep this open.";
     const r = await downloadOfflineArea({ bounds: b, zooms: plan.zooms, confirmed: true });
     sm.disabled = false;
-    if (r && !r.failed) { dpMapSaved = true; toast("Map saved. It will work with no signal."); dpRenderTodayTop(); }
+    if (r && !r.failed) { dpMapSaved = true; toast("Map saved. It will work with no signal."); dpRenderTodayTop(); dpRenderOverlays(); }
     else msg.textContent = "Some pieces didn't come through. Tap to try again.";
   };
   const go = $("#dpFinishGo"); if (go) go.onclick = () => wzStart("new", miss[0].step);
-  const x = $("#dpFinishX"); if (x) x.onclick = () => { wzSetFlag({ finishDismissed: Date.now() }); dpRenderTodayTop(); };
+  const x = $("#dpFinishX"); if (x) x.onclick = () => { wzSetFlag({ finishDismissed: Date.now() }); dpRenderTodayTop(); dpRenderOverlays(); };
   $("#dpBigSit").onclick = dpStartSit;
 }
-/* ---- More: help switch + setup shortcuts ---- */
+function dpStartSit() {
+  if (state.activeSit) { dpGo("stand"); return; }
+  dpPickStand();
+}
+
+/* ---- the small pop-up list (which stand? other stands, why this score) ---- */
+function dpSheetClose() { const s = $("#dpSheet"); if (s) { s.classList.remove("open"); s.innerHTML = ""; } }
+function dpSheetOpen(html) { const s = $("#dpSheet"); if (!s) return; s.innerHTML = html; s.classList.add("open"); }
+function dpStandRows(skipId) {
+  return pStands().filter((st) => st.id !== skipId).map((st) => ({ st, sc: scoreStand(st).score }))
+    .sort((a, b) => (b.sc == null ? -1 : b.sc) - (a.sc == null ? -1 : a.sc));
+}
+function dpPill(sc) { return `<span class="stand-pin ${scoreClass(sc)} dp-spin"><span>${sc == null ? "–" : sc}</span></span>`; }
+/* Decide: tap Start sit, pick the stand, the sit starts and the screen switches */
+function dpPickStand() {
+  if (!pStands().length) { toast("Add a stand first. A sit is logged against a stand."); dpGo("stands"); return; }
+  const rows = dpStandRows();
+  dpSheetOpen(`<div class="dp-sh-h"><b>Which stand?</b><button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>` +
+    rows.map((r) => `<button type="button" class="dp-row" data-start="${r.st.id}">${dpPill(r.sc)}<span class="n">${esc(r.st.name)}</span><span class="go">Start sit</span></button>`).join(""));
+  $("#dpShX").onclick = dpSheetClose;
+  $$("#dpSheet [data-start]").forEach((b) => (b.onclick = () => { const id = b.dataset.start; dpSheetClose(); startSit(id); }));
+}
+/* In the stand: the other stands, with score and how far away, to move or walk to */
+function dpOtherStands() {
+  const a = state.activeSit; if (!a) return;
+  const rows = dpStandRows(a.standId);
+  dpSheetOpen(`<div class="dp-sh-h"><b>Other stands now</b><button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>` +
+    (rows.length ? rows.map((r) => {
+      const d = meLatLng ? fmtDist(map.distance(meLatLng, [r.st.lat, r.st.lng])) : "";
+      return `<div class="dp-row">${dpPill(r.sc)}<span class="n">${esc(r.st.name)}${d ? `<small>${d} away</small>` : ""}</span><button type="button" class="btn btn-sm btn-ghost" data-go="${r.st.id}">Go</button><button type="button" class="btn btn-sm" data-move="${r.st.id}">Move</button></div>`;
+    }).join("") : `<div class="hint">No other stands on this property.</div>`));
+  $("#dpShX").onclick = dpSheetClose;
+  $$("#dpSheet [data-go]").forEach((b) => (b.onclick = () => { const st = state.stands.find((x) => x.id === b.dataset.go); dpSheetClose(); if (st) startNavTo(st.lat, st.lng, st.name, st.id); }));
+  $$("#dpSheet [data-move]").forEach((b) => (b.onclick = () => { dpSheetClose(); dpMoveTo(b.dataset.move); }));
+}
+function dpMoveTo(standId) {
+  dpMoving = true;
+  try { if (state.activeSit) endSit(); } finally { dpMoving = false; }
+  startSit(standId);
+}
+/* tap a stand on the map: why it scored what it did */
+function dpShowReason(st) {
+  const r = scoreStand(st);
+  const rows = (r.factors || []).slice(0, 8).map((f) => `<li class="${esc(f.cls || "")}">${esc(f.t)}</li>`).join("");
+  dpSheetOpen(`<div class="dp-sh-h"><b>${esc(st.name)}</b>${dpPill(r.score)}<button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>` +
+    `<ul class="dp-why">${rows || "<li>Waiting on weather data</li>"}</ul>` +
+    `<div class="btn-row"><button type="button" class="btn btn-sm" id="dpWhyStart">${state.activeSit ? "Move here" : "Start sit here"}</button><button type="button" class="btn btn-sm btn-ghost" id="dpWhyEdit">Edit stand</button></div>`);
+  $("#dpShX").onclick = dpSheetClose;
+  $("#dpWhyStart").onclick = () => { dpSheetClose(); if (state.activeSit) { if (state.activeSit.standId !== st.id) dpMoveTo(st.id); } else startSit(st.id); };
+  $("#dpWhyEdit").onclick = () => { dpGo("stands"); };
+}
+
+/* ---- the cards on the map ---- */
+function dpDateWords() { return new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).replace(",", ""); }
+function dpWxWords() {
+  const c = wx && wx.data && wx.data.current;
+  if (!c) return "weather not loaded";
+  const w = curWind();
+  const t = c.temperature_2m != null ? Math.round(c.temperature_2m) + "°F" : "";
+  const wind = w ? `${w.from} ${w.mph}${w.gust && w.gust - w.mph > 6 ? " g" + w.gust : ""} mph` : "";
+  return [t, wind].filter(Boolean).join(" · ") + (wx.stale || wxError ? " (saved)" : "");
+}
+function dpPropName() {
+  try { const b = boundaryById(activeBoundaryId); if (b && b.label) return b.label; } catch (e) {}
+  return "Deer Planner";
+}
+function dpRutWords() {
+  try { const r = DPResearch.rutPhase(state.settings.date || todayISO()); return r ? r.label : ""; } catch (e) { return ""; }
+}
+function dpRenderOverlays() {
+  const dT = $("#dpDecideTop"), dB = $("#dpDecideBot"), sT = $("#dpStandTop"), sB = $("#dpStandBot"), tp = $("#dpToolsPill");
+  if (!dT) return;
+  document.body.classList.toggle("dp-nov", !!wzOpen);
+  // Decide
+  const miss = dpMissing();
+  let strip = "";
+  if (dpMapSaved === false && boundaryShapes().length) strip = `<div class="dp-strip bad" data-fc="1">⚠ Map not saved on this phone. Tap to save it.</div>`;
+  else if (miss.length && !dpDismissed()) strip = `<div class="dp-strip" data-fc="1">Finish setup: ${esc(miss[0].k)}</div>`;
+  dT.innerHTML = `<div class="dp-card" id="dpHdr" role="button"><b>${esc(dpPropName())}</b><span>${esc(dpDateWords())} · ${esc(dpWxWords())}</span><small>${esc(dpRutWords())}</small></div>${strip}`;
+  dB.innerHTML = `<button type="button" class="btn btn-ghost" id="dpFcBtn">Forecast</button><button type="button" class="btn dp-startbig" id="dpStartBtn">Start sit</button>`;
+  $("#dpHdr").onclick = () => dpGo("forecast");
+  $$("#dpDecideTop [data-fc]").forEach((x) => (x.onclick = () => dpGo("forecast")));
+  $("#dpFcBtn").onclick = () => dpGo("forecast");
+  $("#dpStartBtn").onclick = dpStartSit;
+  // In the stand
+  const a = state.activeSit;
+  if (a) {
+    sT.innerHTML = `<div class="dp-card sit"><b>Sitting ${esc(sitStandName(a.standId))}</b><span>${esc(elapsedStr(Date.now() - a.startTs))} · ${esc(dpWxWords())}</span></div>`;
+    sB.innerHTML = `<button type="button" class="btn dp-seen" id="dpSeen">Deer seen</button><button type="button" class="btn btn-ghost" id="dpOthers">Stands</button><button type="button" class="btn btn-ghost" id="dpEnd">End sit</button>`;
+    $("#dpSeen").onclick = dpDeerSeen;
+    $("#dpOthers").onclick = dpOtherStands;
+    $("#dpEnd").onclick = () => { if (confirm("End this sit?")) endSit(); };
+  } else { sT.innerHTML = ""; sB.innerHTML = ""; }
+  tp.innerHTML = `<span>Map tools</span><button type="button" class="btn btn-sm" id="dpToolsDone">Done</button>`;
+  $("#dpToolsDone").onclick = () => dpGo(state.activeSit ? "stand" : "decide");
+}
+/* one tap: a deer showed up. Time is stamped now; details come after the sit. */
+function dpDeerSeen() {
+  const a = state.activeSit; if (!a) return;
+  addObs({ kind: "deer", behavior: "calm" });
+  const o = a.obs[a.obs.length - 1]; if (o) { o.pending = true; saveState(); }
+  toast("Deer seen, " + fmtClockTs(Date.now()) + ". Add the details after the sit.");
+  dpRenderOverlays();
+}
+
+/* ---- Review: after the sit ---- */
+function dpTomorrowISO() {
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  const p = (n) => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function dpRenderReviewTop() {
+  const el = $("#dpReviewTop"); if (!el) return;
+  el.innerHTML = `<button type="button" class="btn" id="dpRvDone">Done, back to Decide</button><button type="button" class="btn btn-ghost" id="dpRvTom">Look at tomorrow</button>`;
+  $("#dpRvDone").onclick = () => dpGo("decide");
+  $("#dpRvTom").onclick = () => {
+    state.settings.date = dpTomorrowISO(); state.settings.window = "AM"; saveState();
+    const hd = $("#huntDate"); if (hd) hd.value = state.settings.date;
+    try { updateHuntMomentHint(); renderStands(); renderStandMarkers(); } catch (e) {}
+    dpGo("forecast");
+  };
+}
+/* ---- More: help switch + shortcuts ---- */
 function dpRenderMoreTop() {
   const el = $("#dpMoreTop"); if (!el) return;
   const on = !document.body.classList.contains("help-off");
   el.innerHTML = `<div class="dp-switchrow"><b>Show help text</b><button type="button" class="dp-sw ${on ? "on" : ""}" id="dpHelpSw" role="switch" aria-checked="${on}" aria-label="Show help text"></button></div>
+    <button type="button" class="btn" id="dpMoreTools">Map tools</button>
+    <button type="button" class="btn btn-ghost" id="dpMoreStands">My stands</button>
     <button type="button" class="btn btn-ghost" id="dpMoreNew">+ Add another property</button>
     <button type="button" class="btn btn-ghost" id="dpMoreSetup">Run the setup steps again</button>`;
   $("#dpHelpSw").onclick = () => { dpSetHelp(document.body.classList.contains("help-off")); dpRenderMoreTop(); };
+  $("#dpMoreTools").onclick = () => dpGo("tools");
+  $("#dpMoreStands").onclick = () => dpGo("stands");
   $("#dpMoreNew").onclick = () => wzStart("new");
   $("#dpMoreSetup").onclick = () => wzStart("new");
 }
-/* actions elsewhere in the app open a section: switch to the tab that holds it */
+/* the rest of the app asks for sections; keep them on the screen that holds them */
 const dpOrigOpenSection = openSection;
 openSection = function (id) {
   const t = DP_SEC_TAB[id];
-  if (t) { document.body.dataset.tab = t; dpLastTab = t; dpSyncTabs($("#app").classList.contains("panel-hidden") ? "map" : t); }
+  if (t && !$("#app").classList.contains("panel-hidden")) document.body.dataset.tab = t;
   dpOrigOpenSection(id);
+};
+/* starting and ending a sit move you to the right screen on their own */
+const dpOrigStartSit = startSit;
+startSit = function (standId, win) {
+  dpOrigStartSit(standId, win);
+  if (state.activeSit) dpGo("stand");
+};
+const dpOrigEndSit = endSit;
+endSit = function () {
+  const had = !!state.activeSit;
+  dpOrigEndSit();
+  if (had && !state.activeSit && !dpMoving) dpGo("review");
+};
+/* a tap on a stand explains its score */
+const dpOrigSelectStand = selectStand;
+selectStand = function (id) {
+  dpOrigSelectStand(id);
+  if (/^(decide|stand)$/.test(dpView)) { const st = state.stands.find((s) => s.id === id); if (st) dpShowReason(st); }
 };
 let dpSaveTimer = null;
 function dpAfterSave() {
   clearTimeout(dpSaveTimer);
-  dpSaveTimer = setTimeout(() => { try { if (document.body.dataset.tab === "today") dpRenderTodayTop(); } catch (e) {} }, 150);
-}
-/* ---- Tools tray: everything on the map's right side except Me folds into one button ---- */
-function dpBuildTools() {
-  const box = document.querySelector(".leaflet-top.leaflet-right");
-  if (!box || box.querySelector("#dpToolsBtn")) return;
-  const ctrls = [...box.children].filter((c) => c.classList && c.classList.contains("leaflet-control"));
-  let meCtl = null;
-  ctrls.forEach((c) => { if (c.matches(".dp-locate") || c.querySelector(".dp-locate")) meCtl = c; else c.classList.add("dp-tool-item"); });
-  const wrap = document.createElement("div");
-  wrap.className = "leaflet-control dp-tools-wrap";
-  wrap.innerHTML = '<button type="button" id="dpToolsBtn" class="dp-ctl dp-toolsbtn" data-lab="Tools" aria-label="Tools">🧰</button>';
-  if (meCtl && meCtl.nextSibling) box.insertBefore(wrap, meCtl.nextSibling); else box.appendChild(wrap);
-  const lay = box.querySelector(".leaflet-control-layers"); if (lay) box.insertBefore(lay, wrap.nextSibling);
-  L.DomEvent.disableClickPropagation(wrap);
-  $("#dpToolsBtn").onclick = () => dpToolsToggle();
-}
-function dpToolsToggle(on) {
-  const open = on === undefined ? !document.body.classList.contains("dp-tools-open") : on;
-  document.body.classList.toggle("dp-tools-open", open);
-  const b = $("#dpToolsBtn"); if (b) { b.classList.toggle("on", open); b.setAttribute("data-lab", open ? "Close" : "Tools"); }
+  dpSaveTimer = setTimeout(() => { try { if (dpView === "forecast") dpRenderTodayTop(); dpRenderOverlays(); } catch (e) {} }, 150);
 }
 function dpInit() {
+  window.dpGo = dpGo;
   dpBuildBar();
-  document.body.dataset.tab = "today";
   dpSetHelp(dpHelpOn());
-  dpSyncTabs("today");
-  dpBuildTools();
-  setTimeout(dpBuildTools, 800);
+  dpTagTools();
+  setTimeout(dpTagTools, 800);
   dpLabelMapButtons();
   setTimeout(dpLabelMapButtons, 800);
+  dpGo(state.activeSit ? "stand" : "decide");
   dpRefreshMapSaved();
-  setTimeout(dpRenderTodayTop, 1200);
+  setTimeout(dpRenderOverlays, 1200);
+  setInterval(() => { try { dpRenderOverlays(); } catch (e) {} }, 30000);
 }
 
 function init() {
