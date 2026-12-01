@@ -3490,11 +3490,11 @@ async function fetchWeather(force) {
     console.warn("weather fetch failed", e);
     wxError = location.protocol === "file:"
       ? "Weather couldn't load. If this is Safari, open the file in Chrome — Safari blocks network requests from local files."
-      : "Weather couldn't load — no connection.";
+      : (/^HTTP/.test(String(e && e.message)) ? "Weather service answered with an error (" + e.message + "). Try again in a few minutes." : "Weather couldn't load. The phone couldn't reach the weather service (" + (navigator.onLine === false ? "phone says no signal" : "signal looks OK, so it may be blocked or the service is down") + ").");
     if (wx) {
       wx.stale = true;
       renderWeather();
-      toast("Weather offline — showing last saved");
+      toast(/^HTTP/.test(String(e && e.message)) ? "Weather service error (" + e.message + "), showing last saved" : "Weather couldn't load, showing last saved");
     } else {
       renderWeather();
       toast(wxError);
