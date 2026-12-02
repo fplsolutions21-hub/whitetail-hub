@@ -1144,8 +1144,8 @@ body.dp-maptools #dpToolsPill { display: flex; }
 .dp-bot .btn-ghost { flex: 0 0 34%; }
 .dp-startbig, .dp-seen { flex: 1; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 22px !important; }
 body.dp-v-stand .dp-bot .btn-ghost { flex: 0 0 24%; }
-body.dp-v-decide .dp-offline-ask, body.dp-v-stand .dp-offline-ask { bottom: 168px; }
-body.dp-v-decide .toast, body.dp-v-stand .toast { bottom: 168px; }
+body.dp-v-decide .dp-offline-ask, body.dp-v-decide .toast { bottom: 168px; }
+body.dp-v-stand .dp-offline-ask, body.dp-v-stand .toast { bottom: 250px; }
 /* pop-up list */
 .dp-sheet { display: none; position: fixed; left: 8px; right: 8px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 3200; max-height: 58vh; overflow-y: auto; background: #12161A; border: 2px solid #FF7A1A; border-radius: 14px; padding: 10px; }
 .dp-sheet.open { display: block; }
@@ -1161,6 +1161,35 @@ body.dp-v-decide .toast, body.dp-v-stand .toast { bottom: 168px; }
 .dp-backup { background: #1E252B; border: 2px solid #38434B; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
 .dp-backup b { font-size: 18px; } .dp-backup span { font-size: 14px; color: #B8C0C6; }
 .dp-brow { display: flex; gap: 8px; } .dp-brow .btn { flex: 1; }
+
+.dp-est { flex-wrap: wrap; } .dp-est input[type=time] { margin-top: 8px; width: 100%; } .dp-estbtns { display: flex; flex-direction: column; gap: 8px; }
+
+.dp-row2 { display: flex; gap: 10px; width: 100%; } .dp-row2 .btn { flex: 1; min-height: 52px; font-size: 16px; }
+body.dp-v-stand #dpStandBot { flex-direction: column; }
+body.dp-v-stand .dp-seen { flex: none; width: 100%; }
+body.dp-v-stand .dp-row2 .btn-ghost { flex: 1; }
+#dpReviewTop { padding: 8px 16px 0; display: flex; flex-direction: column; gap: 10px; }
+.dp-sights { background: #1E252B; border: 2px solid #38434B; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.dp-sh2 { display: flex; align-items: center; justify-content: space-between; } .dp-sh2 b { font-size: 18px; }
+.dp-need { background: #FF7A1A; color: #12161A; font-weight: 800; font-size: 13px; padding: 2px 8px; border-radius: 99px; }
+.dp-sitname { font-size: 14px; color: #B8C0C6; margin-top: 6px; } .dp-milk { font-size: 14px; color: #9fd3ff; }
+.dp-ob { border: 2px solid #2C363E; border-radius: 10px; background: #161C21; } .dp-ob.pend { border-color: #FF9A4D; }
+.dp-obrow { width: 100%; min-height: 48px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: none; border: 0; color: #F2F2EE; font: inherit; text-align: left; font-size: 15px; }
+.dp-obrow em { font-size: 11px; font-style: normal; background: #38434B; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+.dp-chev { color: #FF9A4D; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.dp-obedit { padding: 4px 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.dp-dirs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .dp-dirs button { min-height: 44px; border: 2px solid #38434B; border-radius: 8px; background: #1E252B; color: #F2F2EE; font: inherit; font-weight: 700; } .dp-dirs button.on { background: #FF7A1A; color: #12161A; border-color: #FF7A1A; }
+#mkDir { grid-template-columns: repeat(3, 1fr); }
+.dp-cond { font-size: 13px; color: #B8C0C6; margin-top: 4px; }
+
+.dp-cam { position: fixed; right: 12px; top: 76px; z-index: 3150; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #38434B; background: rgba(18,22,26,.88); color: #F2F2EE; display: flex; align-items: center; justify-content: center; padding: 0; }
+body.dp-nov .dp-cam { display: none; }
+.dp-row2 .btn { padding-left: 4px; padding-right: 4px; font-size: 15px; }
+.dp-shotbtn { border-color: #C0392B !important; color: #ff8a7a !important; }
+.dp-clip { font-size: 13px; color: #9fd3ff; }
+.dp-clips { display: flex; flex-direction: column; gap: 6px; }
+body:not(.dp-onmap) .dp-cam { top: 10px; right: 40px; }
+.dp-basis { font-size: 13px; color: #B8C0C6; margin: -2px 0 6px; }
 
 .toast {
   position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
@@ -8658,7 +8687,7 @@ function dpBuildBar() {
   // little blocks inside the panel: top of Forecast, top of Review, top of More
   const body = $("#panelBody");
   const top = document.createElement("div"); top.id = "dpTodayTop"; body.insertBefore(top, body.firstChild);
-  const rev = document.createElement("div"); rev.id = "dpReviewTop"; body.parentNode.insertBefore(rev, body);
+  const rev = document.createElement("div"); rev.id = "dpReviewTop"; body.insertBefore(rev, body.firstChild);
   const more = document.createElement("div"); more.id = "dpMoreTop"; body.parentNode.insertBefore(more, body);
   // the cards that sit on the map
   const mk = (id, cls) => { const d = document.createElement("div"); d.id = id; d.className = "dp-ov " + cls; document.body.appendChild(d); return d; };
@@ -8733,7 +8762,7 @@ function dpStartSit() {
 function dpSheetClose() { const s = $("#dpSheet"); if (s) { s.classList.remove("open"); s.innerHTML = ""; } }
 function dpSheetOpen(html) { const s = $("#dpSheet"); if (!s) return; s.innerHTML = html; s.classList.add("open"); }
 function dpStandRows(skipId) {
-  return pStands().filter((st) => st.id !== skipId).map((st) => ({ st, sc: scoreStand(st).score }))
+  return pStands().filter((st) => st.id !== skipId).map((st) => { const q = scoreStand(st); return { st, sc: q.score, n: q.logN || 0 }; })
     .sort((a, b) => (b.sc == null ? -1 : b.sc) - (a.sc == null ? -1 : a.sc));
 }
 function dpPill(sc) { return `<span class="stand-pin ${scoreClass(sc)} dp-spin"><span>${sc == null ? "–" : sc}</span></span>`; }
@@ -8742,7 +8771,7 @@ function dpPickStand() {
   if (!pStands().length) { toast("Add a stand first. A sit is logged against a stand."); dpGo("stands"); return; }
   const rows = dpStandRows();
   dpSheetOpen(`<div class="dp-sh-h"><b>Which stand?</b><button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>` +
-    rows.map((r) => `<button type="button" class="dp-row" data-start="${r.st.id}">${dpPill(r.sc)}<span class="n">${esc(r.st.name)}</span><span class="go">Start sit</span></button>`).join(""));
+    rows.map((r) => `<button type="button" class="dp-row" data-start="${r.st.id}">${dpPill(r.sc)}<span class="n">${esc(r.st.name)}<small>${r.n ? "based on " + r.n + " sit" + (r.n === 1 ? "" : "s") + " + research" : "research only"}</small></span><span class="go">Start sit</span></button>`).join(""));
   $("#dpShX").onclick = dpSheetClose;
   $$("#dpSheet [data-start]").forEach((b) => (b.onclick = () => { const id = b.dataset.start; dpSheetClose(); startSit(id); }));
 }
@@ -8753,7 +8782,7 @@ function dpOtherStands() {
   dpSheetOpen(`<div class="dp-sh-h"><b>Other stands now</b><button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>` +
     (rows.length ? rows.map((r) => {
       const d = meLatLng ? fmtDist(map.distance(meLatLng, [r.st.lat, r.st.lng])) : "";
-      return `<div class="dp-row">${dpPill(r.sc)}<span class="n">${esc(r.st.name)}${d ? `<small>${d} away</small>` : ""}</span><button type="button" class="btn btn-sm btn-ghost" data-go="${r.st.id}">Go</button><button type="button" class="btn btn-sm" data-move="${r.st.id}">Move</button></div>`;
+      return `<div class="dp-row">${dpPill(r.sc)}<span class="n">${esc(r.st.name)}<small>${[d ? d + " away" : "", r.n ? r.n + " sit" + (r.n === 1 ? "" : "s") : "research only"].filter(Boolean).join(" · ")}</small></span><button type="button" class="btn btn-sm btn-ghost" data-go="${r.st.id}">Go</button><button type="button" class="btn btn-sm" data-move="${r.st.id}">Move</button></div>`;
     }).join("") : `<div class="hint">No other stands on this property.</div>`));
   $("#dpShX").onclick = dpSheetClose;
   $$("#dpSheet [data-go]").forEach((b) => (b.onclick = () => { const st = state.stands.find((x) => x.id === b.dataset.go); dpSheetClose(); if (st) startNavTo(st.lat, st.lng, st.name, st.id); }));
@@ -8769,6 +8798,7 @@ function dpShowReason(st) {
   const r = scoreStand(st);
   const rows = (r.factors || []).slice(0, 8).map((f) => `<li class="${esc(f.cls || "")}">${esc(f.t)}</li>`).join("");
   dpSheetOpen(`<div class="dp-sh-h"><b>${esc(st.name)}</b>${dpPill(r.score)}<button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>` +
+    `<div class="dp-basis">${r.score == null ? "" : r.research != null ? "Research " + r.research + (r.logN ? " · your log: " + r.logN + " sit" + (r.logN === 1 ? "" : "s") : " · no sits logged yet") : ""}</div>` +
     `<ul class="dp-why">${rows || "<li>Waiting on weather data</li>"}</ul>` +
     `<div class="btn-row"><button type="button" class="btn btn-sm" id="dpWhyStart">${state.activeSit ? "Move here" : "Start sit here"}</button><button type="button" class="btn btn-sm btn-ghost" id="dpWhyEdit">Edit stand</button></div>`);
   $("#dpShX").onclick = dpSheetClose;
@@ -8812,8 +8842,10 @@ function dpRenderOverlays() {
   const a = state.activeSit;
   if (a) {
     sT.innerHTML = `<div class="dp-card sit"><b>Sitting ${esc(sitStandName(a.standId))}</b><span>${esc(elapsedStr(Date.now() - a.startTs))} · ${esc(dpWxWords())}</span></div>`;
-    sB.innerHTML = `<button type="button" class="btn dp-seen" id="dpSeen">Deer seen</button><button type="button" class="btn btn-ghost" id="dpOthers">Stands</button><button type="button" class="btn btn-ghost" id="dpEnd">End sit</button>`;
+    sB.innerHTML = `<button type="button" class="btn dp-seen" id="dpSeen">Deer seen</button><div class="dp-row2"><button type="button" class="btn btn-ghost" id="dpMilk">Wind check</button><button type="button" class="btn btn-ghost" id="dpOthers">Stands</button><button type="button" class="btn btn-ghost dp-shotbtn" id="dpShot">Shot</button><button type="button" class="btn btn-ghost" id="dpEnd">End sit</button></div>`;
     $("#dpSeen").onclick = dpDeerSeen;
+    $("#dpShot").onclick = dpShotSheet;
+    $("#dpMilk").onclick = dpMilkSheet;
     $("#dpOthers").onclick = dpOtherStands;
     $("#dpEnd").onclick = () => { if (confirm("End this sit?")) endSit(); };
   } else { sT.innerHTML = ""; sB.innerHTML = ""; }
@@ -8837,7 +8869,8 @@ function dpTomorrowISO() {
 }
 function dpRenderReviewTop() {
   const el = $("#dpReviewTop"); if (!el) return;
-  el.innerHTML = `<button type="button" class="btn" id="dpRvDone">Done, back to Decide</button><button type="button" class="btn btn-ghost" id="dpRvTom">Look at tomorrow</button>`;
+  el.innerHTML = dpEstimateCard() + dpSightingsHTML() + `<button type="button" class="btn" id="dpRvDone">Done, back to Decide</button><button type="button" class="btn btn-ghost" id="dpRvTom">Look at tomorrow</button>`;
+  dpWireEstimate(); dpWireSightings();
   $("#dpRvDone").onclick = () => dpGo("decide");
   $("#dpRvTom").onclick = () => {
     state.settings.date = dpTomorrowISO(); state.settings.window = "AM"; saveState();
@@ -8875,6 +8908,7 @@ openSection = function (id) {
 /* starting and ending a sit move you to the right screen on their own */
 const dpOrigStartSit = startSit;
 startSit = function (standId, win) {
+  if (state.activeSit) dpCloseSit(Date.now(), true, "new sit");
   dpOrigStartSit(standId, win);
   if (state.activeSit) dpGo("stand");
 };
@@ -8883,6 +8917,354 @@ endSit = function () {
   const had = !!state.activeSit;
   dpOrigEndSit();
   if (had && !state.activeSit && !dpMoving) dpGo("review");
+};
+/* ---- sit rules: sunset ends a forgotten sit, a new sit closes the old one, and a 5-hour "still hunting?" ---- */
+const DP_ASK_MS = 5 * 3600000;
+/* sunset (UTC milliseconds) for the solar day at a place; no network needed */
+function dpSunsetUTC(dayMs, lat, lng) {
+  const R = Math.PI / 180, jd = dayMs / 86400000 + 2440587.5;
+  const n = Math.ceil(jd - 2451545.0 + 0.0008), Js = n - lng / 360;
+  const M = (357.5291 + 0.98560028 * Js) % 360;
+  const C = 1.9148 * Math.sin(M * R) + 0.02 * Math.sin(2 * M * R) + 0.0003 * Math.sin(3 * M * R);
+  const lam = (M + C + 180 + 102.9372) % 360;
+  const Jt = 2451545.0 + Js + 0.0053 * Math.sin(M * R) - 0.0069 * Math.sin(2 * lam * R);
+  const dec = Math.asin(Math.sin(lam * R) * Math.sin(23.44 * R));
+  const c = (Math.sin(-0.833 * R) - Math.sin(lat * R) * Math.sin(dec)) / (Math.cos(lat * R) * Math.cos(dec));
+  if (c < -1 || c > 1) return null;
+  return (Jt + Math.acos(c) / (2 * Math.PI) - 2440587.5) * 86400000;
+}
+/* the first sunset after a sit began, at the stand's own location */
+function dpSunsetAfter(a) {
+  let lat, lng;
+  const st = state.stands.find((x) => x.id === a.standId);
+  if (st) { lat = st.lat; lng = st.lng; } else { const w = weatherAnchor(); lat = w[0]; lng = w[1]; }
+  for (let d = -1; d <= 2; d++) {
+    const t = dpSunsetUTC(a.startTs + d * 86400000, lat, lng);
+    if (t && t > a.startTs) return t;
+  }
+  return a.startTs + 12 * 3600000;
+}
+function dpCloseSit(endTs, estimated, reason) {
+  const a = state.activeSit; if (!a) return null;
+  a.endTs = endTs; a.type = "hunt";
+  if (estimated) { a.endEstimated = true; a.endReason = reason; }
+  state.sits.push(a); state.activeSit = null;
+  obsForm = false; clearInterval(sitElapsedTimer);
+  saveState(); renderSitLog(); renderStands(); updateHuntMomentHint();
+  return a;
+}
+function dpCheckSit() {
+  const a = state.activeSit; if (!a || wzOpen) return;
+  const ss = dpSunsetAfter(a);
+  if (Date.now() > ss) {
+    const nm = sitStandName(a.standId);
+    dpCloseSit(ss, true, "sunset");
+    toast("Your sit at " + nm + " was ended at sunset (" + fmtClockTs(ss) + ").");
+    dpGo("review");
+    return;
+  }
+  if (Date.now() >= (a.promptAt || a.startTs + DP_ASK_MS) && !$("#dpStill")) dpAskStill();
+}
+function dpAskStill() {
+  const a = state.activeSit; if (!a) return;
+  dpSheetOpen(`<div class="dp-sh-h"><b>Still hunting?</b></div><div class="hint">You've been out ${esc(elapsedStr(Date.now() - a.startTs))} at ${esc(sitStandName(a.standId))}.</div><div class="btn-row" id="dpStill"><button type="button" class="btn" id="dpStillYes">Still out</button><button type="button" class="btn btn-ghost" id="dpStillNo">End hunt</button></div>`);
+  $("#dpStillYes").onclick = () => { a.promptAt = Date.now() + DP_ASK_MS; saveState(); dpSheetClose(); };
+  $("#dpStillNo").onclick = () => { dpSheetClose(); dpCloseSit(Date.now(), false); dpGo("review"); };
+}
+/* a guessed end time can be corrected in Review */
+function dpEstimatedSit() {
+  return (state.sits || []).filter((x) => x.endEstimated && x.endTs).sort((x, y) => y.endTs - x.endTs)[0] || null;
+}
+function dpHHMM(ts) { const d = new Date(ts), p = (n) => String(n).padStart(2, "0"); return p(d.getHours()) + ":" + p(d.getMinutes()); }
+function dpEstimateCard() {
+  const x = dpEstimatedSit(); if (!x) return "";
+  return `<div class="dp-finish dp-est"><div class="t"><b>${esc(sitStandName(x.standId))}: end time guessed</b><small>The sit was left open, so it was ended at ${x.endReason === "sunset" ? "sunset" : "the next sit"}. When did you really leave?</small><input type="time" id="dpEstTime" value="${dpHHMM(x.endTs)}" /></div><div class="dp-estbtns"><button type="button" class="btn btn-sm" id="dpEstSave">Save</button><button type="button" class="btn btn-sm btn-ghost" id="dpEstOk">That's right</button></div></div>`;
+}
+function dpWireEstimate() {
+  const x = dpEstimatedSit(); if (!x) return;
+  const done = () => { saveState(); dpRenderReviewTop(); try { renderSitLog(); } catch (e) {} };
+  const sv = $("#dpEstSave"), ok = $("#dpEstOk");
+  if (sv) sv.onclick = () => {
+    const v = ($("#dpEstTime").value || "").split(":");
+    if (v.length === 2) { const d = new Date(x.endTs); d.setHours(+v[0], +v[1], 0, 0); if (d.getTime() > x.startTs) x.endTs = d.getTime(); }
+    x.endEstimated = false; x.endEdited = true; done();
+  };
+  if (ok) ok.onclick = () => { x.endEstimated = false; done(); };
+}
+/* ---- sightings: saved conditions, details after the sit, editable time ---- */
+const DP_DIRS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+const DP_DOING = [["walking", "Walking"], ["feeding", "Feeding"], ["scent", "Scent-checking"], ["standing", "Standing"]];
+let dpObsOpen = null;
+function dpDayISO(ts) { const d = new Date(ts), p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+/* weather and rut phase for a moment: live reading if it's now, else the hourly record for that hour */
+function dpWxAt(ts) {
+  const D = wx && wx.data; if (!D) return null;
+  const out = { src: "" };
+  const c = D.current;
+  if (c && Math.abs(Date.now() - ts) < 25 * 60000 && c.temperature_2m != null) {
+    out.t = Math.round(c.temperature_2m); out.from = c.wind_direction_10m != null ? degToCompass8(c.wind_direction_10m) : "";
+    out.mph = c.wind_speed_10m != null ? Math.round(c.wind_speed_10m) : null; out.gust = c.wind_gusts_10m ? Math.round(c.wind_gusts_10m) : null;
+    out.hpa = c.pressure_msl != null ? Math.round(c.pressure_msl) : null; out.src = "now"; return out;
+  }
+  const H = D.hourly; if (!H || !H.time) return null;
+  const off = (D.utc_offset_seconds || 0) * 1000;
+  const key = new Date(ts + off).toISOString().slice(0, 13) + ":00";
+  const i = H.time.indexOf(key); if (i < 0) return null;
+  out.t = H.temperature_2m[i] != null ? Math.round(H.temperature_2m[i]) : null;
+  out.from = H.wind_direction_10m[i] != null ? degToCompass8(H.wind_direction_10m[i]) : "";
+  out.mph = H.wind_speed_10m[i] != null ? Math.round(H.wind_speed_10m[i]) : null;
+  out.gust = H.wind_gusts_10m[i] ? Math.round(H.wind_gusts_10m[i]) : null;
+  out.hpa = H.pressure_msl[i] != null ? Math.round(H.pressure_msl[i]) : null;
+  out.src = "hourly"; return out;
+}
+function dpStamp(o) {
+  const w = dpWxAt(o.ts);
+  if (w) { o.wxs = w; o.wxUnchecked = false; if (w.from) { o.windFrom = w.from; o.windMph = w.mph; } }
+  else if (!o.wxs) o.wxUnchecked = true; else o.wxUnchecked = true;
+  try { const r = DPResearch.rutPhase(dpDayISO(o.ts)); o.rut = r.key; o.rutLabel = r.label; } catch (e) {}
+}
+function dpCondWords(o) {
+  const w = o.wxs, bits = [];
+  if (w) {
+    if (w.t != null) bits.push(w.t + "°F");
+    if (w.from) bits.push(w.from + " " + w.mph + " mph");
+    if (w.hpa) bits.push(w.hpa + " hPa");
+  }
+  if (o.rutLabel) bits.push(o.rutLabel);
+  return bits.join(" · ") + (o.wxUnchecked ? " (weather not checked)" : "");
+}
+function dpFindObs(id) {
+  const lists = [state.activeSit ? state.activeSit.obs : [], ...(state.sits || []).map((x) => x.obs || [])];
+  for (const L of lists) { const f = L.find((o) => o.id === id); if (f) return f; }
+  return null;
+}
+function dpSitOfObs(id) {
+  if (state.activeSit && (state.activeSit.obs || []).some((o) => o.id === id)) return state.activeSit;
+  return (state.sits || []).find((x) => (x.obs || []).some((o) => o.id === id)) || null;
+}
+function dpObsSummary(o) {
+  const to = (o.toDirs || []).join("/"), fr = (o.fromDirs || []).join("/");
+  const dir = fr || to ? (fr ? fr : "?") + (to ? " → " + to : "") : "";
+  const doing = (DP_DOING.find((d) => d[0] === o.doing) || [])[1] || "";
+  return [fmtClockTs(o.ts), o.kind === "deer" ? "Deer" : obsKindLabel(o), dir, doing, o.behavior && o.behavior !== "calm" ? o.behavior : "", o.dist ? o.dist + " yd" : ""].filter(Boolean).join(" · ");
+}
+function dpReviewSits() {
+  const all = [];
+  if (state.activeSit) all.push(state.activeSit);
+  (state.sits || []).filter((x) => x.type !== "pressure").slice().sort((a, b) => (b.endTs || b.startTs || 0) - (a.endTs || a.startTs || 0)).forEach((x) => all.push(x));
+  const keep = [];
+  for (const x of all) { if ((x.obs || []).length || (x.milk || []).length) keep.push(x); if (keep.length >= 2) break; }
+  return keep;
+}
+function dpSeg(f, id, opts, cur) { return `<div class="seg dp-seg" data-f="${f}" data-id="${id}">${opts.map((k) => `<button type="button" data-v="${k[0]}" class="${cur === k[0] ? "on" : ""}">${k[1]}</button>`).join("")}</div>`; }
+function dpDirChips(f, id, cur) { return `<div class="dp-dirs" data-f="${f}" data-id="${id}">${DP_DIRS.map((d) => `<button type="button" data-v="${d}" class="${(cur || []).includes(d) ? "on" : ""}">${d}</button>`).join("")}</div>`; }
+function dpObsEditorHTML(o) {
+  return `<div class="dp-obedit">
+    <label class="fld">Time</label><input type="time" data-f="time" data-id="${o.id}" value="${dpHHMM(o.ts)}" />
+    <label class="fld">What</label>${dpSeg("kind", o.id, OBS_KINDS, o.kind)}
+    <input type="number" data-f="count" data-id="${o.id}" placeholder="How many deer (optional)" min="1" max="99" value="${o.count || ""}" />
+    <label class="fld">Came from</label>${dpDirChips("fromDirs", o.id, o.fromDirs)}
+    <label class="fld">Went toward</label>${dpDirChips("toDirs", o.id, o.toDirs)}
+    <label class="fld">What it was doing</label>${dpSeg("doing", o.id, DP_DOING, o.doing)}
+    <label class="fld">How it acted around you</label>${dpSeg("behavior", o.id, OBS_BEHAV, o.behavior || "calm")}
+    <label class="fld">Distance (yards)</label><input type="number" data-f="dist" data-id="${o.id}" min="0" max="999" value="${o.dist || ""}" />
+    <input type="text" data-f="note" data-id="${o.id}" placeholder="Note (optional)" value="${esc(o.note || "")}" />
+    <label class="fld">Video or photo</label>
+    <div class="dp-clips">${(o.clips || []).map((c) => `<div class="dp-clip">${esc(c.name || "clip")} · ${fmtClockTs(c.ts)}</div>`).join("") || '<div class="hint">None attached. This stores the file name only, the video stays on your phone.</div>'}
+    <button type="button" class="btn btn-sm btn-ghost" data-attach="${o.id}">Attach video</button></div>
+    <div class="dp-cond">${esc(dpCondWords(o))}</div>
+    <div class="btn-row"><button type="button" class="btn btn-sm" data-obdone="${o.id}">Done</button><button type="button" class="btn btn-sm btn-ghost" data-obdel="${o.id}">Delete</button></div>
+  </div>`;
+}
+function dpSightingsHTML() {
+  const sits = dpReviewSits(); if (!sits.length) return "";
+  const pend = sits.reduce((n, x) => n + (x.obs || []).filter((o) => o.pending).length, 0);
+  let h = `<div class="dp-sights"><div class="dp-sh2"><b>Sightings</b>${pend ? `<span class="dp-need">${pend} need details</span>` : ""}</div>`;
+  for (const x of sits) {
+    h += `<div class="dp-sitname">${esc(sitStandName(x.standId))} · ${esc(x.date || "")} ${fmtClockTs(x.startTs)}${x.endTs ? "–" + fmtClockTs(x.endTs) : " (open)"}</div>`;
+    (x.milk || []).forEach((m) => { h += `<div class="dp-milk">Wind check ${fmtClockTs(m.ts)}: milkweed ${esc(m.dir)}, thermals ${esc(m.thermal)}${m.app ? ` (app said ${esc(m.app)})` : ""}</div>`; });
+    (x.obs || []).slice().sort((a, b) => a.ts - b.ts).forEach((o) => {
+      const open = dpObsOpen === o.id;
+      h += `<div class="dp-ob ${o.pending ? "pend" : ""} ${open ? "open" : ""}"><button type="button" class="dp-obrow" data-obopen="${o.id}"><span>${esc(dpObsSummary(o))}${o.timeEdited ? ' <em>edited</em>' : ""}</span><span class="dp-chev">${o.pending ? "Add details" : open ? "▲" : "▼"}</span></button>${open ? dpObsEditorHTML(o) : ""}</div>`;
+    });
+  }
+  return h + "</div>";
+}
+function dpObsPatch(id, f, v) {
+  const o = dpFindObs(id); if (!o) return;
+  const x = dpSitOfObs(id);
+  if (f === "time") {
+    const t = (v || "").split(":"); if (t.length !== 2) return;
+    const d = new Date(o.ts); d.setHours(+t[0], +t[1], 0, 0);
+    const hi = x && x.endTs ? x.endTs : Date.now();
+    if (x && (d.getTime() < x.startTs - 60000 || d.getTime() > hi + 60000)) { toast("That time is outside the sit (" + fmtClockTs(x.startTs) + " to " + fmtClockTs(hi) + ")."); return; }
+    if (d.getTime() !== o.ts) { o.ts = d.getTime(); o.timeEdited = true; dpStamp(o); }
+  } else if (f === "fromDirs" || f === "toDirs") {
+    const set = new Set(o[f] || []); set.has(v) ? set.delete(v) : set.add(v); o[f] = DP_DIRS.filter((d) => set.has(d));
+  } else if (f === "count" || f === "dist") { o[f] = v ? Math.max(0, +v) : null; }
+  else if (f === "note") { o.note = v; }
+  else { o[f] = v; }
+  saveState();
+  if (f !== "count" && f !== "dist" && f !== "note") { const sc = $("#panelBody") ? $("#panelBody").scrollTop : 0; dpRenderReviewTop(); if ($("#panelBody")) $("#panelBody").scrollTop = sc; }
+}
+function dpWireSightings() {
+  $$("#dpReviewTop [data-obopen]").forEach((b) => (b.onclick = () => { dpObsOpen = dpObsOpen === b.dataset.obopen ? null : b.dataset.obopen; dpRenderReviewTop(); }));
+  $$("#dpReviewTop .dp-seg button").forEach((b) => (b.onclick = () => dpObsPatch(b.parentNode.dataset.id, b.parentNode.dataset.f, b.dataset.v)));
+  $$("#dpReviewTop .dp-dirs button").forEach((b) => (b.onclick = () => dpObsPatch(b.parentNode.dataset.id, b.parentNode.dataset.f, b.dataset.v)));
+  $$("#dpReviewTop input[data-f]").forEach((i) => (i.onchange = () => dpObsPatch(i.dataset.id, i.dataset.f, i.value)));
+  $$("#dpReviewTop [data-obdone]").forEach((b) => (b.onclick = () => { const o = dpFindObs(b.dataset.obdone); if (o) { o.pending = false; saveState(); } dpObsOpen = null; dpRenderReviewTop(); }));
+  $$("#dpReviewTop [data-attach]").forEach((b) => (b.onclick = () => dpPickClip(b.dataset.attach, false)));
+  $$("#dpReviewTop [data-obdel]").forEach((b) => (b.onclick = () => { if (confirm("Delete this sighting?")) { dpObsOpen = null; delObs(b.dataset.obdel); dpRenderReviewTop(); } }));
+}
+/* every sighting is stamped with the weather and rut phase at that moment */
+const dpOrigAddObs = addObs;
+addObs = function (data) {
+  const a = state.activeSit, n = a ? a.obs.length : 0;
+  dpOrigAddObs(data);
+  if (a && a.obs.length > n) { dpStamp(a.obs[a.obs.length - 1]); saveState(); }
+};
+/* milkweed wind check: what the wind really does at the stand, saved with the sit */
+function dpMilkSheet() {
+  const a = state.activeSit; if (!a) return;
+  const w = curWind();
+  let dir = null, th = null;
+  const draw = () => {
+    dpSheetOpen(`<div class="dp-sh-h"><b>Wind check</b><button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>
+      <div class="hint">${w ? "The app says " + esc(w.from) + " " + w.mph + " mph. " : ""}Which way does the milkweed drift?</div>
+      <div class="dp-dirs" id="mkDir">${["Still"].concat(DP_DIRS).map((d) => `<button type="button" data-v="${d}" class="${dir === d ? "on" : ""}">${d}</button>`).join("")}</div>
+      <div class="hint" style="margin-top:8px">Thermals?</div>
+      <div class="seg" id="mkTh">${[["up", "Pulling up"], ["down", "Sinking down"], ["none", "Not noticeable"]].map((k) => `<button type="button" data-v="${k[0]}" class="${th === k[0] ? "on" : ""}">${k[1]}</button>`).join("")}</div>
+      <div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="mkSave" ${dir && th ? "" : "disabled"}>Save wind check</button></div>`);
+    $("#dpShX").onclick = dpSheetClose;
+    $$("#mkDir button").forEach((b) => (b.onclick = () => { dir = b.dataset.v; draw(); }));
+    $$("#mkTh button").forEach((b) => (b.onclick = () => { th = b.dataset.v; draw(); }));
+    $("#mkSave").onclick = () => {
+      if (!dir || !th) return;
+      (a.milk = a.milk || []).push({ id: uid(), ts: Date.now(), dir, thermal: th === "up" ? "pulling up" : th === "down" ? "sinking down" : "not noticeable", app: w ? w.from + " " + w.mph + " mph" : "" });
+      saveState(); dpSheetClose(); toast("Wind check saved.");
+    };
+  };
+  draw();
+}
+/* ---- camera button on every page: opens the phone camera, notes the clip, keeps only a reference ---- */
+let dpClipTarget = null;
+function dpClipInput(capture) {
+  let i = $("#dpClipIn");
+  if (i) i.remove();
+  i = document.createElement("input"); i.type = "file"; i.id = "dpClipIn"; i.accept = "video/*,image/*"; i.style.display = "none";
+  if (capture) i.setAttribute("capture", "environment");
+  i.onchange = () => {
+    const f = i.files && i.files[0]; if (!f) return;
+    const ref = { id: uid(), name: f.name || "clip", type: f.type || "", size: f.size || 0, ts: Date.now() };
+    let o = dpClipTarget ? dpFindObs(dpClipTarget) : null;
+    if (!o && state.activeSit) {
+      const last = (state.activeSit.obs || []).slice(-1)[0];
+      if (last && Date.now() - last.ts < 3 * 60000) o = last;
+      else { dpDeerSeen(); o = state.activeSit.obs[state.activeSit.obs.length - 1]; }
+    }
+    if (o) { (o.clips = o.clips || []).push(ref); saveState(); toast("Clip noted with the sighting."); }
+    else { (state.clips = state.clips || []).push(ref); saveState(); toast("Clip noted (no sit running)."); }
+    dpClipTarget = null;
+    if (dpView === "review") dpRenderReviewTop();
+  };
+  document.body.appendChild(i); return i;
+}
+function dpPickClip(obsId, capture) { dpClipTarget = obsId || null; dpClipInput(capture).click(); }
+function dpBuildCam() {
+  if ($("#dpCam")) return;
+  const b = document.createElement("button"); b.type = "button"; b.id = "dpCam"; b.className = "dp-cam"; b.setAttribute("aria-label", "Camera");
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+  b.onclick = () => dpPickClip(null, true);
+  document.body.appendChild(b);
+}
+/* Shot button: marks the shot, asks where it hit, gives the wait time, opens tracking */
+function dpShotSheet() {
+  const a = state.activeSit; if (!a) return;
+  dpSheetOpen(`<div class="dp-sh-h"><b>Mark a shot?</b><button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>
+    <div class="hint">This marks the shot at your stand, then asks where it hit and tells you how long to wait. The blood and trail tools open from there.</div>
+    <div class="btn-row"><button type="button" class="btn" id="dpShYes">Yes, I shot</button><button type="button" class="btn btn-ghost" id="dpShNo">Cancel</button></div>`);
+  $("#dpShX").onclick = $("#dpShNo").onclick = dpSheetClose;
+  $("#dpShYes").onclick = () => {
+    const st = (state.stands || []).find((x) => x.id === a.standId);
+    dpSheetClose();
+    if (!st) { toast("No stand location for this sit."); return; }
+    a.shotTs = Date.now(); saveState();
+    setShotSpot(st.lat, st.lng);
+    dpGo("review"); openSection("recovery");
+    setTimeout(() => { const r = $("#recoveryBox"); if (r) r.scrollIntoView({ block: "start" }); }, 150);
+  };
+}
+/* ---- ratings: research sets the start, your log takes a growing share, bedding downwind adds credit ---- */
+const DP_LOG_MAX = 0.6;   /* the log never takes more than 60% of a rating */
+const DP_LOG_HALF = 6;    /* at 6 sits on a stand the log holds 30% */
+function dpObsWeight(o) { return (o.fromDirs && o.fromDirs.length) || (o.toDirs && o.toDirs.length) || o.doing ? 1.5 : 1; }
+function dpSitsAt(standId) { return (state.sits || []).filter((x) => x.standId === standId && x.type !== "pressure" && x.endTs); }
+function dpPropRate() {
+  let sits = 0, wts = 0;
+  pStands().forEach((st) => { dpSitsAt(st.id).forEach((x) => { sits++; (x.obs || []).forEach((o) => (wts += dpObsWeight(o))); }); });
+  return sits >= 3 ? wts / sits : null;
+}
+function dpLogEdge(st) {
+  const sits = dpSitsAt(st.id), n = sits.length;
+  if (!n) return { n: 0, sightings: 0, w: 0 };
+  let wts = 0, cnt = 0, same = 0, wxn = 0;
+  const w = curWind();
+  sits.forEach((x) => (x.obs || []).forEach((o) => {
+    wts += dpObsWeight(o); cnt++;
+    const f = (o.wxs && o.wxs.from) || o.windFrom;
+    if (f && w) { wxn++; if (angDiff(dirToDeg(f), dirToDeg(w.from)) <= 45) same++; }
+  }));
+  const avg = dpPropRate();
+  const wgt = Math.min(DP_LOG_MAX, (DP_LOG_MAX * n) / (n + DP_LOG_HALF));
+  let logScore = null;
+  if (avg != null) logScore = Math.max(10, Math.min(95, 50 + (30 * (wts / n - avg)) / Math.max(avg, 0.6)));
+  let windNudge = 0, windTxt = "";
+  if (wxn >= 3) {
+    const share = same / wxn;
+    if (share >= 0.6) { windNudge = 6; windTxt = `${same} of ${wxn} sightings here came in a wind like today's`; }
+    else if (same === 0) { windNudge = -6; windTxt = `none of ${wxn} sightings here came in a wind like today's`; }
+  }
+  return { n, sightings: cnt, w: wgt, logScore, windNudge, windTxt, rate: wts / n, avg };
+}
+function dpBedCredit(st) {
+  const w = curWind(); if (!w) return null;
+  const toDeg = (dirToDeg(w.from) + 180) % 360;
+  const beds = (pSigns() || []).filter((x) => x.type === "bedding");
+  let best = 0, nBeds = 0, nearest = null;
+  beds.forEach((b) => {
+    const dist = map.distance([b.lat, b.lng], [st.lat, st.lng]);
+    if (dist < 60 || dist > 400) return;
+    const brg = bearingDeg(b.lat, b.lng, st.lat, st.lng);
+    if (angDiff(brg, toDeg) > 45) return;
+    nBeds++; const c = dist <= 300 ? 8 : 4;
+    if (c > best) { best = c; nearest = dist; }
+  });
+  if (!nBeds) return null;
+  const pts = Math.min(10, best + (nBeds - 1) * 2);
+  return { pts, yd: Math.round(nearest * 1.09361), n: nBeds, wind: w.from };
+}
+const dpOrigScore = scoreStand;
+scoreStand = function (st) {
+  const r = dpOrigScore(st);
+  if (!r || r.score == null) return r;
+  const base = r.score, extra = [];
+  const L = dpLogEdge(st), B = dpBedCredit(st);
+  let sc = base;
+  if (L.n && L.logScore != null) {
+    sc = base * (1 - L.w) + L.logScore * L.w;
+    const d = Math.round(sc - base);
+    extra.push({ t: `Your log: ${L.n} sit${L.n === 1 ? "" : "s"}, ${L.sightings} sighting${L.sightings === 1 ? "" : "s"} here (${L.rate.toFixed(1)} per sit vs ${L.avg.toFixed(1)} across your stands). It holds ${Math.round(L.w * 100)}% of this rating${d ? ` and moves it ${d > 0 ? "+" : ""}${d}` : ""}.`, cls: d > 0 ? "plus" : d < 0 ? "minus" : "" });
+    if (L.windNudge) { sc += L.windNudge; extra.push({ t: `Your log: ${L.windTxt} (${L.windNudge > 0 ? "+" : ""}${L.windNudge})`, cls: L.windNudge > 0 ? "plus" : "minus" }); }
+  } else if (L.n) {
+    extra.push({ t: `Your log: ${L.n} sit${L.n === 1 ? "" : "s"} here. Not enough across your stands yet to compare, so this is research only.`, cls: "" });
+  } else {
+    extra.push({ t: "No sits logged here yet. This rating is research only.", cls: "" });
+  }
+  if (B) { sc += B.pts; extra.push({ t: `Downwind of marked bedding (${B.n}, nearest ${B.yd} yd) with a ${B.wind} wind: bucks scent-check from here (+${B.pts})`, cls: "plus" }); }
+  r.research = base; r.logN = L.n; r.logSightings = L.sightings; r.logWeight = L.w; r.bed = B;
+  r.score = Math.round(Math.max(0, Math.min(100, sc)));
+  r.factors = extra.concat(r.factors || []);
+  return r;
 };
 /* a tap on a stand explains its score */
 const dpOrigSelectStand = selectStand;
@@ -8897,16 +9279,18 @@ function dpAfterSave() {
 }
 function dpInit() {
   window.dpGo = dpGo;
-  dpBuildBar();
+  dpBuildBar(); dpBuildCam(); window.dpScore = (st) => scoreStand(st); window.dpPStands = () => pStands();
   dpSetHelp(dpHelpOn());
   dpTagTools();
   setTimeout(dpTagTools, 800);
   dpLabelMapButtons();
   setTimeout(dpLabelMapButtons, 800);
   dpGo(state.activeSit ? "stand" : "decide");
+  dpCheckSit();
   dpRefreshMapSaved();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { try { dpCheckSit(); dpRenderOverlays(); } catch (e) {} } });
   setTimeout(dpRenderOverlays, 1200);
-  setInterval(() => { try { dpRenderOverlays(); } catch (e) {} }, 30000);
+  setInterval(() => { try { dpCheckSit(); dpRenderOverlays(); } catch (e) {} }, 30000);
 }
 
 function init() {
