@@ -790,7 +790,7 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 .sec-body { padding: 4px 16px 14px; }
 .sec.collapsed .sec-body { display: none; }
 
-/* nested sub-sections (inside Scouting) */
+/* nested sub-sections (inside Land Tools) */
 .sec[data-sec="scouting"] > .sec-body { padding: 0 12px 8px; }
 .subsec { border-bottom: 1px solid var(--line); }
 .subsec:last-child { border-bottom: 0; }
@@ -1066,9 +1066,10 @@ body .dp-add-menu { right: 66px; } body .dp-add-menu button { width: 170px; min-
 body[data-tab="today"] .panel-body > .sec[data-sec="brief"], body[data-tab="today"] .panel-body > .sec[data-sec="hunt"], body[data-tab="today"] .panel-body > .sec[data-sec="weather"],
 body[data-tab="stands"] .panel-body > .sec[data-sec="stands"],
 body[data-tab="review"] .panel-body > .sec[data-sec="sitlog"], body[data-tab="review"] .panel-body > .sec[data-sec="harvest"], body[data-tab="review"] .panel-body > .sec[data-sec="recovery"],
-body[data-tab="more"] .panel-body > .sec[data-sec="setup"], body[data-tab="more"] .panel-body > .sec[data-sec="scouting"] { display: block; }
+body[data-tab="more"] .panel-body > .sec[data-sec="setup"], body[data-tab="more"] .panel-body > .sec[data-sec="scouting"], body[data-tab="more"] .panel-body > .sec[data-sec="scout"], body[data-tab="more"] .panel-body > .sec[data-sec="research"] { display: block; }
 body:not([data-tab="today"]) .panel-search, body:not([data-tab="today"]) #dpTodayTop { display: none; }
 body:not([data-tab="more"]) .panel-foot, body:not([data-tab="more"]) #dpMoreTop { display: none; }
+body[data-tab="more"] .panel-foot { display: none; }
 body:not([data-tab="review"]) #dpReviewTop { display: none; }
 body[data-tab="today"] .panel-head .dp-hunting-lab { display: block; }
 /* Today top: finish-setup card + the big Start a sit button */
@@ -1077,7 +1078,15 @@ body[data-tab="today"] .panel-head .dp-hunting-lab { display: block; }
 .dp-finish .t { flex: 1; } .dp-finish b { display: block; font-size: 18px; } .dp-finish small { font-size: 15px; color: #DDE2E6; }
 .dp-finish .btn { min-height: 48px; padding: 8px 14px; } .dp-x { width: 44px; height: 44px; background: none; border: 0; color: #B8C0C6; font-size: 28px; }
 .dp-bigsit { min-height: 68px; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .06em; text-transform: uppercase; width: 100%; }
-#dpMoreTop { padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; }
+#dpMoreTop { padding: 6px 16px; display: flex; flex-direction: column; gap: 6px; }
+.dp-slim { min-height: 52px !important; padding: 4px 14px !important; } .dp-slim b { font-size: 17px !important; }
+.dp-acc { background: #1E252B; border: 2px solid #38434B; border-radius: 10px; }
+.dp-acc-h { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; background: none; border: 0; color: #F2F2EE; font: 700 17px system-ui, sans-serif; padding: 6px 14px; cursor: pointer; text-align: left; }
+.dp-acc .chev { color: #B8C0C6; transition: transform .15s; } .dp-acc.collapsed .chev { transform: rotate(-90deg); }
+.dp-acc-b { padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 8px; } .dp-acc.collapsed .dp-acc-b { display: none; }
+.dp-acc-b .dp-hint { font-size: 14px; color: #B8C0C6; }
+.dp-row { display: flex; justify-content: space-between; align-items: center; min-height: 52px; width: 100%; background: #1E252B; border: 2px solid #38434B; border-radius: 10px; color: #F2F2EE; font: 700 17px system-ui, sans-serif; padding: 6px 14px; cursor: pointer; text-align: left; }
+.dp-row span { color: #FF9A4D; font-size: 24px; }
 .dp-switchrow { display: flex; align-items: center; gap: 12px; min-height: 64px; background: #1E252B; border-radius: 10px; padding: 8px 16px; }
 .dp-switchrow b { flex: 1; font-size: 19px; }
 .dp-sw { width: 64px; height: 36px; border-radius: 18px; background: #38434B; position: relative; border: 0; flex: none; }
@@ -1105,6 +1114,8 @@ body .dp-toolsbtn { width: 60px; height: 60px; min-height: 60px; flex-direction:
 body .dp-toolsbtn::after { content: attr(data-lab); font-size: 11px; font-weight: 700; color: #1b1b1b; line-height: 1; }
 body .dp-toolsbtn.on { background: #FF7A1A; }
 .leaflet-top.leaflet-right { max-height: calc(100vh - 100px); overflow-y: auto; }
+/* the scrolling button column would cut off the Add menu, which opens beside it */
+.leaflet-top.leaflet-right:has(.dp-add-wrap.open) { max-height: none; overflow: visible; }
 
 .panel-search { display: none !important; }
 .panel-sub select, #areaJump { height: 40px; font-size: 17px; border-radius: 8px; padding: 0 10px; }
@@ -1118,7 +1129,7 @@ body .dp-bigsit { min-height: 48px; height: 48px; padding: 0 12px; }
 #dpTodayTop { padding: 4px 16px 8px; }
 
 
-/* map tools: hidden everywhere except More > Map tools */
+/* map tools: hidden everywhere except the Map tools tab */
 body:not(.dp-maptools) .dp-tool-item, body:not(.dp-maptools) .leaflet-top.leaflet-right .leaflet-control-layers { display: none !important; }
 body.dp-maptools .leaflet-top.leaflet-right .leaflet-control-layers { display: block !important; }
 body.dp-maptools .dp-ctl, body.dp-maptools .dp-locate { width: 54px; height: 54px; min-height: 54px; }
@@ -1132,7 +1143,13 @@ body.dp-nov .dp-ov, body.dp-nov .dp-sheet { display: none !important; }
 .dp-pill { top: 12px; left: 72px; right: 84px; background: rgba(18,22,26,.95); border: 2px solid #FF7A1A; border-radius: 12px; padding: 8px 10px; align-items: center; gap: 8px; justify-content: space-between; font-weight: 700; }
 body.dp-v-decide #dpDecideTop { display: block; } body.dp-v-decide #dpDecideBot { display: flex; }
 body.dp-v-stand #dpStandTop { display: block; } body.dp-v-stand #dpStandBot { display: flex; }
-body.dp-maptools #dpToolsPill { display: flex; }
+body.dp-maptools #dpToolsPill { display: flex; right: auto; left: 50% !important; transform: translateX(-50%); width: auto; padding: 4px 6px 4px 12px; gap: 10px; border-radius: 22px; font-size: 14px; font-weight: 700; }
+body.dp-maptools #dpToolsPill .btn { min-height: 32px; padding: 4px 12px; font-size: 14px; }
+/* the banner sits just above the coordinates box; on a phone it also has to clear the full-width tabs */
+body.dp-maptools #dpToolsPill { top: auto; bottom: 34px; }
+body.dp-maptools .toast, body.dp-maptools .dp-offline-ask { bottom: 90px; } /* tips and pop-ups stay above the banner */
+@media (max-width: 640px) { body.dp-maptools #dpToolsPill { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); } body.dp-maptools .toast, body.dp-maptools .dp-offline-ask { bottom: calc(164px + env(safe-area-inset-bottom, 0px)); } }
+body.dp-maptools .dp-cam { right: 84px; top: 12px; }
 .dp-card { background: rgba(18,22,26,.95); border: 2px solid #38434B; border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 1px; cursor: pointer; }
 .dp-card b { font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-size: 18px; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dp-card span { font-size: 14px; color: #F2F2EE; }
@@ -1144,6 +1161,7 @@ body.dp-maptools #dpToolsPill { display: flex; }
 .dp-bot .btn-ghost { flex: 0 0 34%; }
 .dp-startbig, .dp-seen { flex: 1; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 22px !important; }
 body.dp-v-stand .dp-bot .btn-ghost { flex: 0 0 24%; }
+body.dp-v-decide .dp-bot .btn-ghost { flex: 0 0 25%; font-size: 16px; padding-left: 6px; padding-right: 6px; }
 body.dp-v-decide .dp-offline-ask, body.dp-v-decide .toast { bottom: 168px; }
 body.dp-v-stand .dp-offline-ask, body.dp-v-stand .toast { bottom: 250px; }
 /* pop-up list */
@@ -1164,6 +1182,12 @@ body.dp-v-stand .dp-offline-ask, body.dp-v-stand .toast { bottom: 250px; }
 
 .dp-est { flex-wrap: wrap; } .dp-est input[type=time] { margin-top: 8px; width: 100%; } .dp-estbtns { display: flex; flex-direction: column; gap: 8px; }
 
+/* More: every choice sits in the same kind of box */
+#dpMoreTop .dp-row { justify-content: space-between; min-height: 56px; margin: 0; padding: 6px 14px; border: 2px solid #38434B; font: 700 17px system-ui, sans-serif; }
+#dpMoreTop .dp-acc-h { min-height: 52px; }
+body[data-tab="more"] .panel-body > .sec[data-sec="scouting"], body[data-tab="more"] .panel-body > .sec[data-sec="scout"], body[data-tab="more"] .panel-body > .sec[data-sec="research"] { margin: 0 16px 6px; background: #1E252B; border: 2px solid #38434B; border-radius: 10px; overflow: hidden; }
+body[data-tab="more"] .panel-body > .sec[data-sec="scouting"] > .sec-head, body[data-tab="more"] .panel-body > .sec[data-sec="scout"] > .sec-head, body[data-tab="more"] .panel-body > .sec[data-sec="research"] > .sec-head { min-height: 52px; padding: 6px 14px; background: none; color: #F2F2EE; font: 700 17px system-ui, sans-serif; text-transform: none; letter-spacing: normal; }
+body[data-tab="more"] .panel-body > .sec[data-sec="scout"] > .sec-body, body[data-tab="more"] .panel-body > .sec[data-sec="research"] > .sec-body { padding: 2px 12px 12px; }
 .dp-row2 { display: flex; gap: 10px; width: 100%; } .dp-row2 .btn { flex: 1; min-height: 52px; font-size: 16px; }
 body.dp-v-stand #dpStandBot { flex-direction: column; }
 body.dp-v-stand .dp-seen { flex: none; width: 100%; }
@@ -1301,6 +1325,31 @@ body:not(.dp-onmap) .dp-cam { top: 10px; right: 40px; }
   cursor: pointer; user-select: text;
 }
 .dp-coord:hover { color: #fff; }
+.leaflet-bottom.leaflet-right .dp-coord { position: fixed !important; left: 50%; transform: translateX(-50%); bottom: 6px; margin: 0 !important; float: none; z-index: 1000; white-space: nowrap; }
+@media (max-width: 640px) { .leaflet-bottom.leaflet-right .dp-coord { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); } body.dp-v-stand .leaflet-bottom.leaflet-right .dp-coord { display: none; } }
+/* Me button: very bottom, right side */
+body .dp-locate { position: fixed !important; right: 10px; bottom: 8px; z-index: 1000; margin: 0 !important; }
+.dp-top { left: 190px !important; } /* leaves room for Ask Claude beside the menu button */
+@media (max-width: 640px) { #dpStandTop.dp-top { left: 72px !important; right: 84px; } } /* the phone has no Ask Claude, so the Sitting box gets that room */
+/* stand card: top middle, tap a stand to see why it scored what it did */
+.dp-windalert { display: none; position: fixed; top: 64px; left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 24px)); z-index: 1400; background: rgba(40,18,14,.98); border: 2px solid #ff6a4d; border-radius: 12px; padding: 12px 14px; color: #F2F2EE; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 28px rgba(0,0,0,.55); flex-direction: column; gap: 6px; }
+.dp-windalert.on { display: flex; }
+.dp-windalert b { font-size: 17px; color: #ffb4a6; }
+.dp-windalert .btn { align-self: flex-end; min-height: 44px; }
+.dp-stcard { display: none; position: fixed; top: 50%; left: 0; transform: translateY(-50%); width: 300px; max-width: 46vw; z-index: 1250; background: rgba(18,22,26,.97); border: 2px solid #FF7A1A; border-left: 0; border-radius: 0 12px 12px 0; padding: 10px 12px 10px; color: #F2F2EE; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+.dp-stcard.on { display: block; }
+body.dp-nov .dp-stcard { display: none !important; }
+.dp-stcard .h { display: flex; align-items: center; gap: 8px; }
+.dp-stcard .h b { font-size: 17px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-stcard .h .sc { background: #FF7A1A; color: #1b1b1b; font-weight: 800; border-radius: 8px; padding: 1px 8px; }
+.dp-stcard .h button { background: none; border: 0; color: #F2F2EE; font-size: 24px; line-height: 1; width: 36px; height: 36px; cursor: pointer; }
+.dp-stcard .ln { margin-top: 4px; color: #cfd6db; }
+.dp-stcard .ln b { color: #fff; }
+.dp-stcard ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 36vh; overflow: auto; }
+.dp-stcard li { padding: 3px 0 3px 18px; position: relative; border-top: 1px solid #2a343b; }
+.dp-stcard li::before { content: "\2022"; position: absolute; left: 4px; color: #8a96a0; }
+.dp-stcard li.plus::before { content: "+"; color: #5fd08a; font-weight: 800; }
+.dp-stcard li.minus::before { content: "\2212"; color: #ff7a6a; font-weight: 800; }
 
 .dp-ruler.on { background: #ffd24a; }
 .dp-walk.on { background: #ffd24a; }
@@ -2804,12 +2853,6 @@ window.DPResearch = (function () {
       weights: { timeOfDay: 1, tempFront: 1, windSpeed: 0.2, pressure: 0.1, moon: 0.05, rut: 1, terrain: 0.7, huntPressure: 1 },
       windModel: "pennstate",
     },
-    mydata: {
-      label: "My Data",
-      note: "Starts at Balanced. Once you have ~12 logged sits the weights begin re-tuning to what actually produced deer for you.",
-      weights: { timeOfDay: 1, tempFront: 0.9, windSpeed: 0.6, pressure: 0.35, moon: 0.25, rut: 1, terrain: 0.8, huntPressure: 1 },
-      windModel: "pennstate",
-    },
   };
   function presetWeights(key) {
     const p = PRESETS[key] || PRESETS.balanced;
@@ -2892,6 +2935,10 @@ const BASE_LAYERS = {
   Satellite: {
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     opts: { maxZoom: 19, attribution: "Imagery &copy; Esri" },
+  },
+  "USGS Imagery": {
+    url: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    opts: { maxZoom: 19, maxNativeZoom: 16, attribution: "Imagery: USGS National Map" },
   },
   Topo: {
     url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
@@ -3559,6 +3606,7 @@ async function fetchWeather(force) {
     renderWeather();
     renderStands();
     updateHuntMomentHint();
+    dpWindCheck();
   } catch (e) {
     console.warn("weather fetch failed", e);
     wxError = location.protocol === "file:"
@@ -3791,6 +3839,7 @@ function minsFromCrepuscular() {
 /* current preset weights, or custom overrides */
 function scoringWeights() {
   const s = state.settings;
+  if (s.preset === "mydata") s.preset = "balanced"; // retired: your sits now count inside every preset
   if (s.weights) return { weights: s.weights, windModel: s.windModel || "pennstate" };
   return window.DPResearch
     ? DPResearch.presetWeights(s.preset || "balanced")
@@ -3971,6 +4020,83 @@ function buildScoreContext(st) {
   };
 }
 
+/* ---- the hunter's own data: sightings, calm/spooked, bedding and sign nudge the score a little ----
+   Research sets the starting score. Nothing here can swing it far: sightings top out near +10,
+   bedding near +6, sign near +4, and the sightings cap starts small and loosens with more sits. */
+function myRangeYd() { return Math.max(20, Number(state.settings.myRangeYd) || 50); }
+function myDataMods(st, c) {
+  const out = { sight: 0, bed: 0, sign: 0, items: [], nSits: 0, nDeerSits: 0 };
+  if (!c) return out;
+  const wxDeg = c.windFrom;
+  const phase = huntPhase();
+  const rutNow = window.DPResearch ? DPResearch.rutPhase(state.settings.date).key : null;
+  const sits = (state.sits || []).concat(state.activeSit ? [state.activeSit] : []).filter((x) => x.standId === st.id);
+  out.nSits = sits.length;
+  let pos = 0, neg = 0, nDeer = 0, calmAny = 0, spookAny = 0;
+  const fromCount = {};
+  sits.forEach((sit) => {
+    const deer = (sit.obs || []).filter((o) => o.kind === "deer");
+    if (!deer.length) return; // a sit with nothing seen doesn't count
+    nDeer++;
+    const sitPhase = sit.window === "AM" ? "am" : sit.window === "PM" ? "pm" : phase;
+    const phaseM = sitPhase === phase ? 1 : 0.6;
+    const rutM = window.DPResearch && rutNow && DPResearch.rutPhase(sit.date || state.settings.date).key === rutNow ? 1 : 0.75;
+    let sitPos = 0, sitNeg = 0;
+    deer.forEach((o) => {
+      (o.fromDirs || []).forEach((d) => { fromCount[d] = (fromCount[d] || 0) + 1; });
+      const wd = o.windFrom ? dirToDeg(o.windFrom) : null;
+      const windM = wd == null || wxDeg == null ? 0.4 : angDiff(wd, wxDeg) <= 45 ? 1 : 0.25;
+      const bh = o.behavior || "calm";
+      if (bh === "spooked") { if (windM === 1) sitNeg += 1; spookAny++; }
+      else { sitPos += (bh === "alert" ? 0.6 : 1) * windM; calmAny++; }
+    });
+    pos += Math.min(sitPos, 2) * phaseM * rutM; // one sit can't pile up
+    neg += Math.min(sitNeg, 1) * phaseM;
+  });
+  out.nDeerSits = nDeer;
+  out.fromCount = fromCount;
+  const cap = Math.min(10, 2.5 + 0.6 * nDeer);
+  out.sight = Math.round(clamp(1.6 * pos - 3 * neg, -cap, cap) * 10) / 10;
+  if (nDeer) {
+    const bits = [`${nDeer} sit${nDeer === 1 ? "" : "s"} with deer here`];
+    if (spookAny && neg > 0) bits.push("deer spooked on this wind before");
+    else if (calmAny) bits.push("calm deer on winds like today's counts most");
+    out.items.push({ t: `Your sightings: ${bits.join("; ")} (${out.sight > 0 ? "+" : ""}${out.sight})`, cls: out.sight > 0 ? "plus" : out.sight < 0 ? "minus" : "" });
+  }
+  // bedding and sign you marked near the stand (default 50 yd, bow range)
+  const range = myRangeYd();
+  const d = scentDrift(st.lat, st.lng);
+  const fromDeg = d ? d.fromDeg : wxDeg;
+  let bed = 0, bedTxt = "";
+  let signPts = 0; const signBits = {};
+  (pSigns() || []).forEach((sg) => {
+    const yd = map.distance([st.lat, st.lng], [sg.lat, sg.lng]) * 1.09361;
+    if (yd > range) return;
+    if (sg.type === "bedding") {
+      const brg = bearingDeg(st.lat, st.lng, sg.lat, sg.lng);
+      // wind blows from the bedding toward the stand = you're on its downwind edge, where bucks cruise
+      const match = fromDeg == null ? 0.3 : clamp(1 - angDiff(brg, fromDeg) / 90, 0, 1);
+      const pts = 6 * match * (1 - 0.35 * (yd / range));
+      if (pts > bed) { bed = pts; bedTxt = match > 0.5 ? `Bedding ${Math.round(yd)} yd away and you're downwind of it — bucks cruise that edge` : match > 0 ? `Bedding ${Math.round(yd)} yd away, wind is only partly in your favor` : `Bedding ${Math.round(yd)} yd away but you're upwind of it today — no boost`; }
+      else if (!bedTxt) bedTxt = `Bedding ${Math.round(yd)} yd away but you're upwind of it today — no boost`;
+    } else if (sg.type === "rub" || sg.type === "scrape") {
+      const age = sg.date ? daysBetween(sg.date, state.settings.date) : 30;
+      const fresh = age <= 14 ? 1 : age <= 45 ? 0.7 : 0.4;
+      signPts += (sg.type === "scrape" ? 1.6 : 1) * fresh;
+      signBits[sg.type] = (signBits[sg.type] || 0) + 1;
+    }
+  });
+  out.bed = Math.round(bed * 10) / 10;
+  if (bedTxt) out.items.push({ t: `${bedTxt} (${out.bed > 0 ? "+" : ""}${out.bed})`, cls: out.bed > 0 ? "plus" : "" });
+  out.sign = Math.round(Math.min(4, signPts) * 10) / 10;
+  if (out.sign > 0) {
+    const names = Object.entries(signBits).map(([k, n]) => `${n} ${k}${n === 1 ? "" : "s"}`).join(" and ");
+    out.items.push({ t: `Sign you marked within ${range} yd: ${names} (+${out.sign})`, cls: "plus" });
+  }
+  out.total = out.sight + out.bed + out.sign;
+  return out;
+}
+
 function scoreStand(st) {
   const c = conditionsAtHunt();
   if (!c) return { score: null, factors: [{ t: "Waiting on weather data", cls: "" }] };
@@ -4000,8 +4126,11 @@ function scoreStand(st) {
   const dayMod = ev ? ev.dayMod : 0;
   const spotMod = ev ? ev.spotMod : 0;
   const restMod = ev ? ev.restMod : 0;
-  const score = Math.round(clamp(fit.base + dayMod + spotMod + restMod, 0, 100));
-  return { score, factors, cond: c, ev, fit, dayMod, spotMod, restMod, rest: ctx ? ctx.rest : null };
+  let mine = { total: 0, items: [], nSits: 0, nDeerSits: 0 };
+  try { mine = myDataMods(st, c); } catch (e) {}
+  mine.items.slice().reverse().forEach((f) => factors.unshift(f));
+  const score = Math.round(clamp(fit.base + dayMod + spotMod + restMod + mine.total, 0, 100));
+  return { score, factors, cond: c, ev, fit, dayMod, spotMod, restMod, mine, rest: ctx ? ctx.rest : null };
 }
 
 /* one-paragraph "shows its work" recommendation */
@@ -4125,6 +4254,8 @@ const signDef = (t) => SIGN_TYPES.find((s) => s.key === t) || SIGN_TYPES[5];
 function initMap() {
   const { center, zoom } = state.view || { center: DEFAULT_PROPERTY.center, zoom: DEFAULT_PROPERTY.zoom };
   map = L.map("map", { center, zoom, zoomControl: false, fadeAnimation: false });
+  coordCtl = new CoordControl();
+  map.addControl(coordCtl);
   L.control.scale({ imperial: true, metric: false, position: "bottomright" }).addTo(map);
 
   Object.entries(BASE_LAYERS).forEach(([name, def]) => {
@@ -4187,8 +4318,6 @@ function initMap() {
   map.addControl(new RulerControl());
   map.addControl(new WalkControl());
   map.addControl(new TrailVisControl());
-  coordCtl = new CoordControl();
-  map.addControl(coordCtl);
   map.on("mousemove", (e) => coordCtl.set(e.latlng));
   map.on("click", (e) => coordCtl.set(e.latlng));
   map.on("click", () => {
@@ -4897,7 +5026,7 @@ const PhotoPinControl = L.Control.extend({
 /* live cursor lat / long readout */
 let lastCursorLL = null;
 const CoordControl = L.Control.extend({
-  options: { position: "topleft" },
+  options: { position: "bottomright" },
   onAdd() {
     const d = L.DomUtil.create("div", "dp-coord");
     d.textContent = "tap map for coords";
@@ -6042,7 +6171,7 @@ async function downloadOfflineArea(opts) {
       const key = tileKey(name, item.z, item.x, item.y);
       if (!(await getTileBlob(key))) {
         try {
-          const r = await fetch(layer.getTileUrl(item), { mode: "cors" });
+          const r = await fetch(layer.getTileUrl(item), opts.fresh ? { mode: "cors", cache: "reload" } : { mode: "cors" });
           if (r.ok) await putTileBlob(key, await r.blob());
           else failed++;
         } catch (e) { failed++; }
@@ -6056,6 +6185,7 @@ async function downloadOfflineArea(opts) {
   }
   await Promise.all(Array.from({ length: 6 }, worker));
   offlineBusy = false;
+  if (opts.fresh) { try { layerObjs[name].redraw(); } catch (e) {} }
   toast(failed ? `Saved — ${failed} tile${failed === 1 ? "" : "s"} didn't come through` : "Offline maps saved for this area");
   renderOfflinePanel();
   return { done, failed };
@@ -6174,6 +6304,7 @@ function renderOfflinePanel() {
     <div class="btn-row">
       <button class="btn btn-sm" id="btnDownloadOffline"${offlineBusy ? " disabled" : ""}>Download this view for offline</button>
       ${activeBoundaryId ? `<button class="btn btn-sm" id="btnDownloadProperty"${offlineBusy ? " disabled" : ""}>Download whole property</button>` : ""}
+      <button class="btn btn-sm" id="btnRepullMaps"${offlineBusy ? " disabled" : ""}>Re-pull maps</button>
       <button class="btn btn-sm btn-ghost" id="btnClearOffline">Clear offline maps</button>
     </div>
     <div class="hint how">Grabs the <b>${esc(state.settings.layer || "Satellite")}</b> tiles for the area you're looking at, zoomed out to zoomed in. Do this on wifi before you head out — it also happens quietly on its own for any spot you've simply looked at while online.</div>`;
@@ -6192,6 +6323,8 @@ function renderOfflinePanel() {
       if (!plan) { toast("Property is too big to grab at once. Zoom in on where you hunt and use the other button."); return; }
       downloadOfflineArea({ bounds, zooms: plan.zooms });
     };
+  const rp = $("#btnRepullMaps");
+  if (rp) rp.onclick = () => repullMaps();
   const cb = $("#btnClearOffline");
   if (cb)
     cb.onclick = async () => {
@@ -6200,6 +6333,15 @@ function renderOfflinePanel() {
       renderOfflinePanel();
       toast("Offline maps cleared");
     };
+}
+
+/* wipe every saved map picture (saved copies can be gray "Map data not yet available" pictures) and fetch fresh ones for what's on screen */
+async function repullMaps() {
+  if (offlineBusy) return;
+  if (!confirm("Re-pull the maps?\n\nThis deletes the saved map pictures and downloads fresh ones for the area you're looking at. It needs internet and takes a minute.")) return;
+  await clearTiles();
+  try { layerObjs[state.settings.layer || "Satellite"].redraw(); } catch (e) {}
+  await downloadOfflineArea({ confirmed: true, fresh: true });
 }
 
 async function loadTerrainForView(opts) {
@@ -6253,7 +6395,14 @@ async function switchTerrainArea(id) {
 function terrainReadoutPopup(latlng) {
   const s = DPTerrain.sampleAt(latlng.lat, latlng.lng);
   if (!s) {
-    L.popup().setLatLng(latlng).setContent("Outside the loaded terrain area").openOn(map);
+    const box = L.DomUtil.create("div");
+    box.innerHTML = `<div style="font-size:12.5px;margin-bottom:6px">Outside the loaded terrain area</div><button type="button" class="btn btn-sm" id="dpTerrDl">Download terrain for this area</button>`;
+    L.popup().setLatLng(latlng).setContent(box).openOn(map);
+    box.querySelector("#dpTerrDl").onclick = async () => {
+      map.closePopup();
+      await loadTerrainForView();
+      try { refreshTerrainOverlay(); } catch (e) {}
+    };
     return;
   }
   const th = DPTerrain.thermalAt(latlng.lat, latlng.lng, huntPhase());
@@ -6323,6 +6472,29 @@ function createStand(lat, lng, opts) {
   openSection("stands");
 }
 
+/* stand card: shows when you tap a stand, stays until you X it, swaps when you tap another */
+function dpCloseStandCard() { const c = $("#dpStandCard"); if (c) c.classList.remove("on"); }
+function dpPhoneCloseCard() { if (window.matchMedia("(max-width:640px)").matches) dpCloseStandCard(); }
+function dpShowStandCard(st) {
+  let c = $("#dpStandCard");
+  if (!c) { c = document.createElement("div"); c.id = "dpStandCard"; c.className = "dp-stcard"; document.body.appendChild(c); }
+  let r = null, d = null, ap = null;
+  try { r = scoreStand(st); d = scentDrift(st.lat, st.lng); ap = standApproach(st); } catch (e) {}
+  const why = ((r && r.factors) || []).slice(0, 8).map((f) => `<li class="${esc(f.cls || "")}">${esc(f.t)}</li>`).join("");
+  const wind = d ? `<div class="ln"><b>Wind:</b> ${Math.round(d.mph)} mph from the ${esc(degToCompass8(d.fromDeg))}${d.thermalShare > 0.3 ? " (thermals matter here)" : ""}</div>` : "";
+  const walk = ap ? `<div class="ln"><b>Walk in:</b> ${esc(ap.text)}</div>` : "";
+  const m = r && r.mine;
+  let rests = "";
+  if (m) {
+    const fc = Object.entries(m.fromCount || {}).sort((a, b) => b[1] - a[1]);
+    rests = `<div class="ln"><b>Your data:</b> ${m.nDeerSits ? `${m.nDeerSits} sit${m.nDeerSits === 1 ? "" : "s"} with deer` : "no sits with deer yet"} at this stand${m.nSits > m.nDeerSits ? ` (${m.nSits} logged)` : ""}` +
+      (fc.length ? ` · deer came from ${fc.slice(0, 2).map((x) => esc(x[0])).join(" and ")}` : "") + `</div>`;
+  }
+  c.innerHTML = `<div class="h"><b>${esc(st.name || "Stand")}</b>${r && r.score != null ? `<span class="sc">${r.score}</span>` : ""}<button type="button" id="dpStCardX" aria-label="Close">&times;</button></div>${wind}${walk}${rests}` +
+    (why ? `<div class="ln" style="margin-top:6px"><b>Why this score</b></div><ul>${why}</ul>` : `<div class="ln">Waiting on weather to score this stand.</div>`);
+  c.classList.add("on");
+  $("#dpStCardX").onclick = dpCloseStandCard;
+}
 function selectStand(id) {
   if (id !== selectedStandId) editingStandId = null; // collapse editor when switching stands
   selectedStandId = id;
@@ -6335,6 +6507,7 @@ function selectStand(id) {
     map.panTo([st.lat, st.lng]);
     const ap = standApproach(st);
     showScent(st.lat, st.lng, ap ? { approachDeg: ap.deg } : null); // 20-sec scent + walk-in check
+    try { dpShowStandCard(st); } catch (e) {}
   }
   const node = $(`.stand[data-id="${id}"]`);
   if (node) node.scrollIntoView({ block: "nearest" });
@@ -6502,7 +6675,7 @@ const SETUP_STEPS = [
   ["Draw the property line", "Map panel → “Draw property line” and click the corners, or “Property line by coords” to paste them. This line is what groups everything — stands inside it are that property’s stands."],
   ["Drop your stands", "Use the + button on the map, or “+ Add stand” in the panel. For each one set its good winds, or the direction deer approach from, so it can be scored."],
   ["Add the terrain", "Terrain panel → “Add this view as terrain”. This pulls elevation data so the app can reason about slope, thermals and where deer travel."],
-  ["Pick the day", "Hunt panel: choose the date and Morning / Evening. The Stands list ranks your setups for that sit, and “Scout” finds new spots inside your line."],
+  ["Pick the day", "Hunt panel: choose the date and Morning / Evening. The Stands list ranks your setups for that sit, and “Land Scout” finds new spots inside your line."],
   ["Log it after", "Log each sit (what you saw), and mark deer you take from the + button on the map. The model rests spots you’ve hunted and remembers what produced."],
 ];
 
@@ -6529,7 +6702,7 @@ function renderPanel() {
     "setup",
     "How to set up",
     `<div id="setupBox"></div>`,
-    !!s.hideSetup && !freshSetup
+    !freshSetup
   );
   const brief = sectionShell("brief", "Today's read", `<div id="briefBox"></div>`, false);
 
@@ -6566,24 +6739,24 @@ function renderPanel() {
 
   const scouting = sectionShell(
     "scouting",
-    "Scouting",
+    "Land Tools",
     sectionShell(
       "map",
       "Property lines",
       `<div id="mapTools"></div>
        <div class="hint how">Draw a line around each place you hunt — everything inside it is grouped, and the ranking only shows that ground.</div>`,
-      false,
+      true,
       true
     ) +
-      sectionShell("terrain", "Terrain", `<div id="terrainBox"></div>`, false, true) +
+      sectionShell("terrain", "Terrain", `<div id="terrainBox"></div>`, true, true) +
       sectionShell("offline", "Offline maps", `<div id="offlineBox"></div>`, true, true) +
-      sectionShell("scout", "Scout", `<div id="scoutBox"></div>`, false, true) +
-      sectionShell("signs", "Sign", `<div id="signsBox"></div>`, true, true) +
-      sectionShell("research", "Scoring", `<div id="researchBox"></div>`, true, true),
-    !freshSetup
-  );
+      sectionShell("signs", "Sign", `<div id="signsBox"></div>`, true, true),
+    false
+  ) +
+    sectionShell("scout", "Land Scout", `<div id="scoutBox"></div>`, true) +
+    sectionShell("research", "Scoring", `<div id="researchBox"></div>`, true);
 
-  $("#panelBody").innerHTML = setup + brief + hunt + scouting;
+  $("#panelBody").innerHTML = brief + hunt + scouting;
   wirePanel();
   updateHuntMomentHint();
   renderSetupSteps();
@@ -6782,7 +6955,7 @@ function scoutPopup(cand, idx) {
     createStand(cand.lat, cand.lng, {
       goodWinds: workableWinds(cand.corridorDeg),
       deerDirs: axisDirs,
-      notes: rz.length ? "From Scout — " + rz.join(" ") : "",
+      notes: rz.length ? "From Land Scout — " + rz.join(" ") : "",
     });
     toast("Stand added with the scout's winds + deer direction");
     map.closePopup();
@@ -6953,7 +7126,6 @@ function renderSignsPanel() {
 
   const activeSign = placing && placing.kind === "sign";
   box.innerHTML =
-    list +
     (activeSign
       ? placeControlsHTML("sign", placing.type)
       : `<div class="hint" style="margin-top:8px">Add:</div><div class="sign-adder">${adder}</div>`);
@@ -7280,12 +7452,14 @@ function wirePanel() {
   $("#huntDate").onchange = (e) => {
     state.settings.date = e.target.value || todayISO();
     saveState();
+    if (state.settings.date === todayISO()) autoWindow(true); // back on today: follow the clock again
     updateHuntMomentHint();
     renderStands();
   };
   $$("#winSeg button").forEach((b) => {
     b.onclick = () => {
       state.settings.window = b.dataset.w;
+      state.settings.windowManual = true;
       saveState();
       $$("#winSeg button").forEach((x) => x.classList.toggle("on", x === b));
       $("#customWrap").style.display = b.dataset.w === "CUSTOM" ? "" : "none";
@@ -7304,6 +7478,26 @@ function wirePanel() {
       refreshTerrainOverlay();
     };
 
+}
+
+/* Morning / Evening follows the clock on today's date (Morning until 1:30 PM, then Evening, and it stays Evening after dark).
+   Pick a window yourself, or another date, and it stays put until you come back to today's date. */
+function autoWindow(reset) {
+  const s = state && state.settings;
+  if (!s || s.date !== todayISO()) return false;
+  if (reset) s.windowManual = false;
+  if (s.windowManual || s.window === "CUSTOM") return false;
+  const n = new Date();
+  const want = n.getHours() * 60 + n.getMinutes() >= 13 * 60 + 30 ? "PM" : "AM";
+  if (s.window === want) return false;
+  s.window = want;
+  saveState();
+  try {
+    $$("#winSeg button").forEach((x) => x.classList.toggle("on", x.dataset.w === want));
+    const cw = $("#customWrap"); if (cw) cw.style.display = "none";
+    updateHuntMomentHint(); renderStands(); refreshTerrainOverlay();
+  } catch (e) {}
+  return true;
 }
 
 function updateHuntMomentHint() {
@@ -7753,6 +7947,30 @@ function obsKindLabel(o) {
   return o.count ? `${base} ×${o.count}` : base;
 }
 
+/* wind alert: while a sit is running, warn if the wind is not one of the stand's good winds.
+   Once per wind change; "Yes, I know" keeps it quiet until the wind changes again. */
+let dpWindAck = null;
+function dpWindHide() { const c = $("#dpWindAlert"); if (c) c.classList.remove("on"); }
+function dpWindCheck() {
+  try {
+    const a = state.activeSit;
+    if (!a) { dpWindHide(); dpWindAck = null; return; }
+    const st = state.stands.find((x) => x.id === a.standId);
+    const good = st && Array.isArray(st.goodWinds) ? st.goodWinds : [];
+    const w = curWind();
+    if (!st || !good.length || !w) { dpWindHide(); return; }
+    if (good.includes(w.from)) { dpWindHide(); dpWindAck = null; return; }
+    const key = a.id + "|" + w.from;
+    if (dpWindAck === key) return;
+    let c = $("#dpWindAlert");
+    if (!c) { c = document.createElement("div"); c.id = "dpWindAlert"; c.className = "dp-windalert"; document.body.appendChild(c); }
+    c.innerHTML = `<b>Wind not good for ${esc(st.name)}</b><span>Now ${esc(w.from)} ${w.mph} mph. You picked ${esc(good.join(", "))} as good winds here.</span><button type="button" class="btn" id="dpWindOk">Yes, I know</button>`;
+    c.classList.add("on");
+    $("#dpWindOk").onclick = () => { dpWindAck = key; dpWindHide(); };
+  } catch (e) {}
+}
+setInterval(dpWindCheck, 60000);
+
 function startSit(standId, win) {
   if (state.activeSit) { toast("Finish the current sit first"); openSection("sitlog"); return; }
   state.activeSit = {
@@ -7768,6 +7986,7 @@ function startSit(standId, win) {
   renderSitLog();
   renderStands();
   toast(`Sit started — ${sitStandName(standId)}`);
+  dpWindAck = null; dpWindCheck();
   if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) hidePanel();
 }
 function endSit() {
@@ -7777,6 +7996,7 @@ function endSit() {
   a.type = "hunt";
   state.sits.push(a);
   state.activeSit = null;
+  dpWindHide();
   obsForm = false;
   clearInterval(sitElapsedTimer);
   saveState();
@@ -8331,6 +8551,7 @@ function wzS1(root) {
   later.onclick = () => {
     if (wzMode === "first") wzSetFlag({ skipped: true });
     wzClose(true);
+    if (window.matchMedia("(max-width:640px)").matches) dpGo("map"); // on a phone, skipping goes straight to the map
   };
   const msg = (t) => { $("#wzMsg").innerHTML = t; };
   $("#wzForm").onsubmit = (e) => {
@@ -8624,8 +8845,8 @@ function wzDone(root) {
 
 /* ===================== screens: Decide / In the stand / Review / More ===================== */
 const DP_TABS = [
-  ["decide", "Decide", '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'],
-  ["stand", "In the stand", '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'],
+  ["decide", "Close panel", '<path d="M6 6l12 12M18 6L6 18"/>'],
+  ["tools", "Map tools", '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>'],
   ["review", "Review", '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'],
   ["more", "More", '<path d="M4 7h16M4 12h16M4 17h16"/>'],
 ];
@@ -8652,6 +8873,7 @@ function dpGo(v) {
   if (v === "stand" && !state.activeSit) { dpPickStand(); return; }
   dpView = v;
   dpSheetClose();
+  if (DP_PANEL_TAB[v] || v === "tools") dpPhoneCloseCard(); // on a phone the stand card never rides along over another screen
   if (DP_PANEL_TAB[v]) {
     document.body.dataset.tab = DP_PANEL_TAB[v];
     showPanel();
@@ -8674,8 +8896,9 @@ function dpSyncTabs(t) {
   b.classList.toggle("dp-v-decide", dpView === "decide");
   b.classList.toggle("dp-v-stand", dpView === "stand");
   b.classList.toggle("dp-maptools", dpView === "tools");
-  const hi = dpView === "forecast" || dpView === "tools" ? "decide" : dpView === "stands" ? "more" : dpView;
+  const hi = dpView === "forecast" ? "decide" : dpView === "stands" ? "more" : dpView;
   $$(".dp-tabs button").forEach((x) => x.classList.toggle("on", x.dataset.tab === hi));
+  const ct = $('.dp-tabs button[data-tab="decide"]'); if (ct) ct.style.display = onMap ? "none" : ""; // only there while a panel is open
 }
 function dpBuildBar() {
   if ($("#dpTabs")) return;
@@ -8683,7 +8906,7 @@ function dpBuildBar() {
   nav.id = "dpTabs"; nav.className = "dp-tabs"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML = DP_TABS.map((t) => `<button type="button" data-tab="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[2]}</svg><span>${t[1]}</span></button>`).join("");
   document.body.appendChild(nav);
-  $$("button", nav).forEach((b) => (b.onclick = () => dpGo(b.dataset.tab)));
+  $$("button", nav).forEach((b) => (b.onclick = () => { dpPhoneCloseCard(); dpGo(b.dataset.tab === "decide" ? "map" : b.dataset.tab); }));
   // little blocks inside the panel: top of Forecast, top of Review, top of More
   const body = $("#panelBody");
   const top = document.createElement("div"); top.id = "dpTodayTop"; body.insertBefore(top, body.firstChild);
@@ -8700,7 +8923,7 @@ const DP_MAP_LABELS = { "dp-locate": "Me", "dp-add": "Add", "dp-photopin": "Phot
 function dpLabelMapButtons() {
   for (const c in DP_MAP_LABELS) $$("." + c).forEach((b) => b.setAttribute("data-lab", DP_MAP_LABELS[c]));
 }
-/* everything except Me is a map tool: hidden until More > Map tools */
+/* everything except Me is a map tool: hidden until the Map tools tab */
 function dpTagTools() {
   document.querySelectorAll(".leaflet-top.leaflet-right > .leaflet-control").forEach((c) => { if (!c.matches(".dp-locate") && !c.querySelector(".dp-locate")) c.classList.add("dp-tool-item"); });
 }
@@ -8832,12 +9055,9 @@ function dpRenderOverlays() {
   let strip = "";
   if (dpMapSaved === false && boundaryShapes().length) strip = `<div class="dp-strip bad" data-fc="1">⚠ Map not saved on this phone. Tap to save it.</div>`;
   else if (miss.length && !dpDismissed()) strip = `<div class="dp-strip" data-fc="1">Finish setup: ${esc(miss[0].k)}</div>`;
-  dT.innerHTML = `<div class="dp-card" id="dpHdr" role="button"><b>${esc(dpPropName())}</b><span>${esc(dpDateWords())} · ${esc(dpWxWords())}</span><small>${esc(dpRutWords())}</small></div>${strip}`;
-  dB.innerHTML = `<button type="button" class="btn btn-ghost" id="dpFcBtn">Forecast</button><button type="button" class="btn dp-startbig" id="dpStartBtn">Start sit</button>`;
-  $("#dpHdr").onclick = () => dpGo("forecast");
+  dT.innerHTML = strip;
+  dB.innerHTML = "";
   $$("#dpDecideTop [data-fc]").forEach((x) => (x.onclick = () => dpGo("forecast")));
-  $("#dpFcBtn").onclick = () => dpGo("forecast");
-  $("#dpStartBtn").onclick = dpStartSit;
   // In the stand
   const a = state.activeSit;
   if (a) {
@@ -8869,31 +9089,28 @@ function dpTomorrowISO() {
 }
 function dpRenderReviewTop() {
   const el = $("#dpReviewTop"); if (!el) return;
-  el.innerHTML = dpEstimateCard() + dpSightingsHTML() + `<button type="button" class="btn" id="dpRvDone">Done, back to Decide</button><button type="button" class="btn btn-ghost" id="dpRvTom">Look at tomorrow</button>`;
+  el.innerHTML = dpEstimateCard() + dpSightingsHTML();
   dpWireEstimate(); dpWireSightings();
-  $("#dpRvDone").onclick = () => dpGo("decide");
-  $("#dpRvTom").onclick = () => {
-    state.settings.date = dpTomorrowISO(); state.settings.window = "AM"; saveState();
-    const hd = $("#huntDate"); if (hd) hd.value = state.settings.date;
-    try { updateHuntMomentHint(); renderStands(); renderStandMarkers(); } catch (e) {}
-    dpGo("forecast");
-  };
 }
 /* ---- More: help switch + shortcuts ---- */
+let dpAccOpen = {};
 function dpRenderMoreTop() {
   const el = $("#dpMoreTop"); if (!el) return;
   const on = !document.body.classList.contains("help-off");
-  el.innerHTML = `<div class="dp-switchrow"><b>Show help text</b><button type="button" class="dp-sw ${on ? "on" : ""}" id="dpHelpSw" role="switch" aria-checked="${on}" aria-label="Show help text"></button></div>
-    <div class="dp-backup"><b>Your data</b><span>Export saves a copy of your stands, lines and sits. Import puts a saved copy back.</span><div class="dp-brow"><button type="button" class="btn btn-sm" id="dpBkExport">Export</button><button type="button" class="btn btn-sm" id="dpBkImport">Import</button><button type="button" class="btn btn-sm btn-ghost" id="dpBkShare">AirDrop</button></div></div>
-    <button type="button" class="btn" id="dpMoreTools">Map tools</button>
-    <button type="button" class="btn btn-ghost" id="dpMoreStands">My stands</button>
-    <button type="button" class="btn btn-ghost" id="dpMoreNew">+ Add another property</button>
-    <button type="button" class="btn btn-ghost" id="dpMoreSetup">Run the setup steps again</button>`;
+  const acc = (id, title, body) => `<section class="dp-acc${dpAccOpen[id] ? "" : " collapsed"}" id="${id}"><button type="button" class="dp-acc-h">${title}<span class="chev">&#9662;</span></button><div class="dp-acc-b">${body}</div></section>`;
+  el.innerHTML = `<div class="dp-switchrow dp-slim"><b>Show help text</b><button type="button" class="dp-sw ${on ? "on" : ""}" id="dpHelpSw" role="switch" aria-checked="${on}" aria-label="Show help text"></button></div>` +
+    acc("dpAccData", "Your data", `<span class="dp-hint">Export saves a copy of your stands, lines and sits. Import puts a saved copy back.</span><div class="dp-brow"><button type="button" class="btn btn-sm" id="dpBkExport">Export</button><button type="button" class="btn btn-sm" id="dpBkImport">Import</button><button type="button" class="btn btn-sm btn-ghost" id="dpBkShare">AirDrop</button></div>`) +
+    `<button type="button" class="dp-row" id="dpMoreStands">My stands<span>&rsaquo;</span></button>` +
+    acc("dpAccProp", "Properties and setup", `<button type="button" class="btn btn-ghost" id="dpMoreNew">+ Add another property</button><button type="button" class="btn btn-ghost" id="dpMoreSetup">Run the setup steps again</button>`);
+  $$("#dpMoreTop .dp-acc-h").forEach((h) => (h.onclick = () => {
+    const sec = h.parentNode;
+    sec.classList.toggle("collapsed");
+    dpAccOpen[sec.id] = !sec.classList.contains("collapsed");
+  }));
   $("#dpHelpSw").onclick = () => { dpSetHelp(document.body.classList.contains("help-off")); dpRenderMoreTop(); };
   $("#dpBkExport").onclick = () => $("#btnExport").click();
   $("#dpBkImport").onclick = () => $("#btnImport").click();
   $("#dpBkShare").onclick = () => $("#btnShare").click();
-  $("#dpMoreTools").onclick = () => dpGo("tools");
   $("#dpMoreStands").onclick = () => dpGo("stands");
   $("#dpMoreNew").onclick = () => wzStart("new");
   $("#dpMoreSetup").onclick = () => wzStart("new");
@@ -8910,7 +9127,7 @@ const dpOrigStartSit = startSit;
 startSit = function (standId, win) {
   if (state.activeSit) dpCloseSit(Date.now(), true, "new sit");
   dpOrigStartSit(standId, win);
-  if (state.activeSit) dpGo("stand");
+  if (state.activeSit) { dpPhoneCloseCard(); dpGo("stand"); }
 };
 const dpOrigEndSit = endSit;
 endSit = function () {
@@ -9124,6 +9341,70 @@ addObs = function (data) {
   if (a && a.obs.length > n) { dpStamp(a.obs[a.obs.length - 1]); saveState(); }
 };
 /* milkweed wind check: what the wind really does at the stand, saved with the sit */
+/* ---- Scout view: shade the map by the science, read the topo ---- */
+function dpScoutSheet() {
+  const s = state.settings;
+  const has = !!(window.DPTerrain && DPTerrain.current);
+  const sum = has ? DPTerrain.summary() : null;
+  const mode = s.terrainMode || "movement";
+  const opa = s.terrainOpacity != null ? s.terrainOpacity : 65;
+  const sw = (rgb, label) => `<span style="display:inline-flex;align-items:center;gap:4px;margin:2px 8px 2px 0"><span style="width:12px;height:12px;border-radius:3px;background:rgb(${rgb.join(",")})"></span>${label}</span>`;
+  let legend = "";
+  if (has) {
+    if (mode === "landform") legend = DPTerrain.LF_NAME.map((n, i) => sw(DPTerrain.LF_COLOR[i], n)).join("");
+    else if (mode === "movement") legend = sw([60, 160, 90], "lower") + sw([230, 150, 50], "moderate") + sw([215, 65, 55], "higher travel odds");
+    else if (mode === "slope") legend = sw([60, 160, 90], "flat") + sw([230, 150, 50], "~18°") + sw([215, 65, 55], "35°+");
+    else legend = "Colour shows which way the ground faces (where thermals drain and the sun hits).";
+  }
+  const modeOpts = Object.entries(TERRAIN_MODES).map(([k, v]) => `<option value="${k}" ${mode === k ? "selected" : ""}>${v}</option>`).join("");
+  dpSheetOpen(`<div class="dp-sh-h"><b>Scout view</b><button type="button" class="dp-x" id="dpShX" aria-label="Close">&times;</button></div>` +
+    `<label class="fld">Map picture</label><select id="scLayer">${Object.keys(BASE_LAYERS).map((n) => `<option value="${esc(n)}" ${(s.layer || "Satellite") === n ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>` +
+    (has
+      ? `<div class="hint">Showing <b>${esc(sum.name)}</b> · about ${sum.areaKm2} km²</div>
+        <label class="fld"><input type="checkbox" id="scShow" ${s.terrainShow ? "checked" : ""}/> Shade the map</label>
+        <label class="fld">Shade by</label><select id="scMode">${modeOpts}</select>
+        <label class="fld">Shading strength <span id="scOpVal">${opa}%</span></label>
+        <input type="range" id="scOp" min="10" max="100" step="5" value="${opa}" style="width:100%" />
+        <label class="fld">Hunt time</label>
+        <div class="seg" id="scWin"><button type="button" data-w="AM" class="${s.window === "AM" ? "on" : ""}">Morning</button><button type="button" data-w="PM" class="${s.window === "PM" ? "on" : ""}">Evening</button></div>
+        <div class="hint" style="margin-top:6px">${legend}</div>
+        <div class="hint how">Tap anywhere on the map to read the elevation, slope and which way the ground faces. The shading uses the terrain and the time of day. Stand scoring (Balanced / Science) is under More, then Scoring.</div>`
+      : `<div class="hint">No terrain loaded yet. Move the map over the ground you hunt, then tap the button. It needs internet and takes a minute.</div>
+        <div class="btn-row"><button type="button" class="btn" id="scLoad" ${terrainBusy ? "disabled" : ""}>Load terrain for this view</button></div>`) +
+    `<div class="btn-row" style="margin-top:8px"><button type="button" class="btn btn-ghost" id="scRepull">Map gray? Re-pull maps</button></div>`);
+  $("#dpShX").onclick = dpSheetClose;
+  const lyS = $("#scLayer");
+  if (lyS) lyS.onchange = () => {
+    const nm = lyS.value;
+    Object.values(layerObjs).forEach((l) => { if (map.hasLayer(l)) map.removeLayer(l); });
+    layerObjs[nm].addTo(map); // fires baselayerchange -> saved
+    state.settings.layer = nm; saveState();
+  };
+  const rpb = $("#scRepull");
+  if (rpb) rpb.onclick = () => { dpSheetClose(); repullMaps(); };
+  const ld = $("#scLoad");
+  if (ld) ld.onclick = async () => { ld.disabled = true; ld.textContent = "Loading terrain..."; await loadTerrainForView(); dpScoutSheet(); };
+  const sh = $("#scShow");
+  if (sh) sh.onchange = (e) => { state.settings.terrainShow = e.target.checked; saveState(); refreshTerrainOverlay(); };
+  const md = $("#scMode");
+  if (md) md.onchange = (e) => { state.settings.terrainMode = e.target.value; saveState(); refreshTerrainOverlay(); dpScoutSheet(); };
+  const op = $("#scOp");
+  if (op) op.oninput = (e) => {
+    state.settings.terrainOpacity = +e.target.value;
+    $("#scOpVal").textContent = e.target.value + "%";
+    if (terrainOverlay) terrainOverlay.setOpacity(+e.target.value / 100);
+    saveState();
+  };
+  $$("#scWin button").forEach((b) => (b.onclick = () => {
+    state.settings.window = b.dataset.w;
+    state.settings.windowManual = true;
+    saveState();
+    try { updateHuntMomentHint(); } catch (e) {}
+    renderStands();
+    refreshTerrainOverlay();
+    dpScoutSheet();
+  }));
+}
 function dpMilkSheet() {
   const a = state.activeSit; if (!a) return;
   const w = curWind();
@@ -9243,34 +9524,19 @@ function dpBedCredit(st) {
   const pts = Math.min(10, best + (nBeds - 1) * 2);
   return { pts, yd: Math.round(nearest * 1.09361), n: nBeds, wind: w.from };
 }
+/* the old log-blend and bedding credit were replaced by myDataMods (sightings, calm/spooked, bedding, sign — small capped nudges) */
 const dpOrigScore = scoreStand;
 scoreStand = function (st) {
   const r = dpOrigScore(st);
   if (!r || r.score == null) return r;
-  const base = r.score, extra = [];
-  const L = dpLogEdge(st), B = dpBedCredit(st);
-  let sc = base;
-  if (L.n && L.logScore != null) {
-    sc = base * (1 - L.w) + L.logScore * L.w;
-    const d = Math.round(sc - base);
-    extra.push({ t: `Your log: ${L.n} sit${L.n === 1 ? "" : "s"}, ${L.sightings} sighting${L.sightings === 1 ? "" : "s"} here (${L.rate.toFixed(1)} per sit vs ${L.avg.toFixed(1)} across your stands). It holds ${Math.round(L.w * 100)}% of this rating${d ? ` and moves it ${d > 0 ? "+" : ""}${d}` : ""}.`, cls: d > 0 ? "plus" : d < 0 ? "minus" : "" });
-    if (L.windNudge) { sc += L.windNudge; extra.push({ t: `Your log: ${L.windTxt} (${L.windNudge > 0 ? "+" : ""}${L.windNudge})`, cls: L.windNudge > 0 ? "plus" : "minus" }); }
-  } else if (L.n) {
-    extra.push({ t: `Your log: ${L.n} sit${L.n === 1 ? "" : "s"} here. Not enough across your stands yet to compare, so this is research only.`, cls: "" });
-  } else {
-    extra.push({ t: "No sits logged here yet. This rating is research only.", cls: "" });
-  }
-  if (B) { sc += B.pts; extra.push({ t: `Downwind of marked bedding (${B.n}, nearest ${B.yd} yd) with a ${B.wind} wind: bucks scent-check from here (+${B.pts})`, cls: "plus" }); }
-  r.research = base; r.logN = L.n; r.logSightings = L.sightings; r.logWeight = L.w; r.bed = B;
-  r.score = Math.round(Math.max(0, Math.min(100, sc)));
-  r.factors = extra.concat(r.factors || []);
+  r.research = Math.round(r.score - ((r.mine && r.mine.total) || 0));
+  r.logN = r.mine ? r.mine.nDeerSits : 0;
   return r;
 };
 /* a tap on a stand explains its score */
 const dpOrigSelectStand = selectStand;
 selectStand = function (id) {
-  dpOrigSelectStand(id);
-  if (/^(decide|stand)$/.test(dpView)) { const st = state.stands.find((s) => s.id === id); if (st) dpShowReason(st); }
+  dpOrigSelectStand(id); // the stand card (left, middle) explains the score; the old bottom sheet is retired
 };
 let dpSaveTimer = null;
 function dpAfterSave() {
@@ -9313,7 +9579,7 @@ function init() {
 
   initAddressSearch();
 
-  $("#panelToggle").onclick = showPanel;
+  $("#panelToggle").onclick = () => { try { dpGo("forecast"); } catch (e) { showPanel(); } };
   // add a hide control inside panel head
   const hideBtn = document.createElement("button");
   hideBtn.className = "btn btn-ghost btn-sm";
@@ -9371,10 +9637,15 @@ function init() {
 
   // if the app's just been sitting open (backgrounded overnight, say) and a new
   // day's arrived since, jump the Hunt date forward instead of leaving it stale
+  setInterval(() => { try { autoWindow(); } catch (e) {} }, 60000);
+  try { autoWindow(); } catch (e) {}
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible") return;
+    try { autoWindow(); } catch (e) {}
     if (state.settings.date && state.settings.date < todayISO()) {
       state.settings.date = todayISO();
+      state.settings.windowManual = false;
+      autoWindow(true);
       saveState();
       const di = $("#huntDate");
       if (di) di.value = state.settings.date;
