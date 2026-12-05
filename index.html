@@ -2944,9 +2944,18 @@ const BASE_LAYERS = {
     url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
     opts: { maxZoom: 17, subdomains: "abc", attribution: "&copy; OpenTopoMap (CC-BY-SA)" },
   },
-  Streets: {
-    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    opts: { maxZoom: 19, subdomains: "abc", attribution: "&copy; OpenStreetMap" },
+  Lidar: {
+    /* USGS 3DEP bare-ground elevation, drawn as shaded relief. 1 m lidar where flown, coarser elsewhere. */
+    url: "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+    opts: { maxZoom: 19, maxNativeZoom: 17, attribution: "Elevation: USGS 3DEP" },
+    tileUrl: (c) => {
+      const R = 20037508.342789244, span = (2 * R) / Math.pow(2, c.z);
+      const x0 = -R + c.x * span, y1 = R - c.y * span;
+      return "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=" +
+        [x0, y1 - span, x0 + span, y1].join(",") +
+        "&bboxSR=3857&imageSR=3857&size=256,256&format=jpgpng&f=image&renderingRule=" +
+        encodeURIComponent(JSON.stringify({ rasterFunction: "Hillshade Multidirectional" }));
+    },
   },
 };
 
@@ -3869,9 +3878,68 @@ function humanAgo(d) {
   return d <= 0 ? "earlier today" : d === 1 ? "yesterday" : `${d} days ago`;
 }
 
+/* pins marked "same spot" keep both pins but read one shared log; each entry belongs to one pin, so it counts once */
+function spotMates(st) {
+  return st && st.spot ? state.stands.filter((x) => x.id !== st.id && x.spot === st.spot) : [];
+}
+function spotIds(st) {
+  return [st.id].concat(spotMates(st).map((x) => x.id));
+}
+function linkSpot(a, b) {
+  const g = a.spot || b.spot || uid();
+  const old = [a.spot, b.spot].filter(Boolean);
+  state.stands.forEach((x) => { if (x === a || x === b || old.includes(x.spot)) x.spot = g; });
+}
+function unlinkSpot(st) {
+  const left = spotMates(st);
+  delete st.spot;
+  if (left.length === 1) delete left[0].spot;
+}
+/* sit log entries that count as deer; "Other" is kept for turkeys, coyotes and the like */
+function isDeerObs(o) {
+  return ["deer", "doe", "buck", "group"].includes(o.kind);
+}
+/* deer remembered from before the app: small points, only when today's scent stays off that direction.
+   Not a sit, so no resting or pressure. Points are judgment calls. */
+const PAST_EACH = 0.5, PAST_MAX = 1.5, PAST_OFF = 75;
+function pastAt(st) {
+  const ids = spotIds(st);
+  return state.stands.filter((x) => ids.includes(x.id)).flatMap((x) => x.past || []);
+}
+function pastMods(st, c) {
+  const rows = pastAt(st);
+  if (!rows.length) return { pts: 0, item: null };
+  let scentFrom = c.windFrom;
+  if (window.DPTerrain && DPTerrain.current) {
+    const eff = DPTerrain.effectiveWind(st.lat, st.lng, c.windFrom, c.windMph, huntPhase());
+    if (eff) scentFrom = eff.fromDeg;
+  }
+  const count = {};
+  rows.forEach((p) => (count[p.from] = (count[p.from] || 0) + 1));
+  const good = Object.keys(count).filter((d) => scentFrom != null && angDiff(scentFrom, dirToDeg(d)) <= PAST_OFF).sort((a, b) => count[b] - count[a]);
+  if (!good.length) return { pts: 0, item: { t: `Past sightings from the ${Object.keys(count).join(", ")}: today's scent doesn't favor it (no points)`, cls: "" } };
+  const pts = Math.min(PAST_MAX, PAST_EACH * count[good[0]]);
+  return { pts, item: { t: `Past sightings: ${count[good[0]]} from the ${good[0]}, wind favors it (+${pts})`, cls: "plus" } };
+}
+function loggedLine(st) {
+  const ids = spotIds(st);
+  const rows = (state.sits || []).concat(state.activeSit ? [state.activeSit] : []).filter((x) => ids.includes(x.standId));
+  const hunts = rows.filter((x) => x.type !== "pressure");
+  const press = rows.length - hunts.length;
+  const deer = hunts.filter((x) => (x.obs || []).some(isDeerObs)).length;
+  const bits = [];
+  if (hunts.length) bits.push(`${hunts.length} sit${hunts.length === 1 ? "" : "s"} logged, ${deer ? "deer seen on " + deer : "no deer recorded"}`);
+  if (press) bits.push(`${press} pressure ${press === 1 ? "entry" : "entries"}`);
+  const old = pastAt(st).length;
+  if (old) bits.push(`${old} past sighting${old === 1 ? "" : "s"} from memory`);
+  const mates = spotMates(st);
+  return (bits.join(" · ") || "nothing logged at this " + (mates.length ? "spot" : "stand")) +
+    (mates.length ? ` · shared with ${mates.map((x) => x.name || "Stand").join(", ")}` : "");
+}
 function computeRest(st, dateISO, huntWin) {
-  const rows = (state.sits || []).filter((s) => s.standId === st.id);
-  if (state.activeSit && state.activeSit.standId === st.id) rows.push(state.activeSit);
+  const ids = spotIds(st);
+  const rows = (state.sits || []).filter((s) => ids.includes(s.standId));
+  if (state.activeSit && ids.includes(state.activeSit.standId)) rows.push(state.activeSit);
   const items = [];
   for (const s of rows) {
     let d0 = daysBetween(s.date, dateISO);
@@ -4030,12 +4098,13 @@ function myDataMods(st, c) {
   const wxDeg = c.windFrom;
   const phase = huntPhase();
   const rutNow = window.DPResearch ? DPResearch.rutPhase(state.settings.date).key : null;
-  const sits = (state.sits || []).concat(state.activeSit ? [state.activeSit] : []).filter((x) => x.standId === st.id);
+  const ids = spotIds(st);
+  const sits = (state.sits || []).concat(state.activeSit ? [state.activeSit] : []).filter((x) => ids.includes(x.standId));
   out.nSits = sits.length;
   let pos = 0, neg = 0, nDeer = 0, calmAny = 0, spookAny = 0;
   const fromCount = {};
   sits.forEach((sit) => {
-    const deer = (sit.obs || []).filter((o) => o.kind === "deer");
+    const deer = (sit.obs || []).filter(isDeerObs);
     if (!deer.length) return; // a sit with nothing seen doesn't count
     nDeer++;
     const sitPhase = sit.window === "AM" ? "am" : sit.window === "PM" ? "pm" : phase;
@@ -4093,7 +4162,76 @@ function myDataMods(st, c) {
     const names = Object.entries(signBits).map(([k, n]) => `${n} ${k}${n === 1 ? "" : "s"}`).join(" and ");
     out.items.push({ t: `Sign you marked within ${range} yd: ${names} (+${out.sign})`, cls: "plus" });
   }
-  out.total = out.sight + out.bed + out.sign;
+  const past = pastMods(st, c);
+  out.past = past.pts;
+  if (past.item) out.items.push(past.item);
+  out.total = out.sight + out.bed + out.sign + out.past;
+  return out;
+}
+
+/* ---- late season (Dec 1 - Jan 5). Points are judgment calls, kept here so they are easy to dial in.
+   Nothing marked = nothing lost. ---- */
+const LATE = {
+  foodNear: 6, foodFar: 3, foodAm: 2, nearYd: 50, farYd: 100,
+  rut2: 2, rut2Yd: 100,
+  south: 3, southYd: 100, coldF: 32,
+  southMinSlope: 5, southFrom: 135, southTo: 225, southMinSamples: 12,
+};
+function foodEdgeYd(st, sg) {
+  const ns = Math.abs(st.lat - sg.lat) * 111320 * 1.09361;
+  const ew = Math.abs(st.lng - sg.lng) * 111320 * 1.09361 * Math.cos((sg.lat * Math.PI) / 180);
+  return Math.hypot(Math.max(0, ns - FOOD_HALF_YD), Math.max(0, ew - FOOD_HALF_YD));
+}
+/* is there a real patch of south-facing slope within range? sampled every 10 yd */
+function southSlopeNear(st) {
+  if (!window.DPTerrain || !DPTerrain.current) return false;
+  const k = 0.9144 / 111320, cos = Math.cos((st.lat * Math.PI) / 180);
+  let n = 0;
+  for (let y = -LATE.southYd; y <= LATE.southYd; y += 10)
+    for (let x = -LATE.southYd; x <= LATE.southYd; x += 10) {
+      if (Math.hypot(x, y) > LATE.southYd) continue;
+      const s = DPTerrain.sampleAt(st.lat + y * k, st.lng + (x * k) / cos);
+      if (s && s.slopeDeg >= LATE.southMinSlope && s.aspectDeg >= LATE.southFrom && s.aspectDeg <= LATE.southTo) n++;
+    }
+  return n >= LATE.southMinSamples;
+}
+function lateSeasonMods(st, c) {
+  const out = { food: 0, rut2: 0, south: 0, items: [] };
+  const date = state.settings.date || "";
+  const md = Number(date.slice(5, 7)) * 100 + Number(date.slice(8, 10));
+  if (!c) return out;
+  if (!(md >= 1201 || (md >= 101 && md <= 105))) {
+    if ((pSigns() || []).some((sg) => sg.type === "food")) out.items.push({ t: "Food points count Dec 1 to Jan 5 only", cls: "" });
+    return out;
+  }
+  const pm = huntPhase() === "pm";
+  const signs = pSigns() || [];
+  let foodYd = Infinity, food = null;
+  signs.forEach((sg) => {
+    if (sg.type !== "food" || sg.gone) return;
+    const d = foodEdgeYd(st, sg);
+    if (d < foodYd) { foodYd = d; food = sg; }
+  });
+  if (food && foodYd <= LATE.farYd) {
+    out.food = !pm ? LATE.foodAm : foodYd <= LATE.nearYd ? LATE.foodNear : LATE.foodFar;
+    const where = `${(food.food || "food").toLowerCase()} ${foodYd < 1 ? "at the stand" : Math.round(foodYd) + " yd away"}`;
+    out.items.push({ t: `${pm ? "Evening" : "Morning"}: food nearby, ${where} (+${out.food})`, cls: "plus" });
+  } else if (food) {
+    out.items.push({ t: `Nearest food ${Math.round(foodYd)} yd: too far, no points (counts within ${LATE.farYd} yd)`, cls: "" });
+  } else if (signs.some((sg) => sg.type === "food")) {
+    out.items.push({ t: "Food marks are checked as gone: no points", cls: "" });
+  }
+  if (pm && md >= 1204 && md <= 1213) {
+    const nearBed = signs.some((sg) => sg.type === "bedding" && map.distance([st.lat, st.lng], [sg.lat, sg.lng]) * 1.09361 <= LATE.rut2Yd);
+    if (nearBed || foodYd <= LATE.rut2Yd) {
+      out.rut2 = LATE.rut2;
+      out.items.push({ t: `Second rut possible: near where does and fawns may be. Usually weak (+${out.rut2})`, cls: "plus" });
+    }
+  }
+  if (c.tempF != null && c.tempF <= LATE.coldF && southSlopeNear(st)) {
+    out.south = LATE.south;
+    out.items.push({ t: `Cold day and a south-facing slope within ${LATE.southYd} yd (+${out.south})`, cls: "plus" });
+  }
   return out;
 }
 
@@ -4129,7 +4267,11 @@ function scoreStand(st) {
   let mine = { total: 0, items: [], nSits: 0, nDeerSits: 0 };
   try { mine = myDataMods(st, c); } catch (e) {}
   mine.items.slice().reverse().forEach((f) => factors.unshift(f));
-  const score = Math.round(clamp(fit.base + dayMod + spotMod + restMod + mine.total, 0, 100));
+  let late = { food: 0, rut2: 0, south: 0, items: [] };
+  try { late = lateSeasonMods(st, c); } catch (e) {}
+  late.items.slice().reverse().forEach((f) => factors.unshift(f));
+  mine.total = (mine.total || 0) + late.food + late.rut2; // these come from marks the hunter added
+  const score = Math.round(clamp(fit.base + dayMod + spotMod + restMod + mine.total + late.south, 0, 100));
   return { score, factors, cond: c, ev, fit, dayMod, spotMod, restMod, mine, rest: ctx ? ctx.rest : null };
 }
 
@@ -4248,7 +4390,9 @@ const SIGN_TYPES = [
   { key: "trail", label: "Trail / track", letter: "T", color: "#9a8" },
   { key: "camera", label: "Camera", letter: "C", color: "#4a9eff" },
   { key: "other", label: "Other", letter: "•", color: "#c9d2da" },
+  { key: "food", label: "Food", letter: "F", color: "#d9b23c" },
 ];
+const FOOD_KINDS = ["Corn", "Soybeans", "Acorns", "Food plot", "Other"];
 const signDef = (t) => SIGN_TYPES.find((s) => s.key === t) || SIGN_TYPES[5];
 
 function initMap() {
@@ -4261,6 +4405,7 @@ function initMap() {
   Object.entries(BASE_LAYERS).forEach(([name, def]) => {
     const ly = new OfflineTileLayer(def.url, def.opts);
     ly._dpName = name;
+    if (def.tileUrl) ly.getTileUrl = function (c) { return def.tileUrl({ x: c.x, y: c.y, z: c.z != null ? c.z : this._getZoomForUrl() }); };
     ly.on("tileunload", (e) => {
       if (e.tile && e.tile.src && e.tile.src.indexOf("blob:") === 0) {
         try { URL.revokeObjectURL(e.tile.src); } catch (err) {}
@@ -4268,7 +4413,8 @@ function initMap() {
     });
     layerObjs[name] = ly;
   });
-  (layerObjs[state.settings.layer] || layerObjs.Satellite).addTo(map);
+  if (!layerObjs[state.settings.layer]) state.settings.layer = "Satellite"; // e.g. the retired Streets layer
+  layerObjs[state.settings.layer].addTo(map);
   L.control.layers(layerObjs, {}, { position: "topright" }).addTo(map);
 
   map.on("baselayerchange", (e) => {
@@ -4981,6 +5127,7 @@ const AddControl = L.Control.extend({
         `<button type="button" data-add="stand">${tree}<span>Stand</span></button>` +
         `<button type="button" data-add="harvest">${deerHeadSVG(true, 15)}<span>Harvest</span></button>` +
         `<button type="button" data-add="sign">${dot}<span>Sign</span></button>` +
+        `<button type="button" data-add="food">${dot.replace("#c8863f", "#d9b23c")}<span>Food</span></button>` +
       `</div>`;
     L.DomEvent.disableClickPropagation(wrap);
     L.DomEvent.disableScrollPropagation(wrap);
@@ -4997,6 +5144,7 @@ const AddControl = L.Control.extend({
         const k = b.dataset.add;
         if (k === "stand") { openSection("stands"); beginPlace("stand"); }
         else if (k === "harvest") { openSection("harvest"); beginPlace("harvest"); }
+        else if (k === "food") { openSection("signs"); beginPlace("sign", "food"); }
         else { openSection("signs"); beginPlace("sign", "rub"); }
       };
     });
@@ -6487,11 +6635,12 @@ function dpShowStandCard(st) {
   let rests = "";
   if (m) {
     const fc = Object.entries(m.fromCount || {}).sort((a, b) => b[1] - a[1]);
-    rests = `<div class="ln"><b>Your data:</b> ${m.nDeerSits ? `${m.nDeerSits} sit${m.nDeerSits === 1 ? "" : "s"} with deer` : "no sits with deer yet"} at this stand${m.nSits > m.nDeerSits ? ` (${m.nSits} logged)` : ""}` +
+    rests = `<div class="ln"><b>Your data:</b> ${esc(loggedLine(st))}` +
       (fc.length ? ` · deer came from ${fc.slice(0, 2).map((x) => esc(x[0])).join(" and ")}` : "") + `</div>`;
   }
   c.innerHTML = `<div class="h"><b>${esc(st.name || "Stand")}</b>${r && r.score != null ? `<span class="sc">${r.score}</span>` : ""}<button type="button" id="dpStCardX" aria-label="Close">&times;</button></div>${wind}${walk}${rests}` +
     (why ? `<div class="ln" style="margin-top:6px"><b>Why this score</b></div><ul>${why}</ul>` : `<div class="ln">Waiting on weather to score this stand.</div>`);
+  c.dataset.id = st.id;
   c.classList.add("on");
   $("#dpStCardX").onclick = dpCloseStandCard;
 }
@@ -6523,21 +6672,63 @@ function signIcon(sign) {
     iconAnchor: [10, 10],
   });
 }
+/* a food mark stands for a 50 x 50 yard patch */
+const FOOD_HALF_YD = 25;
+let foodBoxes = [];
+/* the box shows for 20 seconds after a drop or a tap on the F, then fades; scoring uses the mark, not the box */
+const FOOD_SHOW_MS = 20000;
+const foodShowUntil = {};
+let foodTimers = [];
+function showFoodBox(sign) {
+  foodShowUntil[sign.id] = Date.now() + FOOD_SHOW_MS;
+}
+function drawFoodBox(sign) {
+  const left = (foodShowUntil[sign.id] || 0) - Date.now();
+  if (left <= 0) return;
+  const dLat = (FOOD_HALF_YD * 0.9144) / 111320;
+  const dLng = dLat / Math.cos((sign.lat * Math.PI) / 180);
+  const box = L.rectangle([[sign.lat - dLat, sign.lng - dLng], [sign.lat + dLat, sign.lng + dLng]], {
+    interactive: false, weight: 2, color: sign.gone ? "#999" : "#d9b23c", dashArray: sign.gone ? "4 4" : null, fillOpacity: sign.gone ? 0.05 : 0.2,
+  }).addTo(map);
+  foodBoxes.push(box);
+  foodTimers.push(setTimeout(() => {
+    const el = box.getElement && box.getElement();
+    if (el) { el.style.transition = "opacity 1s"; el.style.opacity = "0"; }
+    foodTimers.push(setTimeout(() => map.removeLayer(box), 1000));
+  }, Math.max(0, left - 1000)));
+}
 function renderSignMarkers() {
   Object.values(signMarkers).forEach((m) => map.removeLayer(m));
   signMarkers = {};
+  foodTimers.forEach(clearTimeout);
+  foodTimers = [];
+  foodBoxes.forEach((b) => map.removeLayer(b));
+  foodBoxes = [];
   pSigns().forEach((sign) => {
+    if (sign.type === "food") drawFoodBox(sign);
     const m = L.marker([sign.lat, sign.lng], { icon: signIcon(sign), draggable: false });
-    m.on("click", () => { if (measure) { addMeasurePoint(m.getLatLng()); return; } signPopup(sign, m); });
+    m.on("click", () => { if (measure) { addMeasurePoint(m.getLatLng()); return; } if (sign.type === "food") { showFoodBox(sign); renderSignMarkers(); signPopup(sign, signMarkers[sign.id]); return; } signPopup(sign, m); });
     m.addTo(map);
     signMarkers[sign.id] = m;
   });
+  setTimeout(dpRefreshScores, 0);
 }
 
+/* marks change scores: redraw the stand numbers and any open stand card right away */
+function dpRefreshScores() {
+  try {
+    renderStandMarkers();
+    renderStands();
+    const c = $("#dpStandCard");
+    const st = c && c.classList.contains("on") && state.stands.find((x) => x.id === c.dataset.id);
+    if (st) dpShowStandCard(st);
+  } catch (e) {}
+}
 function createSign(type, lat, lng) {
   const sign = { id: uid(), type: type || "other", lat, lng, date: todayISO(), note: "" };
   state.signs.push(sign);
   saveState();
+  if (sign.type === "food") showFoodBox(sign);
   renderSignMarkers();
   renderSignsPanel();
   openSection("signs");
@@ -6552,6 +6743,10 @@ function signPopup(sign, marker) {
     <select data-f="type">${SIGN_TYPES.map(
       (t) => `<option value="${t.key}" ${sign.type === t.key ? "selected" : ""}>${t.label}</option>`
     ).join("")}</select>
+    <div data-food style="display:${sign.type === "food" ? "block" : "none"}">
+      <select data-f="food">${FOOD_KINDS.map((k) => `<option ${(sign.food || "Corn") === k ? "selected" : ""}>${k}</option>`).join("")}</select>
+      <label style="display:block;margin:4px 0"><input type="checkbox" data-f="gone" style="width:auto" ${sign.gone ? "checked" : ""}/> Food is gone (no boost)</label>
+    </div>
     <input type="date" data-f="date" value="${esc(sign.date || todayISO())}" />
     <textarea data-f="note" placeholder="note${
       sign.type === "camera" ? " — what's showing up, last card pull…" : ""
@@ -6563,8 +6758,10 @@ function signPopup(sign, marker) {
       <button class="btn btn-sm btn-ghost" data-a="photos">Photos</button>
       <button class="btn btn-sm btn-danger" data-a="del">Delete</button>
     </div>`;
+  div.querySelector('[data-f="type"]').onchange = (e) => { div.querySelector("[data-food]").style.display = e.target.value === "food" ? "block" : "none"; };
   div.querySelector('[data-a="save"]').onclick = () => {
     sign.type = div.querySelector('[data-f="type"]').value;
+    if (sign.type === "food") { sign.food = div.querySelector('[data-f="food"]').value; sign.gone = div.querySelector('[data-f="gone"]').checked; showFoodBox(sign); }
     sign.date = div.querySelector('[data-f="date"]').value || todayISO();
     sign.note = div.querySelector('[data-f="note"]').value;
     saveState();
@@ -6586,7 +6783,7 @@ function signPopup(sign, marker) {
     map.closePopup();
     deletePhotosFor("sign", sign.id);
   };
-  L.popup({ minWidth: 220 }).setLatLng([sign.lat, sign.lng]).setContent(div).openOn(map);
+  L.popup({ minWidth: 220, maxHeight: Math.max(220, Math.round(window.innerHeight * 0.5)) }).setLatLng([sign.lat, sign.lng]).setContent(div).openOn(map);
 }
 
 function deleteStand(id) {
@@ -7891,7 +8088,8 @@ function standEditor(st) {
     <details class="fac"><summary>Full breakdown</summary><div class="explain">${factors}</div></details>
     <label class="fld">Sit history</label>
     ${(() => {
-      const mine = (state.sits || []).filter((s) => s.standId === st.id);
+      const ids = spotIds(st);
+      const mine = (state.sits || []).filter((s) => ids.includes(s.standId));
       const hunts = mine.filter((s) => s.type !== "pressure").length;
       const press = mine.filter((s) => s.type === "pressure").length;
       const last = mine.map((s) => s.date).sort().slice(-1)[0];
@@ -7899,6 +8097,21 @@ function standEditor(st) {
       if (press) parts.push(`${press} pressure`);
       if (last) parts.push("last " + new Date(last + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }));
       return `<div class="explain">${parts.join(" · ")} — <a href="#" id="edStartSit">start a sit here</a></div>`;
+    })()}
+    ${(() => {
+      const mates = spotMates(st);
+      const others = pStands().filter((x) => x.id !== st.id && !mates.includes(x))
+        .map((x) => ({ x, d: map.distance([st.lat, st.lng], [x.lat, x.lng]) })).sort((a, b) => a.d - b.d);
+      const past = pastAt(st);
+      return `<label class="fld">Past deer sightings (from memory, small score)</label>` +
+        past.map((p) => `<div class="explain">Deer came from ${esc(p.from)}${p.who ? " · " + esc(p.who) : ""}${p.when ? " · " + esc(p.when) : ""} <button type="button" class="sit-del" data-pastdel="${esc(p.id)}" aria-label="Remove">✕</button></div>`).join("") +
+        `<div style="display:flex;gap:6px;flex-wrap:wrap"><select id="psFrom" style="flex:1"><option value="">Came from…</option>${DIRS8.map((d) => `<option>${d}</option>`).join("")}</select>` +
+        `<select id="psWho" style="flex:1"><option value="">Doe or buck?</option><option>Doe</option><option>Buck</option></select>` +
+        `<select id="psWhen" style="flex:1"><option value="">AM or PM?</option><option>AM</option><option>PM</option></select></div>` +
+        `<div class="btn-row"><button type="button" class="btn btn-sm btn-ghost" id="psAdd">Add past sighting</button></div>` +
+        `<label class="fld">Same spot (shares sits, sightings and pressure)</label>` +
+        (mates.length ? `<div class="explain">Shares one log with ${mates.map((x) => esc(x.name || "Stand")).join(", ")} — <a href="#" id="edUnlink">unlink this pin</a></div>` : "") +
+        (others.length ? `<select id="edSpot"><option value="">${mates.length ? "Add another pin…" : "Choose a pin…"}</option>${others.map((o) => `<option value="${esc(o.x.id)}">${esc(o.x.name || "Stand")} (${Math.round(o.d * 1.09361)} yd away)</option>`).join("")}</select>` : "");
     })()}
     <div class="btn-row">
       <button class="btn btn-sm" id="edDone">Done</button>
@@ -8270,6 +8483,36 @@ function wireActiveSit() {
 }
 
 function wireEditor(st) {
+  const done = () => { saveState(); renderStands(); dpRefreshScores(); };
+  const add = $("#psAdd");
+  if (add) add.onclick = () => {
+    const from = $("#psFrom").value;
+    if (!from) { toast("Pick the direction the deer came from"); return; }
+    (st.past || (st.past = [])).push({ id: uid(), from, who: $("#psWho").value, when: $("#psWhen").value });
+    done();
+  };
+  $$("[data-pastdel]").forEach((b) => (b.onclick = () => {
+    state.stands.forEach((x) => { if (x.past) x.past = x.past.filter((p) => p.id !== b.dataset.pastdel); });
+    done();
+  }));
+  const sp = $("#edSpot");
+  if (sp) sp.onchange = () => {
+    const other = state.stands.find((x) => x.id === sp.value);
+    if (!other) return;
+    linkSpot(st, other);
+    saveState();
+    renderStands();
+    dpRefreshScores();
+    toast(`${st.name} and ${other.name} now share one log`);
+  };
+  const un = $("#edUnlink");
+  if (un) un.onclick = (e) => {
+    e.preventDefault();
+    unlinkSpot(st);
+    saveState();
+    renderStands();
+    dpRefreshScores();
+  };
   $("#edName").onchange = (e) => {
     st.name = e.target.value || st.name;
     saveState();
